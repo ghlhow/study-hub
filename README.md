@@ -10,6 +10,10 @@ All study guides follow a 3-level **Subject → Course → Unit** hierarchy:
 study-hub/
 ├── index.html                        # Main Study Hub directory
 ├── math/
+│   ├── algebra2/
+│   │   ├── unit2.html                # Unit 2: Quadratics, Complex Numbers & Modeling
+│   │   ├── unit3.html                # Unit 3: Polynomial Functions, Theorems & All Zeros
+│   │   └── unit4.html                # Unit 4: Rational Functions & Equations (Exam Prep)
 │   └── ap-calculus/
 │       └── unit4.html                # Unit 4 (Sections 4.1–4.3)
 ├── science/

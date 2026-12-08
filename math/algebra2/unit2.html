@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unit 2 Algebra 2 — Quadratics, Complex Numbers &amp; Modeling</title>
+<style>
+  :root {
+    --background: #f6f8fb;
+    --canvas-bg: #fbfdff;
+    --card: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --foreground: #0f172a;
+    --muted-foreground: #475569;
+    --primary: #2563eb;
+    --primary-foreground: #ffffff;
+    --secondary: #eef2ff;
+    --secondary-foreground: #3730a3;
+    --success: #059669;
+    --warning: #d97706;
+    --error: #dc2626;
+    --purple: #7c3aed;
+    --link: #2563eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #0b1120;
+      --canvas-bg: #0f172a;
+      --card: #111827;
+      --surface: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #93c5fd;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --purple: #a78bfa;
+      --link: #60a5fa;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 18px 56px;
+  }
+
+  /* Header */
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--foreground);
+  }
+  .hero-sub {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--muted-foreground);
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    border: 1px solid var(--border);
+  }
+  .pill-score {
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--success);
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+
+  /* Navigation Tabs */
+  .tab-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: thin;
+  }
+  @media (min-width: 820px) {
+    .tab-bar { flex-wrap: wrap; overflow-x: visible; }
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 9px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover {
+    background: var(--card);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+  .muted { color: var(--muted-foreground); }
+  .small { font-size: 12.5px; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 820px) {
+    .grid-2 { grid-template-columns: 1.25fr 1fr; }
+    .grid-2-eq { grid-template-columns: 1fr 1fr; }
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+
+  /* Math Typography */
+  .math {
+    font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+    font-size: 1.07em;
+    letter-spacing: 0.01em;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 0.9em;
+    line-height: 1.1;
+  }
+  .frac > span:first-child {
+    border-bottom: 1.4px solid currentColor;
+    padding: 0 3px 1px;
+  }
+  .frac > span:last-child { padding: 1px 3px 0; }
+  .sqrt-wrap {
+    display: inline-flex;
+    align-items: baseline;
+  }
+  .sqrt-over {
+    border-top: 1.4px solid currentColor;
+    padding: 0 2px;
+  }
+
+  /* Controls */
+  .control-group { margin-bottom: 12px; }
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .mono-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+    height: 6px;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .check-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--foreground);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .btn.active, .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+  }
+  .btn-primary:hover {
+    opacity: 0.92;
+    color: var(--primary-foreground);
+  }
+
+  /* Canvas */
+  .canvas-box {
+    position: relative;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--canvas-bg);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 340px;
+  }
+  @media (max-width: 600px) {
+    canvas { height: 270px; }
+  }
+
+  /* Callouts & Stats */
+  .callout {
+    border-left: 4px solid var(--primary);
+    background: rgba(37, 99, 235, 0.07);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+    font-size: 13.5px;
+  }
+  .callout-warn {
+    border-left-color: var(--warning);
+    background: rgba(245, 158, 11, 0.1);
+  }
+  .callout-success {
+    border-left-color: var(--success);
+    background: rgba(16, 185, 129, 0.1);
+  }
+  .callout-error {
+    border-left-color: var(--error);
+    background: rgba(220, 38, 38, 0.09);
+  }
+
+  .stat-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted-foreground);
+    margin-bottom: 2px;
+  }
+  .stat-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+
+  /* Stepper Cards */
+  .step-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: var(--surface);
+  }
+  .step-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-right: 6px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+    background: var(--surface);
+  }
+
+  /* Quiz & Active Recall Drills */
+  .quiz-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    background: var(--card);
+  }
+  .quiz-q {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 8px 0 12px;
+  }
+  .quiz-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--foreground);
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .quiz-opt:hover { border-color: var(--primary); }
+  .quiz-opt.correct {
+    border-color: var(--success);
+    background: rgba(16, 185, 129, 0.14);
+    font-weight: 600;
+  }
+  .quiz-opt.wrong {
+    border-color: var(--error);
+    background: rgba(220, 38, 38, 0.11);
+  }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+  .drill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    margin: 10px 0 12px;
+  }
+  .drill-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .drill-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+  .drill-input {
+    width: 130px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--foreground);
+    font-size: 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .drill-input:focus {
+    outline: 2px solid var(--primary);
+    border-color: var(--primary);
+  }
+
+  a.ext-link {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a.ext-link:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- HEADER -->
+  <header class="hero">
+    <div>
+      <div style="margin-bottom:6px;"><a class="ext-link" href="../../index.html" style="font-size:13px;">&larr; Back to Study Hub</a></div>
+      <h1 class="hero-title">Unit 2 Algebra 2 — Quadratics, Complex Numbers &amp; Modeling</h1>
+      <p class="hero-sub">Aligned to <strong>2025 SC CCR Algebra 2 with Probability (A2P.PAFR.1, A2P.NR.1)</strong> &bull; Concept Labs &amp; Targeted Practice</p>
+    </div>
+    <div class="hero-badges">
+      <span class="pill">SC CCR: A2P.PAFR.1 &amp; A2P.NR.1</span>
+      <span class="pill pill-score" id="header-score">Practice: 0 / 12 Mastered</span>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tab-bar" role="tablist" aria-label="Unit 2 Sections">
+    <button class="tab-btn active" data-tab="tab-u2-1">1. Vertex, Complex &amp; Systems</button>
+    <button class="tab-btn" data-tab="tab-u2-2">2. Inequalities &amp; Word Problems</button>
+    <button class="tab-btn" data-tab="tab-u2-quiz">3. Targeted Practice (12 Questions)</button>
+    <button class="tab-btn" data-tab="tab-u2-guide">4. Exam Checklist &amp; Sources</button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: VERTEX FORM, COMPLEX NUMBERS & LINEAR-QUADRATIC SYSTEMS        -->
+  <!-- ===================================================================== -->
+  <section id="tab-u2-1" class="tab-panel active">
+
+    <div class="card">
+      <h2>Lab 1A: Vertex Form, Domain vs. Range &amp; Linear-Quadratic Systems</h2>
+      <p class="muted">
+        <strong>Core Intuition:</strong> Every quadratic <span class="math">f(x) = a(x &minus; h)<sup>2</sup> + k</span> turns around at the vertex <span class="math">(h, k)</span>.
+        Because graphs spread forever horizontally, the domain of any polynomial quadratic is <span class="math">(&minus;&infin;, &infin;)</span>, while the vertical wall <span class="math">y = k</span> controls the <strong>Range</strong>.
+      </p>
+
+      <div class="btn-row" id="u2-vtx-presets">
+        <button class="btn active" data-preset="rangeTrap">Range Trap: f(x) = (x &minus; 3)&sup2; &minus; 4</button>
+        <button class="btn" data-preset="downward">Downward: f(x) = &minus;(x + 2)&sup2; + 5</button>
+        <button class="btn" data-preset="linQuad">Linear-Quadratic System: y = x&sup2;&minus;2x&minus;3 &amp; y = x+1</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="canvas-box">
+          <canvas id="canvas-u2-vertex"></canvas>
+        </div>
+        <div>
+          <div class="control-group">
+            <div class="control-label">
+              <span>Stretch / Direction <span class="math">a</span></span>
+              <span class="mono-val" id="val-u2-a">a = 1</span>
+            </div>
+            <input type="range" id="sl-u2-a" min="-2" max="2" step="0.5" value="1" />
+          </div>
+          <div class="control-group">
+            <div class="control-label">
+              <span>Horizontal Shift <span class="math">h</span></span>
+              <span class="mono-val" id="val-u2-h">h = 3</span>
+            </div>
+            <input type="range" id="sl-u2-h" min="-4" max="4" step="0.5" value="3" />
+          </div>
+          <div class="control-group">
+            <div class="control-label">
+              <span>Vertical Shift <span class="math">k</span> (Controls Range!)</span>
+              <span class="mono-val" id="val-u2-k">k = -4</span>
+            </div>
+            <input type="range" id="sl-u2-k" min="-6" max="6" step="0.5" value="-4" />
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="chk-u2-line" />
+            <span>Overlay Linear Function <span class="math">y = mx + b</span></span>
+          </label>
+
+          <div id="u2-line-controls" style="display:none; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface); margin-bottom:10px;">
+            <div class="control-group" style="margin-bottom:8px;">
+              <div class="control-label"><span>Slope <span class="math">m</span></span><span class="mono-val" id="val-u2-m">m = 1</span></div>
+              <input type="range" id="sl-u2-m" min="-3" max="3" step="0.5" value="1" />
+            </div>
+            <div class="control-group" style="margin-bottom:0;">
+              <div class="control-label"><span>y-intercept <span class="math">b</span></span><span class="mono-val" id="val-u2-b">b = 1</span></div>
+              <input type="range" id="sl-u2-b" min="-5" max="5" step="0.5" value="1" />
+            </div>
+          </div>
+
+          <div class="grid-4" style="grid-template-columns:1fr 1fr; margin-top:8px;">
+            <div class="stat-card">
+              <div class="stat-label">Vertex &amp; Axis</div>
+              <div class="stat-value" id="stat-u2-vtx">(3, -4) | x = 3</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Domain &amp; Range</div>
+              <div class="stat-value" id="stat-u2-domran">R: [-4, &infin;)</div>
+            </div>
+          </div>
+          <div class="stat-card" style="margin-top:8px;" id="stat-u2-sys-card">
+            <div class="stat-label">Equation &amp; Range / System Status</div>
+            <div class="stat-value" id="stat-u2-sys" style="font-size:13px;"></div>
+          </div>
+
+          <div class="callout callout-error" style="margin-top:10px; margin-bottom:0;">
+            <strong>Common Trap (Vertex &rarr; Range &amp; Systems):</strong><br />
+            1. Always read the <strong>y-coordinate <span class="math">k</span></strong> (vertical bound) for Range &mdash; NEVER use the <span class="math">x</span>-coordinate <span class="math">h</span>!<br />
+            2. In a linear-quadratic system, finding <span class="math">x</span> is only half the job: plug every <span class="math">x</span> back into <span class="math">y = mx + b</span> to write full <strong>ordered pairs <span class="math">(x, y)</span></strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Lab 1B: Simplifying Radicals &amp; Complex Solutions (<span class="math">a + bi</span>)</h2>
+      <p class="muted">
+        <strong>Precise Rule:</strong> Under <span class="math">A2P.NR.1</span>, simplify square roots completely using <span class="math">&radic;(a/b) = &radic;a / &radic;b</span> whenever the denominator is a perfect square, and keep real and imaginary components strictly separate in <span class="math">a + bi</span> form.
+      </p>
+
+      <div class="btn-row" id="u2-rad-presets">
+        <button class="btn active" data-rad="cts">1. Completing the Square: x&sup2; + 5x &minus; 4 = 0</button>
+        <button class="btn" data-rad="complex">2. Complex QF Trap: 5x&sup2; &minus; 8x + 5 = 0</button>
+        <button class="btn" data-rad="mult">3. Complex Product: (3 &minus; 2i)(4 + 5i)</button>
+      </div>
+
+      <div id="u2-rad-output"></div>
+
+      <div class="callout" style="margin-top:14px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <strong>Interactive Powers of <span class="math">i</span> Cycle Checker</strong> (<span class="math">i<sup>1</sup>=i, i<sup>2</sup>=&minus;1, i<sup>3</sup>=&minus;i, i<sup>4</sup>=1</span>)
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label for="sl-u2-ipow" style="font-weight:600;">Exponent <span class="math">n</span>:</label>
+            <input type="range" id="sl-u2-ipow" min="0" max="25" step="1" value="7" style="width:140px;" />
+            <span class="mono-val" id="val-u2-ipow">i^7 = -i (7 mod 4 = 3)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: INEQUALITIES, PROJECTILE THRESHOLDS & GEOMETRY WORD PROBLEMS   -->
+  <!-- ===================================================================== -->
+  <section id="tab-u2-2" class="tab-panel">
+
+    <div class="card">
+      <h2>Lab 2A: Graphing Quadratic Inequalities &amp; Test-Point Shading</h2>
+      <p class="muted">
+        <strong>Core Intuition:</strong> Factor to find the <span class="math">x</span>-intercepts and vertex, draw a <strong>dashed</strong> boundary for <span class="math">&lt; / &gt;</span> or <strong>solid</strong> boundary for <span class="math">&le; / &ge;</span>, then test one clear point like <span class="math">(0, 0)</span> to decide whether to shade inside or outside the parabola.
+      </p>
+
+      <div class="btn-row" id="u2-ineq-presets">
+        <button class="btn active" data-iqp="0">y [&hellip;] x&sup2; &minus; 4x &minus; 5</button>
+        <button class="btn" data-iqp="1">y [&hellip;] &minus;x&sup2; + 2x + 3</button>
+        <button class="btn" data-iqp="2">y [&hellip;] 2x&sup2; &minus; 8</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="canvas-box">
+          <canvas id="canvas-u2-ineq"></canvas>
+        </div>
+        <div>
+          <div style="margin-bottom:10px;">
+            <div class="control-label"><span>Inequality Sign</span></div>
+            <div class="btn-row" id="u2-ineq-signs">
+              <button class="btn active" data-sign="<">&lt; (Dashed)</button>
+              <button class="btn" data-sign="<=">&le; (Solid)</button>
+              <button class="btn" data-sign=">">&gt; (Dashed)</button>
+              <button class="btn" data-sign=">=">&ge; (Solid)</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <div class="control-label"><span>Test Point</span></div>
+            <div class="btn-row" id="u2-ineq-tests">
+              <button class="btn active" data-pt="0,0">(0, 0)</button>
+              <button class="btn" data-pt="2,0">(2, 0)</button>
+              <button class="btn" data-pt="0,5">(0, 5)</button>
+            </div>
+          </div>
+
+          <div id="u2-ineq-explain" class="callout"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Lab 2B: Projectile Threshold Inequality (<span class="math">s(t) &gt; k</span>)</h2>
+      <p class="muted">
+        <strong>Model:</strong> Suppose a projectile launched from 60 m follows <span class="math">s(t) = &minus;4.9t<sup>2</sup> + 20t + 60</span> (<span class="math">t &ge; 0</span>).
+        Drag the height threshold <span class="math">k</span> below to watch why finding <em>"when is the height above <span class="math">k</span>?"</em> subtracts <span class="math">k</span> from the constant term!
+      </p>
+
+      <div class="grid-2">
+        <div class="canvas-box">
+          <canvas id="canvas-u2-proj"></canvas>
+        </div>
+        <div>
+          <div class="control-group">
+            <div class="control-label">
+              <span>Target Height <span class="math">k</span> (meters)</span>
+              <span class="mono-val" id="val-u2-kproj">k = 70 m</span>
+            </div>
+            <input type="range" id="sl-u2-kproj" min="0" max="80" step="2" value="70" />
+          </div>
+
+          <div class="step-box">
+            <div><span class="step-badge">Algebra Setup</span></div>
+            <div class="math" id="proj-setup" style="margin-top:6px;"></div>
+          </div>
+
+          <div class="grid-4" style="grid-template-columns:1fr 1fr; margin-bottom:10px;">
+            <div class="stat-card">
+              <div class="stat-label">Interval Above <span class="math">k</span></div>
+              <div class="stat-value" id="proj-interval"></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Duration Above <span class="math">k</span></div>
+              <div class="stat-value" id="proj-duration"></div>
+            </div>
+          </div>
+
+          <div class="callout callout-error" style="margin-bottom:0;">
+            <strong>Critical Modeling Trap:</strong><br />
+            Asking <em>"When is <span class="math">s(t) &gt; 70</span>?"</em> means setting <span class="math">&minus;4.9t<sup>2</sup> + 20t + 60 &gt; 70</span>, which rearranges to <span class="math">&minus;4.9t<sup>2</sup> + 20t <strong>&minus; 10</strong> &gt; 0</span>.<br />
+            Never put <span class="math">70t</span> on the other side, and never solve <span class="math">s(t) = 0</span> (ground impact) when a specific threshold <span class="math">k</span> is asked!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Lab 2C: Geometry Word Problems &mdash; Reject Negative Roots &amp; Answer What Is Asked</h2>
+      <p class="muted">
+        Two physical habits save huge points on Unit 2 applications: <strong>(1) Reject negative roots</strong> (lengths/volumes cannot be negative &mdash; NEVER multiply two candidate roots together!), and <strong>(2) Substitute <span class="math">x</span> back</strong> into what the question asks.
+      </p>
+      <div class="btn-row" id="u2-geom-presets">
+        <button class="btn active" data-geom="0">1. Right Triangle Hypotenuse</button>
+        <button class="btn" data-geom="1">2. Rectangle Area &rarr; Perimeter</button>
+        <button class="btn" data-geom="2">3. Prism Surface Area &rarr; Volume</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="u2-geom-prev">&larr; Prev Step</button>
+        <button class="btn btn-primary" id="u2-geom-next">Next Step &rarr;</button>
+        <button class="btn" id="u2-geom-all">Show All Steps</button>
+      </div>
+      <div id="u2-geom-steps"></div>
+    </div>
+
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: TARGETED PRACTICE (9 MCQs + 3 ACTIVE-RECALL DRILLS)            -->
+  <!-- ===================================================================== -->
+  <section id="tab-u2-quiz" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2 style="margin-bottom:2px;">Targeted Practice (12 Questions)</h2>
+          <p class="muted small" style="margin:0;">9 Diagnostic Multiple Choice + 3 Active-Recall Drills. Use hints before guessing, then check worked feedback.</p>
+        </div>
+        <button class="btn" id="btn-reset-quiz">Reset All Progress</button>
+      </div>
+      <div class="btn-row" id="quiz-filters" style="margin-bottom:0;">
+        <button class="btn active" data-filter="all">All (12)</button>
+        <button class="btn" data-filter="Vertex & Radicals">Vertex &amp; Radicals</button>
+        <button class="btn" data-filter="Complex & Systems">Complex &amp; Systems</button>
+        <button class="btn" data-filter="Inequalities">Inequalities</button>
+        <button class="btn" data-filter="Word Problems">Word Problems</button>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 4: EXAM CHECKLIST & AUTHORITATIVE SOURCES                         -->
+  <!-- ===================================================================== -->
+  <section id="tab-u2-guide" class="tab-panel">
+    <div class="card">
+      <h2>6-Point "Before You Box Your Answer" Checklist (Unit 2)</h2>
+      <div class="step-box">
+        <span class="step-badge">1</span> <strong>Simplify Radicals Completely:</strong> If you get <span class="math">&radic;(41/4)</span>, split it to <span class="math">&radic;41 / 2</span> &mdash; never leave a perfect-square denominator inside a square root.
+      </div>
+      <div class="step-box">
+        <span class="step-badge">2</span> <strong>Check Domain vs. Range on Vertex Form:</strong> Domain of every quadratic polynomial is <span class="math">(&minus;&infin;, &infin;)</span>; Range uses the <strong>y-value <span class="math">k</span></strong> (<span class="math">[k, &infin;)</span> if <span class="math">a &gt; 0</span>, <span class="math">(&minus;&infin;, k]</span> if <span class="math">a &lt; 0</span>), never <span class="math">h</span>.
+      </div>
+      <div class="step-box">
+        <span class="step-badge">3</span> <strong>Protect <span class="math">i</span> in Complex Answers:</strong> When the discriminant is negative, write <span class="math">&radic;(&minus;36) = 6i</span>. Never drop <span class="math">i</span> and never add the real and imaginary parts together.
+      </div>
+      <div class="step-box">
+        <span class="step-badge">4</span> <strong>Write Full Ordered Pairs for Systems:</strong> Solving for <span class="math">x</span> is step 1 of 2 &mdash; plug each <span class="math">x</span> into the linear equation to get <span class="math">(x, y)</span>.
+      </div>
+      <div class="step-box">
+        <span class="step-badge">5</span> <strong>Reject Negative Roots &mdash; Never Multiply Them:</strong> In geometry/time problems, check physical reasonableness (<span class="math">x &gt; 0</span>) and cross out negative candidates. Re-read whether the question wants <span class="math">x</span>, the hypotenuse, perimeter, or volume.
+      </div>
+      <div class="step-box">
+        <span class="step-badge">6</span> <strong>Subtract Threshold <span class="math">k</span> in <span class="math">s(t) &gt; k</span>:</strong> Move <span class="math">k</span> onto the left side before solving, and verify fractions vs. decimals cleanly (e.g., <span class="math">325 / 2 = 162.5</span>).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Curriculum Alignment &amp; Authoritative Sources</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Standard / Topic</th>
+              <th>Resource Link</th>
+              <th>Coverage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SC CCR 2025 (A2P)</strong></td>
+              <td><a class="ext-link" href="https://ed.sc.gov/instruction/standards/mathematics/standards/" target="_blank" rel="noopener">South Carolina Dept. of Education &mdash; Math Standards &#8599;</a></td>
+              <td>Official <em>Algebra 2 with Probability</em> standards (`A2P.NR.1`, `A2P.PAFR.1`)</td>
+            </tr>
+            <tr>
+              <td><strong>Khan Academy SC CCR</strong></td>
+              <td><a class="ext-link" href="https://www.khanacademy.org/standards/SCCCR.Math/A2P.PAFR" target="_blank" rel="noopener">Khan Academy &mdash; SC CCR A2P.PAFR Alignment &#8599;</a></td>
+              <td>Interactive practice aligned to SC quadratic, inequality, and modeling indicators</td>
+            </tr>
+            <tr>
+              <td><strong>Khan Academy Algebra 2</strong></td>
+              <td><a class="ext-link" href="https://www.khanacademy.org/math/algebra2" target="_blank" rel="noopener">Khan Academy &mdash; Algebra 2 &#8599;</a></td>
+              <td>Complex numbers, quadratic formula, systems, and word problem extensions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  function cssVar(name, fallback) {
+    const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return val || fallback;
+  }
+
+  function getPalette() {
+    return {
+      fg: cssVar("--foreground", "#0f172a"),
+      muted: cssVar("--muted-foreground", "#475569"),
+      border: cssVar("--border-strong", "#cbd5e1"),
+      bg: cssVar("--canvas-bg", "#fbfdff"),
+      primary: cssVar("--primary", "#2563eb"),
+      success: cssVar("--success", "#059669"),
+      warning: cssVar("--warning", "#d97706"),
+      error: cssVar("--error", "#dc2626"),
+      purple: cssVar("--purple", "#7c3aed")
+    };
+  }
+
+  function setupCanvas(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(280, Math.floor(rect.width));
+    const h = Math.max(220, Math.floor(rect.height));
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad, pal, customSteps) {
+    const plotW = w - pad.l - pad.r;
+    const plotH = h - pad.t - pad.b;
+    const toX = x => pad.l + ((x - xMin) / (xMax - xMin)) * plotW;
+    const toY = y => pad.t + ((yMax - y) / (yMax - yMin)) * plotH;
+
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const xSpan = xMax - xMin;
+    const ySpan = yMax - yMin;
+    const xStep = customSteps && customSteps.x ? customSteps.x : (xSpan <= 8 ? 1 : (xSpan <= 16 ? 2 : 5));
+    const yStep = customSteps && customSteps.y ? customSteps.y : (ySpan <= 8 ? 1 : (ySpan <= 18 ? 2 : (ySpan <= 40 ? 5 : 20)));
+
+    ctx.strokeStyle = pal.border;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.45;
+    ctx.beginPath();
+    for (let x = Math.ceil(xMin / xStep) * xStep; x <= xMax + 1e-6; x += xStep) {
+      const px = toX(x);
+      ctx.moveTo(px, pad.t);
+      ctx.lineTo(px, h - pad.b);
+    }
+    for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax + 1e-6; y += yStep) {
+      const py = toY(y);
+      ctx.moveTo(pad.l, py);
+      ctx.lineTo(w - pad.r, py);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    ctx.strokeStyle = pal.muted;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    if (yMin <= 0 && yMax >= 0) {
+      const y0 = toY(0);
+      ctx.moveTo(pad.l, y0);
+      ctx.lineTo(w - pad.r, y0);
+    }
+    if (xMin <= 0 && xMax >= 0) {
+      const x0 = toX(0);
+      ctx.moveTo(x0, pad.t);
+      ctx.lineTo(x0, h - pad.b);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = pal.muted;
+    ctx.font = "12px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    const xAxisY = (yMin <= 0 && yMax >= 0) ? Math.min(h - pad.b + 4, toY(0) + 5) : h - pad.b + 5;
+    for (let x = Math.ceil(xMin / xStep) * xStep; x <= xMax + 1e-6; x += xStep) {
+      if (Math.abs(x) < 1e-6 && xMin < 0 && xMax > 0) continue;
+      ctx.fillText(String(Number(x.toFixed(1))), toX(x), xAxisY);
+    }
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    const yAxisX = (xMin <= 0 && xMax >= 0) ? Math.max(pad.l - 6, toX(0) - 6) : pad.l - 6;
+    for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax + 1e-6; y += yStep) {
+      if (Math.abs(y) < 1e-6 && yMin < 0 && yMax > 0) continue;
+      ctx.fillText(String(Number(y.toFixed(1))), yAxisX, toY(y));
+    }
+
+    return { toX, toY, plotW, plotH };
+  }
+
+  // Tab switching
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabBtns.forEach(b => b.classList.remove("active"));
+      tabPanels.forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+      requestAnimationFrame(redrawAll);
+    });
+  });
+
+  // =========================================================================
+  // LAB 1A: VERTEX FORM, RANGE TRAP & LINEAR-QUADRATIC SYSTEMS
+  // =========================================================================
+  const state1A = { a: 1, h: 3, k: -4, lineOn: false, m: 1, b: 1 };
+  const slA = document.getElementById("sl-u2-a");
+  const slH = document.getElementById("sl-u2-h");
+  const slK = document.getElementById("sl-u2-k");
+  const slM = document.getElementById("sl-u2-m");
+  const slB = document.getElementById("sl-u2-b");
+  const chkLine = document.getElementById("chk-u2-line");
+  const lineCtrlBox = document.getElementById("u2-line-controls");
+
+  function syncControls1A() {
+    slA.value = state1A.a;
+    slH.value = state1A.h;
+    slK.value = state1A.k;
+    slM.value = state1A.m;
+    slB.value = state1A.b;
+    chkLine.checked = state1A.lineOn;
+    lineCtrlBox.style.display = state1A.lineOn ? "block" : "none";
+  }
+
+  function draw1A() {
+    const canvas = document.getElementById("canvas-u2-vertex");
+    if (!canvas || canvas.offsetParent === null) return;
+    const { ctx, w, h } = setupCanvas(canvas);
+    const pal = getPalette();
+    const pad = { l: 42, r: 18, t: 18, b: 30 };
+    const xMin = -6, xMax = 6, yMin = -8, yMax = 8;
+    const { toX, toY } = drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad, pal, { x: 2, y: 2 });
+
+    const a = state1A.a, vx = state1A.h, vy = state1A.k;
+    const f = x => a * (x - vx) * (x - vx) + vy;
+
+    // Horizontal Range wall y = k
+    ctx.save();
+    ctx.setLineDash([6, 5]);
+    ctx.strokeStyle = pal.purple;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, toY(vy));
+    ctx.lineTo(w - pad.r, toY(vy));
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = pal.purple;
+    ctx.font = "bold 12px -apple-system, sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "bottom";
+    ctx.fillText(`Range boundary y = ${vy}`, pad.l + 6, Math.max(pad.t + 16, toY(vy) - 3));
+
+    // Parabola
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(pad.l, pad.t, w - pad.l - pad.r, h - pad.t - pad.b);
+    ctx.clip();
+
+    ctx.strokeStyle = pal.primary;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    const steps = 240;
+    for (let i = 0; i <= steps; i++) {
+      const x = xMin + (i / steps) * (xMax - xMin);
+      const y = f(x);
+      if (i === 0) ctx.moveTo(toX(x), toY(y));
+      else ctx.lineTo(toX(x), toY(y));
+    }
+    ctx.stroke();
+
+    // Optional Linear Function y = mx + b
+    let intersections = [];
+    if (state1A.lineOn) {
+      const m = state1A.m, b = state1A.b;
+      ctx.strokeStyle = pal.warning;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(toX(xMin), toY(m * xMin + b));
+      ctx.lineTo(toX(xMax), toY(m * xMax + b));
+      ctx.stroke();
+
+      // Solve a(x - vx)^2 + vy = mx + b -> ax^2 + (-2a*vx - m)x + (a*vx^2 + vy - b) = 0
+      if (Math.abs(a) < 1e-9) {
+        if (Math.abs(m) > 1e-9) {
+          const ix = (vy - b) / m;
+          intersections.push({ x: ix, y: vy });
+        }
+      } else {
+        const A = a;
+        const B = -2 * a * vx - m;
+        const C = a * vx * vx + vy - b;
+        const disc = B * B - 4 * A * C;
+        if (disc > 1e-6) {
+          const x1 = (-B - Math.sqrt(disc)) / (2 * A);
+          const x2 = (-B + Math.sqrt(disc)) / (2 * A);
+          intersections.push({ x: x1, y: m * x1 + b }, { x: x2, y: m * x2 + b });
+        } else if (Math.abs(disc) <= 1e-6) {
+          const x1 = -B / (2 * A);
+          intersections.push({ x: x1, y: m * x1 + b });
+        }
+      }
+
+      intersections.forEach(pt => {
+        ctx.fillStyle = pal.success;
+        ctx.beginPath();
+        ctx.arc(toX(pt.x), toY(pt.y), 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = pal.bg;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = pal.success;
+        ctx.font = "bold 12px -apple-system, sans-serif";
+        ctx.textAlign = pt.x > 3 ? "right" : "left";
+        ctx.textBaseline = "bottom";
+        const lbl = `(${Number(pt.x.toFixed(2))}, ${Number(pt.y.toFixed(2))})`;
+        ctx.fillText(lbl, toX(pt.x) + (pt.x > 3 ? -8 : 8), toY(pt.y) - 6);
+      });
+    }
+    ctx.restore();
+
+    // Vertex dot & label
+    ctx.fillStyle = pal.error;
+    ctx.beginPath();
+    ctx.arc(toX(vx), toY(vy), 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = pal.bg;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    ctx.fillStyle = pal.error;
+    ctx.font = "bold 12px -apple-system, sans-serif";
+    ctx.textAlign = vx > 2.5 ? "right" : "left";
+    ctx.textBaseline = vy < -5 ? "bottom" : "top";
+    ctx.fillText(`Vertex (${vx}, ${vy})`, toX(vx) + (vx > 2.5 ? -8 : 8), toY(vy) + (vy < -5 ? -8 : 8));
+
+    // Readouts
+    document.getElementById("val-u2-a").textContent = `a = ${a}`;
+    document.getElementById("val-u2-h").textContent = `h = ${vx}`;
+    document.getElementById("val-u2-k").textContent = `k = ${vy}`;
+    document.getElementById("val-u2-m").textContent = `m = ${state1A.m}`;
+    document.getElementById("val-u2-b").textContent = `b = ${state1A.b}`;
+
+    document.getElementById("stat-u2-vtx").textContent = `(${vx}, ${vy}) | x = ${vx}`;
+    let rangeStr = "";
+    if (a > 0) rangeStr = `[${vy}, ∞)`;
+    else if (a < 0) rangeStr = `(-∞, ${vy}]`;
+    else rangeStr = `{${vy}} (flat line)`;
+    document.getElementById("stat-u2-domran").textContent = `D: (-∞, ∞) | R: ${rangeStr}`;
+
+    const hTerm = vx === 0 ? "x²" : (vx > 0 ? `(x − ${vx})²` : `(x + ${Math.abs(vx)})²`);
+    const kTerm = vy === 0 ? "" : (vy > 0 ? ` + ${vy}` : ` − ${Math.abs(vy)}`);
+    const eqStr = `y = ${a === 1 ? "" : (a === -1 ? "−" : a)}${hTerm}${kTerm}`;
+    const sysEl = document.getElementById("stat-u2-sys");
+    if (!state1A.lineOn) {
+      sysEl.textContent = `${eqStr} — Vertex y-coord k = ${vy} sets Range!`;
+    } else {
+      const m = state1A.m, b = state1A.b;
+      const lineStr = `y = ${m}x ${b >= 0 ? "+ " + b : "− " + Math.abs(b)}`;
+      if (intersections.length === 0) {
+        sysEl.textContent = `${eqStr} & ${lineStr} → 0 real intersections`;
+      } else {
+        const ptsTxt = intersections.map(p => `(${Number(p.x.toFixed(2))}, ${Number(p.y.toFixed(2))})`).join(" and ");
+        sysEl.textContent = `${intersections.length} real solution(s): ${ptsTxt}`;
+      }
+    }
+  }
+
+  const presets1A = {
+    rangeTrap: { a: 1, h: 3, k: -4, lineOn: false, m: 1, b: 1 },
+    downward: { a: -1, h: -2, k: 5, lineOn: false, m: 0, b: 1 },
+    linQuad: { a: 1, h: 1, k: -4, lineOn: true, m: 1, b: 1 }
+  };
+  document.querySelectorAll("#u2-vtx-presets .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#u2-vtx-presets .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      Object.assign(state1A, presets1A[btn.dataset.preset]);
+      syncControls1A();
+      draw1A();
+    });
+  });
+  slA.addEventListener("input", () => {
+    let val = parseFloat(slA.value);
+    if (val === 0) { val = state1A.a >= 0 ? -0.5 : 0.5; slA.value = val; }
+    state1A.a = val; draw1A();
+  });
+  slH.addEventListener("input", () => { state1A.h = parseFloat(slH.value); draw1A(); });
+  slK.addEventListener("input", () => { state1A.k = parseFloat(slK.value); draw1A(); });
+  slM.addEventListener("input", () => { state1A.m = parseFloat(slM.value); draw1A(); });
+  slB.addEventListener("input", () => { state1A.b = parseFloat(slB.value); draw1A(); });
+  chkLine.addEventListener("change", () => { state1A.lineOn = chkLine.checked; syncControls1A(); draw1A(); });
+  syncControls1A();
+
+  // =========================================================================
+  // LAB 1B: RADICAL & COMPLEX STUDIO
+  // =========================================================================
+  const radContent = {
+    cts: `
+      <div class="step-box"><span class="step-badge">Step 1</span> Move constant &amp; complete the square: <span class="math">x<sup>2</sup> + 5x + (5/2)<sup>2</sup> = 4 + 25/4</span></div>
+      <div class="step-box"><span class="step-badge">Step 2</span> Rewrite left side as a binomial square: <span class="math">(x + 5/2)<sup>2</sup> = 41/4</span></div>
+      <div class="step-box"><span class="step-badge">Step 3</span> Take <span class="math">&plusmn;&radic;</span> &mdash; <strong>SPLIT THE DENOMINATOR!</strong> <span class="math">&radic;(41/4) = &radic;41 / &radic;4 = &radic;41 / 2</span></div>
+      <div class="callout callout-success" style="margin-bottom:0;">
+        <strong>Final Simplified Form:</strong> <span class="math">x = (&minus;5 &plusmn; &radic;41) / 2</span>. Leaving <span class="math">&radic;(41/4)</span> unsimplified loses credit!
+      </div>`,
+    complex: `
+      <div class="step-box"><span class="step-badge">Step 1</span> Apply Quadratic Formula (<span class="math">a=5, b=&minus;8, c=5</span>): <span class="math">x = (8 &plusmn; &radic;((&minus;8)<sup>2</sup> &minus; 4(5)(5))) / 10</span></div>
+      <div class="step-box"><span class="step-badge">Step 2</span> Evaluate discriminant: <span class="math">64 &minus; 100 = &minus;36</span> &rarr; <span class="math">&radic;(&minus;36) = <strong>6i</strong></span></div>
+      <div class="step-box"><span class="step-badge">Step 3</span> Factor out common 2: <span class="math">(8 &plusmn; 6i) / 10 = (4 &plusmn; 3i) / 5 = 4/5 &plusmn; (3/5)i</span></div>
+      <div class="callout callout-error" style="margin-bottom:0;">
+        <strong>Never Drop <span class="math">i</span>!</strong> Real <span class="math">8</span> and imaginary <span class="math">6i</span> are NOT like terms &mdash; never combine them into <span class="math">14/10</span> or <span class="math">2/10</span>!
+      </div>`,
+    mult: `
+      <div class="step-box"><span class="step-badge">Step 1</span> FOIL / Distribute: <span class="math">(3 &minus; 2i)(4 + 5i) = 12 + 15i &minus; 8i &minus; 10i<sup>2</sup></span></div>
+      <div class="step-box"><span class="step-badge">Step 2</span> Substitute <span class="math"><strong>i<sup>2</sup> = &minus;1</strong></span>: <span class="math">12 + 7i &minus; 10(&minus;1) = 12 + 7i + 10</span></div>
+      <div class="callout callout-success" style="margin-bottom:0;">
+        <strong>Final <span class="math">a + bi</span> Form:</strong> <span class="math">22 + 7i</span>. Watch the double minus: <span class="math">&minus;10(&minus;1) = +10</span>!
+      </div>`
+  };
+  function showRad(key) {
+    document.getElementById("u2-rad-output").innerHTML = radContent[key];
+  }
+  document.querySelectorAll("#u2-rad-presets .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#u2-rad-presets .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      showRad(btn.dataset.rad);
+    });
+  });
+  showRad("cts");
+
+  const slIPow = document.getElementById("sl-u2-ipow");
+  const cycleVals = ["1", "i", "−1", "−i"];
+  slIPow.addEventListener("input", () => {
+    const n = parseInt(slIPow.value, 10);
+    const rem = n % 4;
+    document.getElementById("val-u2-ipow").textContent = `i^${n} = ${cycleVals[rem]} (${n} mod 4 = ${rem})`;
+  });
+
+  // =========================================================================
+  // LAB 2A: QUADRATIC INEQUALITY GRAPHER
+  // =========================================================================
+  const ineqPresets = [
+    { label: "x² − 4x − 5", fn: x => x * x - 4 * x - 5, txt: "x² − 4x − 5", roots: "−1 and 5", vtx: "(2, −9)" },
+    { label: "−x² + 2x + 3", fn: x => -x * x + 2 * x + 3, txt: "−x² + 2x + 3", roots: "−1 and 3", vtx: "(1, 4)" },
+    { label: "2x² − 8", fn: x => 2 * x * x - 8, txt: "2x² − 8", roots: "−2 and 2", vtx: "(0, −8)" }
+  ];
+  const state2A = { idx: 0, sign: "<", pt: [0, 0] };
+
+  function evalIneq(y, fx, sign) {
+    if (sign === "<") return y < fx;
+    if (sign === "<=") return y <= fx;
+    if (sign === ">") return y > fx;
+    return y >= fx;
+  }
+
+  function draw2A() {
+    const canvas = document.getElementById("canvas-u2-ineq");
+    if (!canvas || canvas.offsetParent === null) return;
+    const { ctx, w, h } = setupCanvas(canvas);
+    const pal = getPalette();
+    const pad = { l: 42, r: 18, t: 18, b: 30 };
+    const xMin = -5, xMax = 7, yMin = -10, yMax = 8;
+    const m = ineqPresets[state2A.idx];
+    const sign = state2A.sign;
+    const isGreater = sign === ">" || sign === ">=";
+    const isSolid = sign === "<=" || sign === ">=";
+
+    const { toX, toY } = drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad, pal, { x: 2, y: 2 });
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(pad.l, pad.t, w - pad.l - pad.r, h - pad.t - pad.b);
+    ctx.clip();
+
+    // Shade solution region cleanly strip-by-strip
+    ctx.fillStyle = "rgba(37, 99, 235, 0.16)";
+    const cols = 140;
+    const dx = (xMax - xMin) / cols;
+    for (let i = 0; i < cols; i++) {
+      const x1 = xMin + i * dx;
+      const x2 = x1 + dx + 0.02;
+      const ym = m.fn((x1 + x2) / 2);
+      const px1 = toX(x1), px2 = toX(x2);
+      const pyCurve = toY(ym);
+      if (isGreater) {
+        const pyTop = pad.t;
+        const pyBot = Math.min(h - pad.b, Math.max(pad.t, pyCurve));
+        if (pyBot > pyTop) ctx.fillRect(px1, pyTop, px2 - px1 + 0.5, pyBot - pyTop);
+      } else {
+        const pyTop = Math.max(pad.t, Math.min(h - pad.b, pyCurve));
+        const pyBot = h - pad.b;
+        if (pyBot > pyTop) ctx.fillRect(px1, pyTop, px2 - px1 + 0.5, pyBot - pyTop);
+      }
+    }
+
+    // Boundary parabola
+    ctx.strokeStyle = pal.primary;
+    ctx.lineWidth = 2.6;
+    if (!isSolid) ctx.setLineDash([7, 5]);
+    ctx.beginPath();
+    for (let i = 0; i <= 200; i++) {
+      const x = xMin + (i / 200) * (xMax - xMin);
+      const y = m.fn(x);
+      if (i === 0) ctx.moveTo(toX(x), toY(y));
+      else ctx.lineTo(toX(x), toY(y));
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Test point marker
+    const [tx, ty] = state2A.pt;
+    const fAtTest = Number(m.fn(tx).toFixed(2));
+    const ok = evalIneq(ty, fAtTest, sign);
+    ctx.fillStyle = ok ? pal.success : pal.error;
+    ctx.beginPath();
+    ctx.arc(toX(tx), toY(ty), 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = pal.bg;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    ctx.fillStyle = ok ? pal.success : pal.error;
+    ctx.font = "bold 12px -apple-system, sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "bottom";
+    ctx.fillText(`Test (${tx}, ${ty}): ${ok ? "TRUE" : "FALSE"}`, toX(tx) + 8, toY(ty) - 5);
+
+    const ex = document.getElementById("u2-ineq-explain");
+    ex.className = "callout " + (ok ? "callout-success" : "callout-warn");
+    const symHtml = sign === "<=" ? "&le;" : (sign === ">=" ? "&ge;" : (sign === "<" ? "&lt;" : "&gt;"));
+    ex.innerHTML = `
+      <strong>Inequality:</strong> <span class="math">y ${symHtml} ${m.txt}</span><br/>
+      <strong>Boundary:</strong> <strong>${isSolid ? "Solid" : "Dashed"}</strong> curve &bull; <span class="math">x</span>-intercepts: <span class="math">${m.roots}</span> &bull; Vertex: <span class="math">${m.vtx}</span>.<br/>
+      <strong>Test Point <span class="math">(${tx}, ${ty})</span>:</strong> Is <span class="math">${ty} ${symHtml} ${fAtTest}</span>?
+      <strong>${ok ? "TRUE &rarr; Shade the side CONTAINING (" + tx + ", " + ty + ")!" : "FALSE &rarr; Shade the OPPOSITE side away from (" + tx + ", " + ty + ")!"}</strong>
+    `;
+  }
+
+  document.querySelectorAll("#u2-ineq-presets .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#u2-ineq-presets .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state2A.idx = parseInt(btn.dataset.iqp, 10);
+      draw2A();
+    });
+  });
+  document.querySelectorAll("#u2-ineq-signs .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#u2-ineq-signs .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state2A.sign = btn.dataset.sign;
+      draw2A();
+    });
+  });
+  document.querySelectorAll("#u2-ineq-tests .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#u2-ineq-tests .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state2A.pt = btn.dataset.pt.split(",").map(Number);
+      draw2A();
+    });
+  });
+
+  // =========================================================================
+  // LAB 2B: PROJECTILE THRESHOLD s(t) > k
+  // =========================================================================
+  const slKProj = document.getElementById("sl-u2-kproj");
+  function draw2B() {
+    const canvas = document.getElementById("canvas-u2-proj");
+    if (!canvas || canvas.offsetParent === null) return;
+    const { ctx, w, h } = setupCanvas(canvas);
+    const pal = getPalette();
+    const pad = { l: 46, r: 18, t: 18, b: 30 };
+    const k = parseFloat(slKProj.value);
+    const s = t => -4.9 * t * t + 20 * t + 60;
+    const xMin = 0, xMax = 6.5, yMin = 0, yMax = 90;
+    const { toX, toY } = drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad, pal, { x: 1, y: 20 });
+
+    // Solve -4.9t^2 + 20t + (60 - k) > 0
+    const c = 60 - k;
+    const disc = 400 - 4 * (-4.9) * c;
+    let tLo = null, tHi = null;
+    if (disc > 0) {
+      const r1 = (-20 + Math.sqrt(disc)) / (-9.8);
+      const r2 = (-20 - Math.sqrt(disc)) / (-9.8);
+      tLo = Math.max(0, Math.min(r1, r2));
+      tHi = Math.max(0, Math.max(r1, r2));
+    }
+
+    // Shade region above y = k
+    if (tLo !== null && tHi > tLo) {
+      ctx.fillStyle = "rgba(16, 185, 129, 0.22)";
+      ctx.beginPath();
+      ctx.moveTo(toX(tLo), toY(k));
+      const steps = 80;
+      for (let i = 0; i <= steps; i++) {
+        const t = tLo + (i / steps) * (tHi - tLo);
+        ctx.lineTo(toX(t), toY(s(t)));
+      }
+      ctx.lineTo(toX(tHi), toY(k));
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Curve
+    ctx.strokeStyle = pal.primary;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let i = 0; i <= 160; i++) {
+      const t = (i / 160) * 6.2;
+      const y = s(t);
+      if (y < 0 && t > 4) break;
+      if (i === 0) ctx.moveTo(toX(t), toY(Math.max(0, y)));
+      else ctx.lineTo(toX(t), toY(Math.max(0, y)));
+    }
+    ctx.stroke();
+
+    // Dashed threshold line y = k
+    ctx.save();
+    ctx.setLineDash([6, 5]);
+    ctx.strokeStyle = pal.error;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, toY(k));
+    ctx.lineTo(w - pad.r, toY(k));
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = pal.error;
+    ctx.font = "bold 12px -apple-system, sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "bottom";
+    ctx.fillText(`Target k = ${k} m`, w - pad.r - 6, toY(k) - 4);
+
+    if (tLo !== null && tHi > tLo) {
+      [tLo, tHi].forEach(pt => {
+        ctx.fillStyle = pal.success;
+        ctx.beginPath();
+        ctx.arc(toX(pt), toY(k), 5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    document.getElementById("val-u2-kproj").textContent = `k = ${k} m`;
+    const cStr = c === 0 ? "" : (c > 0 ? `+ ${c}` : `− ${Math.abs(c)}`);
+    document.getElementById("proj-setup").innerHTML =
+      `&minus;4.9t<sup>2</sup> + 20t + 60 &gt; ${k} &nbsp;&rArr;&nbsp; <strong>&minus;4.9t<sup>2</sup> + 20t ${cStr} &gt; 0</strong>`;
+
+    if (tLo === null || tHi <= tLo) {
+      document.getElementById("proj-interval").textContent = "Never reaches k";
+      document.getElementById("proj-duration").textContent = "0.00 s";
+    } else if (tLo === 0) {
+      document.getElementById("proj-interval").textContent = `0 ≤ t < ${tHi.toFixed(2)} s`;
+      document.getElementById("proj-duration").textContent = `${tHi.toFixed(2)} s`;
+    } else {
+      document.getElementById("proj-interval").textContent = `${tLo.toFixed(2)} < t < ${tHi.toFixed(2)} s`;
+      document.getElementById("proj-duration").textContent = `${(tHi - tLo).toFixed(2)} s`;
+    }
+  }
+  slKProj.addEventListener("input", draw2B);
+
+  // =========================================================================
+  // LAB 2C: GEOMETRY WORD-PROBLEM STEPPER
+  // =========================================================================
+  const geomCases = [
+    {
+      steps: [
+        `<strong>Problem:</strong> A right triangle has legs <span class="math">x</span> and <span class="math">x + 2</span>, and hypotenuse <span class="math">x + 4</span>. Find the <strong>hypotenuse</strong>.`,
+        `<strong>Pythagorean Equation:</strong> <span class="math">x<sup>2</sup> + (x + 2)<sup>2</sup> = (x + 4)<sup>2</sup> &rArr; 2x<sup>2</sup> + 4x + 4 = x<sup>2</sup> + 8x + 16</span>`,
+        `<strong>Standard Form &amp; Factor:</strong> <span class="math">x<sup>2</sup> &minus; 4x &minus; 12 = 0 &rArr; (x &minus; 6)(x + 2) = 0</span> &rArr; candidates <span class="math">x = 6</span> or <span class="math">x = &minus;2</span>`,
+        `<strong>Reject Negative Root &amp; Answer Asked:</strong> Reject <span class="math">x = &minus;2</span> (never multiply <span class="math">6 &times; (&minus;2)</span>!). Side <span class="math">x = 6</span> &rArr; Hypotenuse <span class="math">= 6 + 4 = <strong>10</strong></span>.`
+      ]
+    },
+    {
+      steps: [
+        `<strong>Problem:</strong> A rectangle has width <span class="math">w</span>, length <span class="math">2w + 3</span>, and area <span class="math">44</span>. Find its <strong>perimeter</strong>.`,
+        `<strong>Area Equation:</strong> <span class="math">w(2w + 3) = 44 &rArr; 2w<sup>2</sup> + 3w &minus; 44 = 0</span>`,
+        `<strong>Factor:</strong> <span class="math">(2w + 11)(w &minus; 4) = 0</span> &rArr; candidates <span class="math">w = &minus;11/2</span> or <span class="math">w = 4</span>`,
+        `<strong>Reject Negative Root &amp; Answer Asked:</strong> Width must be positive, so <span class="math">w = 4</span>, length <span class="math">= 2(4) + 3 = 11</span> &rArr; Perimeter <span class="math">= 2(4 + 11) = <strong>30</strong></span>.`
+      ]
+    },
+    {
+      steps: [
+        `<strong>Problem:</strong> A square-base prism has base side <span class="math">x</span>, height <span class="math">x + 3</span>, and total surface area <span class="math">90</span>. Find its <strong>volume</strong>.`,
+        `<strong>Surface Area Equation:</strong> <span class="math">2x<sup>2</sup> + 4x(x + 3) = 90 &rArr; 6x<sup>2</sup> + 12x &minus; 90 = 0</span>`,
+        `<strong>Divide by 6 &amp; Factor:</strong> <span class="math">x<sup>2</sup> + 2x &minus; 15 = 0 &rArr; (x + 5)(x &minus; 3) = 0</span> &rArr; <span class="math">x = &minus;5</span> or <span class="math">x = 3</span>`,
+        `<strong>Reject Negative Root &amp; Compute Volume:</strong> Keep <span class="math">x = 3</span> (height <span class="math">= 6</span>) &rArr; Volume <span class="math">= x<sup>2</sup>(x + 3) = 3<sup>2</sup>(6) = <strong>54</strong></span>.`
+      ]
+    }
+  ];
+  let geomIdx = 0, geomShown = 4;
+  function renderGeomSteps() {
+    const arr = geomCases[geomIdx].steps.slice(0, geomShown);
+    document.getElementById("u2-geom-steps").innerHTML = arr.map((s, i) => `
+      <div class="step-box"><span class="step-badge">Step ${i + 1}</span> ${s}</div>
+    `).join("");
+  }
+  document.querySelectorAll("#u2-geom-presets .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#u2-geom-presets .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      geomIdx = parseInt(btn.dataset.geom, 10);
+      geomShown = 1;
+      renderGeomSteps();
+    });
+  });
+  document.getElementById("u2-geom-prev").addEventListener("click", () => { geomShown = Math.max(1, geomShown - 1); renderGeomSteps(); });
+  document.getElementById("u2-geom-next").addEventListener("click", () => { geomShown = Math.min(4, geomShown + 1); renderGeomSteps(); });
+  document.getElementById("u2-geom-all").addEventListener("click", () => { geomShown = 4; renderGeomSteps(); });
+  renderGeomSteps();
+
+  // =========================================================================
+  // TAB 3: TARGETED PRACTICE ENGINE (9 MCQs + 3 ACTIVE-RECALL DRILLS)
+  // =========================================================================
+  const quizItems = [
+    {
+      type: "mcq",
+      sec: "Vertex & Radicals",
+      q: "Completing the square produces (x + 3/2)² = 29/4. What is the fully simplified exact solution?",
+      hint: "Take ±√ of both sides and simplify √(29/4) = √29 / √4 before subtracting 3/2.",
+      options: [
+        { text: "x = (−3 ± √29) / 2", correct: true, fb: "Exact! √(29/4) simplifies to √29 / 2, giving x = −3/2 ± √29 / 2 = (−3 ± √29) / 2." },
+        { text: "x = −3/2 ± √(29/4)", correct: false, fb: "Almost! Don't leave a perfect-square denominator 4 inside the radical: simplify √(29/4) to √29 / 2." },
+        { text: "x = (3 ± √29) / 2", correct: false, fb: "Watch the sign when subtracting 3/2 from both sides: x + 3/2 = ±√29 / 2 gives −3/2, not +3/2." },
+        { text: "x = (−3 ± √29) / 4", correct: false, fb: "The denominator after taking √4 is 2, not 4." }
+      ]
+    },
+    {
+      type: "mcq",
+      sec: "Vertex & Radicals",
+      q: "For the quadratic function f(x) = −2(x − 4)² + 7, what are the Domain and Range?",
+      hint: "a = −2 means the parabola opens DOWNWARD from vertex (4, 7). Which coordinate (x or y) bounds the Range?",
+      options: [
+        { text: "Domain: (−∞, ∞);  Range: [4, ∞)", correct: false, fb: "Trap! 4 is the x-coordinate h (axis of symmetry), NOT a y-value in the Range!" },
+        { text: "Domain: (−∞, ∞);  Range: [7, ∞)", correct: false, fb: "You used the right number (7), but check the direction: a = −2 < 0 opens DOWNWARD, so y goes below 7!" },
+        { text: "Domain: (−∞, ∞);  Range: (−∞, 7]", correct: true, fb: "Spot on! Vertex (4, 7) is a maximum because a = −2 < 0, so Range is (−∞, 7]." },
+        { text: "Domain: [4, ∞);  Range: (−∞, 7]", correct: false, fb: "A quadratic polynomial accepts every real x-value, so the Domain is always (−∞, ∞)." }
+      ]
+    },
+    {
+      type: "mcq",
+      sec: "Complex & Systems",
+      q: "Solve 5x² − 6x + 5 = 0 in simplest a ± bi form.",
+      hint: "Compute the discriminant b² − 4ac = (−6)² − 4(5)(5) = 36 − 100. Don't lose the i!",
+      options: [
+        { text: "x = 7/5 or x = −1/5", correct: false, fb: "Careful! The discriminant is −64, not +64. You dropped the imaginary unit i and combined real and imaginary terms!" },
+        { text: "x = (3 ± 4i) / 5", correct: true, fb: "Clean! (6 ± √(−64)) / 10 = (6 ± 8i) / 10, then divide top and bottom by 2 to get (3 ± 4i) / 5." },
+        { text: "x = (6 ± 8i) / 5", correct: false, fb: "You reduced 8i/10? Remember 2a = 10, so divide BOTH terms and 10 by 2, or keep 10 in the denominator before reducing." },
+        { text: "x = (−3 ± 4i) / 5", correct: false, fb: "Check −b in the Quadratic Formula: −(−6) = +6, not −6." }
+      ]
+    },
+    {
+      type: "mcq",
+      sec: "Complex & Systems",
+      q: "Multiply (4 − 3i)(2 + 5i) and write the result in standard a + bi form.",
+      hint: "Distribute all four products and substitute i² = −1 carefully on −15i².",
+      options: [
+        { text: "−7 + 14i", correct: false, fb: "Sign slip on i²! −15i² = −15(−1) = +15, so 8 + 15 = 23, not 8 − 15." },
+        { text: "23 − 14i", correct: false, fb: "Check the middle terms: +20i − 6i = +14i, not −14i." },
+        { text: "8 + 14i", correct: false, fb: "Don't drop the −15i² term — it converts to real number +15!" },
+        { text: "23 + 14i", correct: true, fb: "Yes! 8 + 20i − 6i − 15i² = 8 + 14i + 15 = 23 + 14i." }
+      ]
+    },
+    {
+      type: "mcq",
+      sec: "Complex & Systems",
+      q: "Solve the linear-quadratic system:  y = x² − 3x + 2  and  y = x − 1.",
+      hint: "Set x² − 3x + 2 = x − 1, factor to find x, then substitute EACH x back into y = x − 1.",
+      options: [
+        { text: "x = 1 and x = 3 only", correct: false, fb: "You solved for x correctly, but a system in x and y requires full ordered pairs (x, y)!" },
+        { text: "(1, 2) and (3, 0)", correct: false, fb: "Check y = x − 1 carefully: when x = 1, y = 0; when x = 3, y = 2." },
+        { text: "(1, 0) and (3, 2)", correct: true, fb: "Great! x² − 4x + 3 = (x − 1)(x − 3) = 0 gives x = 1 → (1, 0) and x = 3 → (3, 2)." },
+        { text: "(−1, −2) and (−3, −4)", correct: false, fb: "Watch signs when solving x² − 4x + 3 = 0: the factors are (x − 1)(x − 3), so roots are positive." }
+      ]
+    },
+    {
+      type: "mcq",
+      sec: "Inequalities",
+      q: "Which graph description matches the inequality  y > x² − 2x − 8 ?",
+      hint: "Look at > (dashed vs. solid) and plug test point (0, 0) into 0 > 0 − 0 − 8.",
+      options: [
+        { text: "Dashed parabola opening upward, shaded inside (above the vertex), because (0, 0) makes 0 > −8 TRUE.", correct: true, fb: "Exact! Strict > means dashed boundary, and since (0, 0) is inside the bowl and satisfies 0 > −8, shade inside." },
+        { text: "Solid parabola opening upward, shaded inside (above the vertex).", correct: false, fb: "Strict > (no equals bar) uses a DASHED parabola, not solid." },
+        { text: "Dashed parabola opening upward, shaded outside (below the parabola).", correct: false, fb: "Test (0, 0): 0 > 0² − 2(0) − 8 gives 0 > −8, which is TRUE! Shade the region containing (0, 0)." },
+        { text: "Dashed parabola opening downward, shaded inside.", correct: false, fb: "Leading coefficient +1 means the parabola opens upward." }
+      ]
+    },
+    {
+      type: "mcq",
+      sec: "Word Problems",
+      q: "When modeling a rectangular garden's side length x (in feet), factoring gives (3x + 14)(x − 6) = 0. What is the valid side length x?",
+      hint: "Can a physical side length be negative? Do NOT multiply the two roots together!",
+      options: [
+        { text: "x = −28 ft (the product of 6 and −14/3)", correct: false, fb: "Major trap! Never multiply two roots together! Reject the negative root −14/3 because length cannot be negative." },
+        { text: "x = 6 ft only (reject x = −14/3)", correct: true, fb: "Correct! Setting each factor to 0 yields x = −14/3 (impossible negative length) and x = 6 ft (valid)." },
+        { text: "Both x = 6 ft and x = −14/3 ft", correct: false, fb: "Physical lengths must be positive, so −14/3 must be rejected." },
+        { text: "x = 14/3 ft", correct: false, fb: "3x + 14 = 0 solves to x = −14/3, not +14/3." }
+      ]
+    },
+    {
+      type: "mcq",
+      sec: "Word Problems",
+      q: "A ball's height in feet is h(t) = −16t² + 48t + 20. Which inequality finds when it is MORE than 52 ft high, and what is the interval?",
+      hint: "Write −16t² + 48t + 20 > 52 and move 52 to the left side before factoring out −16.",
+      options: [
+        { text: "−16t² + 48t + 20 > 0;  −0.37 < t < 3.37 s", correct: false, fb: "Setting h(t) > 0 solves for when the ball is above the ground (0 ft), NOT above 52 ft!" },
+        { text: "−16t² + 48t − 52 > 0;  no solution", correct: false, fb: "You forgot the +20 constant when subtracting 52: 20 − 52 = −32, not −52." },
+        { text: "−16t² + 48t + 72 > 0;  t < 4.13 s", correct: false, fb: "Subtract 52 from both sides (20 − 52 = −32), don't add 52." },
+        { text: "−16t² + 48t − 32 > 0;  1 < t < 2 s", correct: true, fb: "Awesome! −16(t² − 3t + 2) > 0 ⇒ (t − 1)(t − 2) < 0, so the ball stays above 52 ft for 1 < t < 2 s." }
+      ]
+    },
+    {
+      type: "mcq",
+      sec: "Word Problems",
+      q: "A hill curve y = −0.02x² + 120 meets a ramp y = 0.4x + 70 (for horizontal distance x ≥ 0), giving x² + 20x − 2500 = 0 and candidates x = −10 ± 10√26. Which value of x is valid?",
+      hint: "Estimate 10√26 ≈ 50.99. Which sign (+ or −) keeps horizontal distance x ≥ 0?",
+      options: [
+        { text: "x = −10 + 10√26 ≈ 40.99 m", correct: true, fb: "Spot on! −10 + 50.99 ≈ 40.99 m is positive, whereas −10 − 50.99 ≈ −60.99 m is negative and rejected." },
+        { text: "x = −10 − 10√26 ≈ −60.99 m", correct: false, fb: "Since x ≥ 0 represents forward horizontal distance, the negative root is invalid." },
+        { text: "Both −10 ± 10√26", correct: false, fb: "Check the domain constraint x ≥ 0 given in the problem." },
+        { text: "x = 25 m", correct: false, fb: "Plug 25 back in: 25² + 20(25) − 2500 = −1375 ≠ 0." }
+      ]
+    },
+    {
+      type: "drill",
+      id: "u2-d10",
+      sec: "Vertex & Radicals",
+      q: "Active Recall: Rewrite  x² − 6x + 13 = 0  by completing the square in the form  (x − p)² = q. Enter p and q.",
+      hint: "Half of −6 is −3, and (−3)² = 9. Subtract 13 from both sides, then add 9 to both sides.",
+      fields: [
+        { key: "p", label: "Value of p in (x − p)²", expected: 3 },
+        { key: "q", label: "Value of q on right side", expected: -4 }
+      ],
+      solutionHtml: `
+        <strong>Worked Solution:</strong><br/>
+        <span class="math">x<sup>2</sup> &minus; 6x = &minus;13</span> &rarr; add <span class="math">(&minus;6/2)<sup>2</sup> = 9</span> to both sides:<br/>
+        <span class="math">(x &minus; 3)<sup>2</sup> = &minus;13 + 9 = <strong>&minus;4</strong></span>.<br/>
+        So <strong>p = 3</strong>, <strong>q = &minus;4</strong> (and solving gives <span class="math">x = 3 &plusmn; 2i</span>).`
+    },
+    {
+      type: "drill",
+      id: "u2-d11",
+      sec: "Word Problems",
+      q: "Active Recall: A right triangle has legs x and x + 7, and hypotenuse x + 8. Find the valid leg x AND the hypotenuse length!",
+      hint: "Solve x² + (x + 7)² = (x + 8)², reject the negative root, then compute x + 8.",
+      fields: [
+        { key: "x", label: "Valid leg x", expected: 5 },
+        { key: "hyp", label: "Hypotenuse (x + 8)", expected: 13 }
+      ],
+      solutionHtml: `
+        <strong>Worked Solution:</strong><br/>
+        <span class="math">x<sup>2</sup> + (x<sup>2</sup> + 14x + 49) = x<sup>2</sup> + 16x + 64 &rArr; x<sup>2</sup> &minus; 2x &minus; 15 = 0</span>.<br/>
+        Factor: <span class="math">(x &minus; 5)(x + 3) = 0</span>. Reject <span class="math">x = &minus;3</span> (negative length).<br/>
+        Keep <strong>x = 5</strong> &rArr; legs are <span class="math">5</span> and <span class="math">12</span>, and hypotenuse is <strong>13</strong> (<span class="math">5-12-13</span> right triangle!).`
+    },
+    {
+      type: "drill",
+      id: "u2-d12",
+      sec: "Word Problems",
+      q: "Active Recall: A square-base prism (base x by x, height x + 2) has total surface area 2x² + 4x(x + 2) = 128 cm². Find x AND the prism's volume.",
+      hint: "Simplify 6x² + 8x − 128 = 0 by dividing by 2 (3x² + 4x − 64 = 0), factor, keep x > 0, then compute V = x²(x + 2).",
+      fields: [
+        { key: "x", label: "Valid base side x (cm)", expected: 4 },
+        { key: "vol", label: "Volume (cm³)", expected: 96 }
+      ],
+      solutionHtml: `
+        <strong>Worked Solution:</strong><br/>
+        <span class="math">6x<sup>2</sup> + 8x &minus; 128 = 0 &rArr; 3x<sup>2</sup> + 4x &minus; 64 = 0 &rArr; (3x + 16)(x &minus; 4) = 0</span>.<br/>
+        Reject <span class="math">x = &minus;16/3</span>. Keep <strong>x = 4 cm</strong> (height <span class="math">= 6 cm</span>).<br/>
+        Volume <span class="math">= 4<sup>2</sup> &times; 6 = <strong>96 cm<sup>3</sup></strong></span>.`
+    }
+  ];
+
+  const masteredSet = new Set();
+  let currentFilter = "all";
+
+  function updateScore() {
+    document.getElementById("header-score").textContent = `Practice: ${masteredSet.size} / ${quizItems.length} Mastered`;
+  }
+
+  function parseMathVal(str) {
+    const s = String(str).trim().replace(/\s+/g, "");
+    if (!s) return NaN;
+    if (/^[+-]?\d+\/[+-]?\d+$/.test(s)) {
+      const [num, den] = s.split("/").map(Number);
+      return den === 0 ? NaN : num / den;
+    }
+    const v = Number(s);
+    return Number.isFinite(v) ? v : NaN;
+  }
+
+  function renderQuiz() {
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = quizItems.map((item, qi) => {
+      const hidden = currentFilter !== "all" && item.sec !== currentFilter ? 'style="display:none;"' : "";
+      if (item.type === "mcq") {
+        return `
+          <div class="quiz-card" id="qcard-${qi}" data-sec="${item.sec}" ${hidden}>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="pill">${item.sec} &nbsp;&bull;&nbsp; Q${qi + 1} of ${quizItems.length}</span>
+              <button class="btn" data-hint="${qi}">Need a Hint?</button>
+            </div>
+            <div class="quiz-q math">${item.q}</div>
+            <div id="qhint-${qi}" class="callout callout-warn" style="display:none; margin-bottom:10px;">
+              <strong>Hint:</strong> ${item.hint}
+            </div>
+            <div>
+              ${item.options.map((opt, oi) => `
+                <button class="quiz-opt" data-qi="${qi}" data-oi="${oi}">
+                  <strong>${String.fromCharCode(65 + oi)}.</strong> <span class="math">${opt.text}</span>
+                </button>`).join("")}
+            </div>
+            <div class="quiz-feedback" id="qfb-${qi}"></div>
+          </div>`;
+      }
+      return `
+        <div class="quiz-card" id="qcard-${qi}" data-sec="${item.sec}" ${hidden}>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="pill">${item.sec} &nbsp;&bull;&nbsp; Q${qi + 1} of ${quizItems.length} (Active Recall)</span>
+            <button class="btn" data-hint="${qi}">Need a Hint?</button>
+          </div>
+          <div class="quiz-q math">${item.q}</div>
+          <div id="qhint-${qi}" class="callout callout-warn" style="display:none; margin-bottom:10px;">
+            <strong>Hint:</strong> ${item.hint}
+          </div>
+          <div class="drill-row">
+            ${item.fields.map(f => `
+              <div class="drill-field">
+                <label for="${item.id}-${f.key}">${f.label}</label>
+                <input class="drill-input" id="${item.id}-${f.key}" type="text" inputmode="decimal" placeholder="?" />
+              </div>`).join("")}
+            <button class="btn btn-primary" data-check-drill="${qi}">Check Answer</button>
+            <button class="btn" data-sol-drill="${qi}">Show Worked Solution</button>
+          </div>
+          <div class="quiz-feedback" id="qfb-${qi}"></div>
+          <div class="callout" id="qsol-${qi}" style="display:none;">${item.solutionHtml}</div>
+        </div>`;
+    }).join("");
+
+    container.querySelectorAll("[data-hint]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById("qhint-" + btn.dataset.hint);
+        el.style.display = el.style.display === "none" ? "block" : "none";
+      });
+    });
+
+    container.querySelectorAll(".quiz-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qi = parseInt(btn.dataset.qi, 10);
+        const oi = parseInt(btn.dataset.oi, 10);
+        const opt = quizItems[qi].options[oi];
+        const card = document.getElementById("qcard-" + qi);
+        card.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("correct", "wrong"));
+        btn.classList.add(opt.correct ? "correct" : "wrong");
+
+        const fb = document.getElementById("qfb-" + qi);
+        fb.style.display = "block";
+        fb.className = "quiz-feedback " + (opt.correct ? "callout callout-success" : "callout callout-error");
+        fb.innerHTML = (opt.correct ? "<strong>Correct!</strong> " : "<strong>Not quite &mdash; check why:</strong> ") + opt.fb;
+
+        if (opt.correct) {
+          masteredSet.add(qi);
+          updateScore();
+        }
+      });
+    });
+
+    container.querySelectorAll("[data-check-drill]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qi = parseInt(btn.dataset.checkDrill, 10);
+        const item = quizItems[qi];
+        const fb = document.getElementById("qfb-" + qi);
+        fb.style.display = "block";
+
+        let allOk = true;
+        const notes = [];
+        item.fields.forEach(f => {
+          const inp = document.getElementById(`${item.id}-${f.key}`);
+          const val = parseMathVal(inp.value);
+          if (Number.isNaN(val)) {
+            allOk = false;
+            notes.push(`${f.label}: please enter a number.`);
+          } else if (Math.abs(val - f.expected) < 0.015) {
+            notes.push(`${f.label} ✓`);
+          } else {
+            allOk = false;
+            notes.push(`${f.label}: not ${inp.value.trim()} — re-check your algebra or open Hint.`);
+          }
+        });
+
+        fb.className = "quiz-feedback " + (allOk ? "callout callout-success" : "callout callout-error");
+        fb.innerHTML = (allOk ? "<strong>Mastered!</strong> " : "<strong>Check again:</strong> ") + notes.join(" &nbsp;|&nbsp; ");
+        if (allOk) {
+          masteredSet.add(qi);
+          updateScore();
+        }
+      });
+    });
+
+    container.querySelectorAll("[data-sol-drill]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById("qsol-" + btn.dataset.solDrill);
+        el.style.display = el.style.display === "none" ? "block" : "none";
+      });
+    });
+  }
+
+  document.querySelectorAll("#quiz-filters .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#quiz-filters .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll(".quiz-card").forEach(card => {
+        card.style.display = (currentFilter === "all" || card.dataset.sec === currentFilter) ? "block" : "none";
+      });
+    });
+  });
+
+  document.getElementById("btn-reset-quiz").addEventListener("click", () => {
+    masteredSet.clear();
+    updateScore();
+    renderQuiz();
+  });
+  renderQuiz();
+
+  function redrawAll() {
+    draw1A();
+    draw2A();
+    draw2B();
+  }
+
+  window.addEventListener("resize", () => requestAnimationFrame(redrawAll));
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", () => requestAnimationFrame(redrawAll));
+  }
+  requestAnimationFrame(redrawAll);
+})();
+</script>
+</body>
+</html>
