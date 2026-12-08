@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unit 4 Calculus — Interactive Concept Lab (4.1–4.3)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background, #f6f8fb);
+    color: var(--foreground, #0f172a);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout Container */
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 18px 56px;
+  }
+
+  /* Header */
+  .hero {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--foreground, #0f172a);
+  }
+  .hero-sub {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--muted-foreground, #475569);
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--secondary, #eef2ff);
+    color: var(--secondary-foreground, #3730a3);
+    border: 1px solid var(--border, #c7d2fe);
+  }
+  .pill-score {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--success, #047857);
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+
+  /* Navigation Tabs */
+  .tab-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted-foreground, #475569);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 9px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover {
+    background: var(--card, #ffffff);
+    color: var(--foreground, #0f172a);
+    border-color: var(--border, #e2e8f0);
+  }
+  .tab-btn.active {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--foreground, #0f172a);
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--foreground, #0f172a);
+  }
+  .muted { color: var(--muted-foreground, #475569); }
+  .small { font-size: 12.5px; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 820px) {
+    .grid-2 { grid-template-columns: 1.25fr 1fr; }
+    .grid-2-eq { grid-template-columns: 1fr 1fr; }
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+  }
+
+  /* Math Typography */
+  .math {
+    font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+    font-size: 1.08em;
+    letter-spacing: 0.01em;
+  }
+  .math-lg {
+    font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 0.9em;
+    line-height: 1.1;
+  }
+  .frac > span:first-child {
+    border-bottom: 1.4px solid currentColor;
+    padding: 0 3px 1px;
+  }
+  .frac > span:last-child {
+    padding: 1px 3px 0;
+  }
+  .int-sym {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin-right: 3px;
+  }
+  .int-sign {
+    font-size: 1.75em;
+    line-height: 1;
+    font-weight: 400;
+  }
+  .int-limits {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 0.65em;
+    line-height: 1.05;
+    margin-left: 1px;
+    min-height: 2em;
+  }
+  .sum-sym {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1;
+    margin: 0 3px;
+  }
+  .sum-top, .sum-bot { font-size: 0.62em; }
+  .sum-main { font-size: 1.55em; line-height: 0.95; }
+
+  /* Controls */
+  .control-group {
+    margin-bottom: 14px;
+  }
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .mono-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--secondary, #f1f5f9);
+    color: var(--foreground, #0f172a);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary, #2563eb);
+    cursor: pointer;
+    height: 6px;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border, #cbd5e1);
+    background: var(--background, #f8fafc);
+    color: var(--foreground, #0f172a);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .btn:hover {
+    border-color: var(--primary, #2563eb);
+    color: var(--primary, #2563eb);
+  }
+  .btn.active, .btn-primary {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+  }
+  .btn-primary:hover {
+    opacity: 0.92;
+    color: var(--primary-foreground, #ffffff);
+  }
+  .btn-success {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: var(--success, #047857);
+  }
+
+  /* Canvas Frame */
+  .canvas-box {
+    position: relative;
+    width: 100%;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--background, #fbfdff);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 340px;
+  }
+  @media (max-width: 600px) {
+    canvas { height: 270px; }
+  }
+
+  /* Callouts & Metric Boxes */
+  .callout {
+    border-left: 4px solid var(--primary, #2563eb);
+    background: rgba(37, 99, 235, 0.06);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+    font-size: 13.5px;
+  }
+  .callout-warn {
+    border-left-color: var(--warning, #d97706);
+    background: rgba(245, 158, 11, 0.09);
+  }
+  .callout-success {
+    border-left-color: var(--success, #059669);
+    background: rgba(16, 185, 129, 0.09);
+  }
+  .callout-error {
+    border-left-color: var(--error, #dc2626);
+    background: rgba(220, 38, 38, 0.08);
+  }
+
+  .stat-card {
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--background, #f8fafc);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted-foreground, #64748b);
+    margin-bottom: 2px;
+  }
+  .stat-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--foreground, #0f172a);
+  }
+
+  /* Interactive Vocabulary & Sigma Mapper */
+  .anatomy-eq {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 18px 14px;
+    border-radius: 12px;
+    background: var(--background, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    margin-bottom: 12px;
+  }
+  .tok {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.15s ease;
+    font-weight: 600;
+  }
+  .tok:hover, .tok.selected {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  }
+  .tok-amber { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); }
+  .tok-blue  { background: rgba(37, 99, 235, 0.14); border-color: rgba(37, 99, 235, 0.45); }
+  .tok-green { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); }
+  .tok-purple{ background: rgba(139, 92, 246, 0.15); border-color: rgba(139, 92, 246, 0.45); }
+  .tok-rose  { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.45); }
+  .tok.selected { outline: 2.5px solid var(--foreground, #0f172a); outline-offset: 2px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+  }
+  th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, #64748b);
+    background: var(--background, #f8fafc);
+  }
+  tr.hover-row { cursor: pointer; transition: background 0.12s; }
+  tr.hover-row:hover, tr.hover-row.highlighted { background: rgba(37, 99, 235, 0.1); }
+
+  /* Stepper Cards */
+  .step-box {
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: var(--background, #f8fafc);
+  }
+  .step-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-right: 6px;
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+  }
+
+  /* Quiz */
+  .quiz-card {
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    background: var(--card, #ffffff);
+  }
+  .quiz-q {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 8px 0 12px;
+  }
+  .quiz-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border, #cbd5e1);
+    background: var(--background, #f8fafc);
+    color: var(--foreground, #0f172a);
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .quiz-opt:hover { border-color: var(--primary, #2563eb); }
+  .quiz-opt.correct {
+    border-color: var(--success, #059669);
+    background: rgba(16, 185, 129, 0.13);
+    font-weight: 600;
+  }
+  .quiz-opt.wrong {
+    border-color: var(--error, #dc2626);
+    background: rgba(220, 38, 38, 0.1);
+  }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: none;
+  }
+
+  /* Links */
+  a.ext-link {
+    color: var(--link, #2563eb);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a.ext-link:hover { text-decoration: underline; }
+
+  /* Number Line SVG helper */
+  .nline-box {
+    width: 100%;
+    overflow-x: auto;
+    padding: 8px 0;
+  }
+  .tag-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 6px;
+  }
+  .tag-over  { background: rgba(245, 158, 11, 0.16); color: var(--warning, #b45309); }
+  .tag-under { background: rgba(37, 99, 235, 0.14); color: var(--primary, #1d4ed8); }
+  .tag-exact { background: rgba(16, 185, 129, 0.16); color: var(--success, #047857); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- HEADER -->
+  <header class="hero">
+    <div>
+      <div style="margin-bottom:6px;"><a class="ext-link" href="../../index.html" style="font-size:13px;">&larr; Back to Study Hub</a></div>
+      <h1 class="hero-title">Unit 4 Calculus — Interactive Concept Lab</h1>
+      <p class="hero-sub">Aligned to <strong>Unit 4 Notes (4.1–4.3)</strong> &amp; AP Calculus AB Unit 6 Foundations</p>
+    </div>
+    <div class="hero-badges">
+      <span class="pill">Scope: 4.1–4.3 (Pre-FTC)</span>
+      <span class="pill pill-score" id="header-score">Concept Check: 0 / 8 Mastered</span>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tab-bar" role="tablist" aria-label="Unit 4 Sections">
+    <button class="tab-btn active" data-tab="tab-41">4.1 Antiderivatives &amp; +C</button>
+    <button class="tab-btn" data-tab="tab-42">4.2 Area &amp; 4 Approximations</button>
+    <button class="tab-btn" data-tab="tab-43">4.3 Riemann Sums &amp; Definite Integrals</button>
+    <button class="tab-btn" data-tab="tab-quiz">Concept Check (8 Questions)</button>
+    <button class="tab-btn" data-tab="tab-guide">Notes Audit &amp; Khan Academy</button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: 4.1 ANTIDERIVATIVES & INDEFINITE INTEGRALS                     -->
+  <!-- ===================================================================== -->
+  <section id="tab-41" class="tab-panel active">
+
+    <div class="card">
+      <h2>1. Core Intuition: Why Does Every Indefinite Integral Need <span class="math">+ C</span>?</h2>
+      <p class="muted">
+        Differentiation asks: <em>"Given a curve, what is its slope?"</em>
+        Antidifferentiation reverses the question: <em>"Given the slope formula <span class="math">f'(x)</span>, what was the original curve?"</em>
+        Drag <strong><span class="math">C</span></strong> below — notice how the entire curve shifts vertically while the tangent line at <span class="math">x<sub>0</sub></span> stays <strong>perfectly parallel</strong>!
+      </p>
+
+      <div class="btn-row">
+        <button class="btn active" data-de="quad">Note Example (p. 2): dy/dx = 2x, point (2, 8)</button>
+        <button class="btn" data-de="cos">Trig Example: dy/dx = cos(x), point (0, 3)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="canvas-box">
+          <canvas id="canvas-41"></canvas>
+        </div>
+        <div>
+          <div class="control-group">
+            <div class="control-label">
+              <span>Constant of Integration (<span class="math">C</span>)</span>
+              <span class="mono-val" id="val-c">C = 0.0</span>
+            </div>
+            <input type="range" id="slider-c" min="-6" max="6" step="0.5" value="0" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Inspect Tangent Slope at <span class="math">x<sub>0</sub></span></span>
+              <span class="mono-val" id="val-x0">x₀ = 1.0</span>
+            </div>
+            <input type="range" id="slider-x0" min="-2.5" max="2.5" step="0.25" value="1" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-toggle-pt">Show Target Point (2, 8)</button>
+            <button class="btn btn-success" id="btn-snap-c">Snap to Particular Solution</button>
+          </div>
+
+          <div class="stat-card" style="margin-bottom:10px;">
+            <div class="stat-label">Current Curve &amp; Slope at <span id="readout-x0-lbl">x = 1.0</span></div>
+            <div class="stat-value math" id="readout-eq41">y = x² + 0</div>
+            <div class="small muted" id="readout-slope41" style="margin-top:4px;">Slope dy/dx = 2(1.0) = 2.00 — identical for every value of C!</div>
+          </div>
+
+          <div id="particular-status" class="callout">
+            <strong>Takeaway (Unit 4 Notes, p. 2):</strong> Derivatives do <em>not</em> have a unique antiderivative. Adding any constant <span class="math">C</span> disappears when differentiating (<span class="math">d/dx[C] = 0</span>), creating an infinite <strong>family of antiderivatives</strong>. You need <strong>one point</strong> to lock in a single <strong>particular solution</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vocabulary Explorer -->
+    <div class="card">
+      <h2>2. Anatomy of an Indefinite Integral (Click Any Piece!)</h2>
+      <p class="muted small">Directly mirrors the Vocabulary box on Page 2 of your notes. Click each colored piece to see its exact role.</p>
+
+      <div class="anatomy-eq math-lg" id="vocab-bar">
+        <span>y =</span>
+        <span class="tok tok-amber selected" data-v="sign">∫</span>
+        <span class="tok tok-amber" data-v="integrand">2x</span>
+        <span class="tok tok-amber" data-v="dx">dx</span>
+        <span>=</span>
+        <span class="tok tok-blue" data-v="anti">x²</span>
+        <span class="tok tok-blue" data-v="const">+ C</span>
+      </div>
+
+      <div class="callout" id="vocab-desc">
+        <strong>Integral Sign (∫):</strong> Means "undo the derivative." Together, the yellow group <span class="math">∫ 2x dx</span> is called the <strong>Indefinite Integral</strong>.
+      </div>
+    </div>
+
+    <!-- Integration Rules + Rewrite Studio -->
+    <div class="grid-2 grid-2-eq">
+      <div class="card">
+        <h2>3. The 11 Basic Integration Rules (Notes p. 3)</h2>
+        <div class="callout callout-warn">
+          <strong>Watch Out on Rule #5!</strong> On Page 3 of your notes, Rule #5 is missing <strong><span class="math">+ C</span></strong> and the condition <strong><span class="math">n ≠ −1</span></strong>. Always write:
+          <span class="math">∫ x<sup>n</sup> dx = <span class="frac"><span>x<sup>n+1</sup></span><span>n+1</span></span> + C &nbsp;(n ≠ −1)</span>.
+          (If <span class="math">n = −1</span>, dividing by <span class="math">n + 1 = 0</span> is impossible!)
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Derivative Fact</th><th>Reverse Integration Rule</th></tr>
+            </thead>
+            <tbody class="math">
+              <tr><td>1</td><td>d/dx[C] = 0</td><td>∫ 0 dx = C</td></tr>
+              <tr><td>2</td><td>d/dx[kx] = k</td><td>∫ k dx = kx + C</td></tr>
+              <tr><td>3</td><td>d/dx[k·f(x)] = k·f'(x)</td><td>∫ k·f'(x) dx = k·F(x) + C</td></tr>
+              <tr><td>4</td><td>d/dx[f ± g] = f' ± g'</td><td>∫ (f' ± g') dx = F(x) ± G(x) + C</td></tr>
+              <tr style="background:rgba(245,158,11,0.1);"><td><strong>5</strong></td><td>d/dx[x<sup>n</sup>] = n x<sup>n−1</sup></td><td><strong>∫ x<sup>n</sup> dx = x<sup>n+1</sup>/(n+1) + C &nbsp;(n ≠ −1)</strong></td></tr>
+              <tr><td>6</td><td>d/dx[sin x] = cos x</td><td>∫ cos x dx = sin x + C</td></tr>
+              <tr><td>7</td><td>d/dx[cos x] = −sin x</td><td>∫ sin x dx = −cos x + C</td></tr>
+              <tr><td>8</td><td>d/dx[tan x] = sec²x</td><td>∫ sec²x dx = tan x + C</td></tr>
+              <tr><td>9</td><td>d/dx[cot x] = −csc²x</td><td>∫ csc²x dx = −cot x + C</td></tr>
+              <tr><td>10</td><td>d/dx[sec x] = sec x tan x</td><td>∫ sec x tan x dx = sec x + C</td></tr>
+              <tr><td>11</td><td>d/dx[csc x] = −csc x cot x</td><td>∫ csc x cot x dx = −csc x + C</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. "No Product or Quotient Rule!" — Rewrite First</h2>
+        <p class="muted small">
+          You <strong>cannot</strong> integrate the top and bottom of a fraction separately, or two factors separately. First use algebra or trig identities to rewrite into basic terms! Click through the Page 4 examples:
+        </p>
+
+        <div class="btn-row" id="rewrite-picker">
+          <button class="btn active" data-rw="0">Ex #2: √x</button>
+          <button class="btn" data-rw="1">Ex #3: 1/x⁴</button>
+          <button class="btn" data-rw="2">Ex #5: (2x+1)(x−3)</button>
+          <button class="btn" data-rw="3">Ex #6: (x+2)/√x</button>
+          <button class="btn" data-rw="4">Ex #7: sin x / cos²x</button>
+        </div>
+
+        <div id="rewrite-stage"></div>
+
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-primary" id="btn-rw-next">Reveal Next Step</button>
+          <button class="btn" id="btn-rw-reset">Reset Steps</button>
+        </div>
+
+        <div class="callout callout-success" style="margin-top:14px;">
+          <strong>Physics Tie-In (Notes p. 4):</strong><br/>
+          <span class="math">∫ acceleration dt = velocity</span> &nbsp;&nbsp;|&nbsp;&nbsp;
+          <span class="math">∫ velocity dt = position</span><br/>
+          <span class="small muted">Just like going backward from derivative → original function!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: 4.2 APPROXIMATING AREA (4 METHODS)                             -->
+  <!-- ===================================================================== -->
+  <section id="tab-42" class="tab-panel">
+
+    <div class="card">
+      <h2>1. Area Approximation Lab: Right, Left, Midpoint &amp; Trapezoidal</h2>
+      <p class="muted">
+        To approximate area under a curve on <span class="math">[a, b]</span> with <span class="math">n</span> equal subintervals, each strip has width
+        <span class="math">Δx = <span class="frac"><span>b − a</span><span>n</span></span></span>.
+        Test all 4 methods on the Page 5–6 example (<span class="math">f(x) = x² + 1</span> on <span class="math">[1, 3]</span>, <span class="math">n = 4</span>), then switch to decreasing/concave-down functions to see how over- and under-estimates flip!
+      </p>
+
+      <div class="btn-row" id="fn42-picker">
+        <button class="btn active" data-fn42="note">Notes p.5: x²+1 on [1,3] (Inc, CU)</button>
+        <button class="btn" data-fn42="deccd">9 − x² on [0,3] (Dec, CD)</button>
+        <button class="btn" data-fn42="inccd">√x + 1 on [0,4] (Inc, CD)</button>
+        <button class="btn" data-fn42="deccu">8/x on [1,4] (Dec, CU)</button>
+      </div>
+
+      <div class="btn-row" id="method42-picker">
+        <button class="btn active" data-m42="right">Right Hand Sum</button>
+        <button class="btn" data-m42="left">Left Hand Sum</button>
+        <button class="btn" data-m42="mid">Midpoint Sum</button>
+        <button class="btn" data-m42="trap">Trapezoidal Sum</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="canvas-box">
+            <canvas id="canvas-42"></canvas>
+          </div>
+          <div class="control-group" style="margin-top:12px;">
+            <div class="control-label">
+              <span>Number of Subintervals (<span class="math">n</span>)</span>
+              <span class="mono-val" id="val-n42">n = 4  |  Δx = 0.500</span>
+            </div>
+            <input type="range" id="slider-n42" min="1" max="60" step="1" value="4" />
+            <div class="btn-row" style="margin-top:8px;">
+              <button class="btn" data-setn="4">n = 4 (Notes)</button>
+              <button class="btn" data-setn="8">n = 8</button>
+              <button class="btn" data-setn="20">n = 20</button>
+              <button class="btn" data-setn="60">n = 60 (Near Exact)</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="grid-4" style="grid-template-columns: 1fr 1fr; margin-bottom:12px;">
+            <div class="stat-card">
+              <div class="stat-label" id="lbl-approx42">Right Sum Estimate</div>
+              <div class="stat-value" id="val-approx42">12.7500</div>
+              <div class="small muted" id="val-frac42">= 51/4</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Exact Area</div>
+              <div class="stat-value" id="val-exact42">10.6667</div>
+              <div class="small muted" id="val-exact-frac42">= 32/3 = 10.6̄</div>
+            </div>
+          </div>
+
+          <div id="est-callout" class="callout callout-warn"></div>
+
+          <div class="stat-card" style="margin-top:10px;">
+            <div class="stat-label">Compare All 4 Methods at Current <span id="cmp-n-lbl">n = 4</span></div>
+            <div class="table-wrap" style="margin-top:6px;">
+              <table>
+                <thead>
+                  <tr><th>Method</th><th>Approx</th><th>Error</th><th>Status</th></tr>
+                </thead>
+                <tbody id="cmp-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strip Breakdown Table -->
+      <div style="margin-top:16px;" id="strip-table-wrap">
+        <h3>Subinterval Breakdown <span class="small muted">(Hover any row to highlight that rectangle/trapezoid on the graph!)</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Strip i</th><th>Subinterval</th><th>Sample Point(s)</th><th>Height Formula</th><th>Strip Area</th></tr>
+            </thead>
+            <tbody id="strip-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decision Matrix -->
+    <div class="card">
+      <h2>2. How to Predict Overestimate vs. Underestimate (Without Calculating!)</h2>
+      <p class="muted small">This is one of the highest-frequency conceptual questions on Unit 4 tests &amp; AP Calculus AB (Topic 6.2). Notice the two different curve features that control them:</p>
+      <div class="grid-2 grid-2-eq">
+        <div class="step-box">
+          <h3>Left &amp; Right Sums → Controlled by <span style="color:var(--primary,#2563eb);">Increasing / Decreasing</span></h3>
+          <table>
+            <thead><tr><th>Function Behavior</th><th>Left Hand Sum</th><th>Right Hand Sum</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Increasing</strong> (going up)</td><td><span class="tag-badge tag-under">Underestimate</span></td><td><span class="tag-badge tag-over">Overestimate</span></td></tr>
+              <tr><td><strong>Decreasing</strong> (going down)</td><td><span class="tag-badge tag-over">Overestimate</span></td><td><span class="tag-badge tag-under">Underestimate</span></td></tr>
+            </tbody>
+          </table>
+          <p class="small muted" style="margin:8px 0 0;"><em>Why?</em> On an increasing interval, the right endpoint is the highest point (sticks above the curve) and the left endpoint is the lowest point (stays below the curve).</p>
+        </div>
+
+        <div class="step-box">
+          <h3>Trapezoidal &amp; Midpoint → Controlled by <span style="color:var(--primary,#2563eb);">Concavity</span></h3>
+          <table>
+            <thead><tr><th>Curve Shape</th><th>Trapezoidal Sum</th><th>Midpoint Sum</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Concave Up</strong> (∪)</td><td><span class="tag-badge tag-over">Overestimate</span></td><td><span class="tag-badge tag-under">Underestimate</span></td></tr>
+              <tr><td><strong>Concave Down</strong> (∩)</td><td><span class="tag-badge tag-under">Underestimate</span></td><td><span class="tag-badge tag-over">Overestimate</span></td></tr>
+            </tbody>
+          </table>
+          <p class="small muted" style="margin:8px 0 0;"><em>Why?</em> A trapezoid's top edge is a straight secant line connecting two points on the curve — on a ∪-shaped curve, that straight chord sits <em>above</em> the curve; on a ∩-shaped curve, it sits <em>below</em>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: 4.3 RIEMANN SUMS, SIGMA NOTATION & DEFINITE INTEGRALS          -->
+  <!-- ===================================================================== -->
+  <section id="tab-43" class="tab-panel">
+
+    <!-- Sigma to Definite Integral Mapper -->
+    <div class="card">
+      <h2>1. The Bridge: From <span class="math">Σ</span> (Finite Rectangles) to <span class="math">∫</span> (Exact Area)</h2>
+      <p class="muted">
+        Click any colored block in the Riemann Sum limit below to see exactly how each piece translates into the Definite Integral <span class="math">∫<sub>a</sub><sup>b</sup> f(x) dx</span>.
+      </p>
+
+      <div class="anatomy-eq math-lg" id="sigma-bar">
+        <span class="tok tok-purple selected" data-s="lim">lim<sub>n→∞</sub> Σ<sub>i=1</sub><sup>n</sup></span>
+        <span class="tok tok-green" data-s="func">f(</span>
+        <span class="tok tok-blue" data-s="start">a</span>
+        <span>+</span>
+        <span class="tok tok-amber" data-s="width"><span class="frac"><span>b − a</span><span>n</span></span></span>
+        <span class="tok tok-rose" data-s="idx">i</span>
+        <span class="tok tok-green" data-s="func">)</span>
+        <span>·</span>
+        <span class="tok tok-amber" data-s="width"><span class="frac"><span>b − a</span><span>n</span></span></span>
+        <span style="margin:0 6px;">=</span>
+        <span class="tok tok-purple" data-s="lim"><span class="int-sym"><span class="int-sign">∫</span><span class="int-limits"><span>b</span><span>a</span></span></span></span>
+        <span class="tok tok-green" data-s="func">f(x)</span>
+        <span class="tok tok-amber" data-s="width">dx</span>
+      </div>
+
+      <div class="callout" id="sigma-desc"></div>
+
+      <!-- AP Spotlight: Left sum i=0 vs i-1 -->
+      <div class="grid-2 grid-2-eq" style="margin-top:14px;">
+        <div class="step-box">
+          <h3>★ AP Spotlight (Notes p. 7): Two Ways to Write a Left Hand Sum</h3>
+          <p class="small muted">On <span class="math">[1, 3]</span> with <span class="math">n = 4</span> (<span class="math">Δx = 1/2</span>), a Left Sum must evaluate at <span class="math">x = 1, 1.5, 2, 2.5</span> (never touching <span class="math">3</span>). Both formulas produce the <strong>exact same 4 points</strong>:</p>
+          <div class="btn-row" id="left-idx-picker">
+            <button class="btn active" data-lidx="ap">Form A (AP Favorite): i = 1 to 4 with (i − 1)</button>
+            <button class="btn" data-lidx="zero">Form B: i = 0 to 3 with i</button>
+          </div>
+          <div id="left-idx-output" class="small"></div>
+        </div>
+
+        <div class="step-box">
+          <h3>Practice Reading a Riemann Sum Limit → Definite Integral</h3>
+          <p class="small muted">Pick an expression and decode <span class="math">Δx</span>, <span class="math">a</span>, <span class="math">b</span>, and <span class="math">f(x)</span>:</p>
+          <div class="btn-row" id="conv-picker">
+            <button class="btn active" data-cv="0">Notes p.7 (n=10)</button>
+            <button class="btn" data-cv="1">AP Style #1</button>
+            <button class="btn" data-cv="2">AP Style #2</button>
+          </div>
+          <div id="conv-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signed Area Interactive Lab -->
+    <div class="card">
+      <h2>2. Signed Area &amp; Geometric Definite Integrals Lab (Notes p. 8–9)</h2>
+      <p class="muted">
+        A definite integral computes <strong>Signed (Net) Area</strong>: region <em>above</em> the <span class="math">x</span>-axis is <strong>positive (+)</strong>; region <em>below</em> the <span class="math">x</span>-axis is <strong>negative (−)</strong>.
+        Try dragging <strong><span class="math">a</span></strong> past <strong><span class="math">b</span></strong> (<span class="math">a &gt; b</span>) to watch the sign flip automatically!
+      </p>
+
+      <div class="btn-row" id="fn43-picker">
+        <button class="btn active" data-fn43="lin">Notes p.9 #2: f(x) = 2x</button>
+        <button class="btn" data-fn43="circ">Notes p.9 #3: f(x) = √(25 − x²)</button>
+        <button class="btn" data-fn43="const">Notes p.9 #1: f(x) = 3</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="canvas-box">
+          <canvas id="canvas-43"></canvas>
+        </div>
+        <div>
+          <div class="control-group">
+            <div class="control-label">
+              <span>Lower Limit (<span class="math">a</span>)</span>
+              <span class="mono-val" id="val-a43">a = -1</span>
+            </div>
+            <input type="range" id="slider-a43" min="-4" max="4" step="1" value="-1" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Upper Limit (<span class="math">b</span>)</span>
+              <span class="mono-val" id="val-b43">b = 2</span>
+            </div>
+            <input type="range" id="slider-b43" min="-4" max="4" step="1" value="2" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="btn-swap-ab">Swap a &amp; b (Test Reversal!)</button>
+            <button class="btn" id="btn-equal-ab">Set a = b (Zero Width)</button>
+            <button class="btn" id="btn-reset-ab">Reset to Note Example</button>
+          </div>
+
+          <div class="grid-4" style="grid-template-columns:1fr 1fr; margin-bottom:10px;">
+            <div class="stat-card">
+              <div class="stat-label" id="lbl-int43">Definite Integral (Signed Area)</div>
+              <div class="stat-value" id="val-int43">+3.00</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total Geometric Area (Always ≥ 0)</div>
+              <div class="stat-value" id="val-tot43">5.00</div>
+            </div>
+          </div>
+
+          <div id="geo-explain43" class="callout"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Properties of Definite Integrals + Fixing Page 9 Trap -->
+    <div class="card">
+      <h2>3. Properties of Definite Integrals — Mastering Interval Splitting</h2>
+      <div class="grid-4" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-bottom:14px;">
+        <div class="step-box">
+          <span class="step-badge">Property 1</span><strong>Zero Width</strong>
+          <div class="math-lg" style="margin-top:6px;">
+            <span class="int-sym"><span class="int-sign">∫</span><span class="int-limits"><span>a</span><span>a</span></span></span> f(x) dx = 0
+          </div>
+          <div class="small muted">Width is <span class="math">a − a = 0</span>, so area is 0.</div>
+        </div>
+        <div class="step-box">
+          <span class="step-badge">Property 2</span><strong>Reversing Bounds</strong>
+          <div class="math-lg" style="margin-top:6px;">
+            <span class="int-sym"><span class="int-sign">∫</span><span class="int-limits"><span>b</span><span>a</span></span></span> f(x) dx = − <span class="int-sym"><span class="int-sign">∫</span><span class="int-limits"><span>a</span><span>b</span></span></span> f(x) dx
+          </div>
+          <div class="small muted">Walking right-to-left flips the sign of <span class="math">dx</span>.</div>
+        </div>
+        <div class="step-box" style="border-color:var(--warning,#d97706);">
+          <span class="step-badge" style="background:var(--warning,#d97706);">Property 3</span><strong>Additive Intervals</strong>
+          <div class="math-lg" style="margin-top:6px;">
+            <span class="int-sym"><span class="int-sign">∫</span><span class="int-limits"><span>b</span><span>a</span></span></span> f + <span class="int-sym"><span class="int-sign">∫</span><span class="int-limits"><span>c</span><span>b</span></span></span> f = <span class="int-sym"><span class="int-sign">∫</span><span class="int-limits"><span>c</span><span>a</span></span></span> f
+          </div>
+          <div class="small muted"><strong>Domino Rule:</strong> top bound <span class="math">b</span> of the 1st integral must match bottom bound <span class="math">b</span> of the 2nd!</div>
+        </div>
+      </div>
+
+      <!-- Interactive Number Line for Page 9 Ex #2 -->
+      <div class="step-box">
+        <h3>Interactive Walkthrough of Notes Page 9 Example #2 (Avoiding the "Double-Flip Trap")</h3>
+        <p class="small">
+          <strong>Given:</strong>
+          <span class="math">∫<sub>−2</sub><sup>5</sup> f(x) dx = 8</span> &nbsp;and&nbsp;
+          <span class="math">∫<sub>0</sub><sup>5</sup> f(x) dx = −3</span>. &nbsp;
+          <strong>Find:</strong> <span class="math">∫<sub>−2</sub><sup>0</sup> f(x) dx</span>.
+        </p>
+
+        <div class="nline-box">
+          <svg viewBox="0 0 680 128" width="100%" style="max-width:680px; display:block; margin:0 auto;" aria-label="Interval splitting diagram">
+            <!-- Full bar -2 to 5 -->
+            <rect x="70" y="14" width="540" height="24" rx="6" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Full interval [-2, 5]:  ∫ = 8</text>
+            <!-- Piece 1: -2 to 0 -->
+            <rect x="70" y="48" width="154" height="24" rx="6" fill="rgba(16,185,129,0.2)" stroke="#059669" stroke-width="1.5"/>
+            <text x="147" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">[-2, 0]:  ? (= 11)</text>
+            <!-- Piece 2: 0 to 5 -->
+            <rect x="228" y="48" width="382" height="24" rx="6" fill="rgba(245,158,11,0.2)" stroke="#d97706" stroke-width="1.5"/>
+            <text x="419" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">[0, 5]:  ∫ = -3</text>
+            <!-- Number line -->
+            <line x1="50" y1="98" x2="630" y2="98" stroke="currentColor" stroke-width="2" opacity="0.6"/>
+            <circle cx="70" cy="98" r="5" fill="#2563eb"/>
+            <text x="70" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">-2</text>
+            <circle cx="226" cy="98" r="5" fill="#059669"/>
+            <text x="226" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">0</text>
+            <circle cx="610" cy="98" r="5" fill="#d97706"/>
+            <text x="610" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">5</text>
+          </svg>
+        </div>
+
+        <div class="btn-row" id="prop-path-picker">
+          <button class="btn active" data-pp="a">Valid Path A: Subtract (Keep Bounds)</button>
+          <button class="btn" data-pp="b">Valid Path B: Domino Add (Flip Bounds)</button>
+          <button class="btn" data-pp="trap">⚠ The Double-Flip Trap (Notes p.9)</button>
+        </div>
+        <div id="prop-path-out" class="callout"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 4: CONCEPT CHECK (GUIDED QUIZ)                                    -->
+  <!-- ===================================================================== -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h2>Guided Concept Check (Sections 4.1–4.3)</h2>
+          <p class="muted small" style="margin:0;">Focus on <em>why</em>, not just memorizing formulas. Stuck? Click <strong>Need a Hint?</strong> before answering!</p>
+        </div>
+        <button class="btn" id="btn-reset-quiz">Reset All Questions</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 5: NOTES AUDIT & KHAN ACADEMY RESOURCES                           -->
+  <!-- ===================================================================== -->
+  <section id="tab-guide" class="tab-panel">
+
+    <div class="card">
+      <h2>1. Quick Checklist: 4 Small Fixes for Your <code>Unit 4 Notes.pdf</code></h2>
+      <p class="muted small">Your notes are super organized and your calculations on pages 4–6 are spot on! Here are 4 small spots to touch up in your notebook so they don't trip you up on a test:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Page</th><th>What's Currently Written</th><th>Quick Fix &amp; Why</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Page 3</strong><br/><span class="small muted">Rule #5</span></td>
+              <td class="math">∫ x<sup>n</sup> dx = x<sup>n+1</sup> / (n+1)</td>
+              <td>Add <strong><span class="math">+ C</span></strong> and <strong><span class="math">n ≠ −1</span></strong>. (Every indefinite integral needs <span class="math">+ C</span>, and <span class="math">n = −1</span> would divide by zero.)</td>
+            </tr>
+            <tr>
+              <td><strong>Page 9</strong><br/><span class="small muted">Ex #3 (left)</span></td>
+              <td class="math">y² + x² = 25 → circle w/ r = 5</td>
+              <td>Great setup! Just add the final answer: the shaded region from <span class="math">−5</span> to <span class="math">0</span> is a quarter-circle, so Area <span class="math">= ¼ · π(5²) = 25π/4</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>Page 9</strong><br/><span class="small muted">Property #3</span></td>
+              <td>Bounds on the first two integrals are jumbled</td>
+              <td>Rewrite cleanly using the Domino Rule: <span class="math">∫<sub>a</sub><sup>b</sup> f(x) dx + ∫<sub>b</sub><sup>c</sup> f(x) dx = ∫<sub>a</sub><sup>c</sup> f(x) dx</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>Page 9</strong><br/><span class="small muted">Ex #2 (right)</span></td>
+              <td class="math">∫<sub>−2</sub><sup>5</sup> f − ∫<sub>5</sub><sup>0</sup> f = 8 + 3 = 11</td>
+              <td>Your final answer <strong>11</strong> is right, but the middle step flipped the bounds <em>and</em> used a minus sign! Write either <span class="math">∫<sub>−2</sub><sup>5</sup> f <strong>−</strong> ∫<sub>0</sub><sup>5</sup> f</span> OR <span class="math">∫<sub>−2</sub><sup>5</sup> f <strong>+</strong> ∫<sub>5</sub><sup>0</sup> f</span>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Big Picture Map: How 4.1, 4.2, and 4.3 Fit Together</h2>
+      <div class="grid-2 grid-2-eq">
+        <div class="step-box">
+          <h3>Track A — Section 4.1: Antiderivatives</h3>
+          <p class="small"><strong>Symbol:</strong> <span class="math">∫ f(x) dx = F(x) + C</span> (no numbers on the integral sign → result is a <strong>family of functions</strong>).</p>
+          <p class="small muted" style="margin:0;"><strong>Core Question:</strong> "Which functions have derivative <span class="math">f(x)</span>?"</p>
+        </div>
+        <div class="step-box">
+          <h3>Track B — Sections 4.2 &amp; 4.3: Riemann Sums &amp; Definite Integrals</h3>
+          <p class="small"><strong>Symbol:</strong> <span class="math">∫<sub>a</sub><sup>b</sup> f(x) dx</span> (has bounds <span class="math">a</span> and <span class="math">b</span> → result is a <strong>single number</strong>: signed area).</p>
+          <p class="small muted" style="margin:0;"><strong>Core Question:</strong> "What is the exact net area under <span class="math">f(x)</span> from <span class="math">a</span> to <span class="math">b</span>?"</p>
+        </div>
+      </div>
+      <div class="callout callout-success" style="margin-bottom:0;">
+        <strong>Coming Up Next (Preview of 4.4):</strong> Right now, Track A (antiderivatives) and Track B (signed area) look like two completely separate worlds! In the next section (<em>Fundamental Theorem of Calculus</em>), you'll see the big bridge that connects them. Mastering both tracks separately first makes 4.4 feel effortless.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Curated Khan Academy Lessons (AP Calculus AB — Unit 6)</h2>
+      <p class="muted small">Every link below matches your exact 4.1–4.3 scope (no out-of-scope topics). Great for extra worked videos and practice sets:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Your Section</th><th>Khan Academy Resource</th><th>Best For</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Overview</strong></td>
+              <td><a class="ext-link" href="https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new" target="_blank" rel="noopener">Unit 6: Integration and Accumulation of Change ↗</a></td>
+              <td>Full unit roadmap (Videos + Quizzes)</td>
+            </tr>
+            <tr>
+              <td><strong>4.1</strong></td>
+              <td><a class="ext-link" href="https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-7/e/antiderivatives" target="_blank" rel="noopener">Antiderivatives and Indefinite Integrals (Practice) ↗</a></td>
+              <td>Drilling basic rules &amp; <span class="math">+ C</span></td>
+            </tr>
+            <tr>
+              <td><strong>4.2</strong></td>
+              <td><a class="ext-link" href="https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-2/a/left-and-right-riemann-sums" target="_blank" rel="noopener">Left and Right Riemann Sums (Article) ↗</a></td>
+              <td>Visualizing rectangle endpoints</td>
+            </tr>
+            <tr>
+              <td><strong>4.2</strong></td>
+              <td><a class="ext-link" href="https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-2/v/riemann-sums-over-and-under-estimation" target="_blank" rel="noopener">Over- and Under-Estimating of Riemann Sums (Video) ↗</a></td>
+              <td>Why increasing/decreasing decides over vs. under</td>
+            </tr>
+            <tr>
+              <td><strong>4.2</strong></td>
+              <td><a class="ext-link" href="https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-2/a/riemann-sums-review" target="_blank" rel="noopener">Riemann Sums Review — Left, Right, Midpoint, Trapezoid ↗</a></td>
+              <td>Comparing all 4 methods side-by-side</td>
+            </tr>
+            <tr>
+              <td><strong>4.2</strong></td>
+              <td><a class="ext-link" href="https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-2/a/understanding-the-trapezoid-rule" target="_blank" rel="noopener">Understanding the Trapezoidal Rule (Article) ↗</a></td>
+              <td>Trapezoid area formula &amp; intuition</td>
+            </tr>
+            <tr>
+              <td><strong>4.3</strong></td>
+              <td><a class="ext-link" href="https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-3/a/riemann-sums-with-summation-notation" target="_blank" rel="noopener">Riemann Sums in Summation Notation (Article) ↗</a></td>
+              <td>Translating rectangles into <span class="math">Σ</span> notation</td>
+            </tr>
+            <tr>
+              <td><strong>4.3</strong></td>
+              <td><a class="ext-link" href="https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-3/a/definite-integral-as-the-limit-of-a-riemann-sum" target="_blank" rel="noopener">Definite Integral as the Limit of a Riemann Sum ↗</a></td>
+              <td>Converting <span class="math">lim Σ ↔ ∫</span> (major AP skill)</td>
+            </tr>
+            <tr>
+              <td><strong>4.3</strong></td>
+              <td><a class="ext-link" href="https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-6/v/integrating-scaled-function" target="_blank" rel="noopener">Definite Integral Properties: Scaling a Function (Video) ↗</a></td>
+              <td>Geometric intuition for integral properties</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:12px;">
+        <strong>Sources verified against:</strong> <em>Unit 4 Notes.pdf</em> (Pages 1–9), Larson <em>Calculus</em> Chapter 4 (Sections 4.1–4.3), and Khan Academy / College Board AP Calculus AB Unit 6.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  // =========================================================================
+  // THEME & CANVAS UTILITIES
+  // =========================================================================
+  function cssVar(name, fallback) {
+    const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return val || fallback;
+  }
+
+  function themePalette() {
+    const isLightBg = !document.documentElement.classList.contains("dark");
+    const fg = cssVar("--foreground", isLightBg ? "#0f172a" : "#f1f5f9");
+    const muted = cssVar("--muted-foreground", isLightBg ? "#64748b" : "#94a3b8");
+    const border = cssVar("--border", isLightBg ? "#cbd5e1" : "#334155");
+    const bg = cssVar("--background", isLightBg ? "#fbfdff" : "#0f172a");
+    const primary = cssVar("--primary", "#2563eb");
+    const success = cssVar("--success", "#059669");
+    const warning = cssVar("--warning", "#d97706");
+    const error = cssVar("--error", "#dc2626");
+    return { fg, muted, border, bg, primary, success, warning, error };
+  }
+
+  function setupCanvas(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(280, Math.floor(rect.width));
+    const h = Math.max(220, Math.floor(rect.height));
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  function drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad, pal) {
+    const plotW = w - pad.l - pad.r;
+    const plotH = h - pad.t - pad.b;
+    const toX = x => pad.l + ((x - xMin) / (xMax - xMin)) * plotW;
+    const toY = y => pad.t + ((yMax - y) / (yMax - yMin)) * plotH;
+
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Gridlines
+    ctx.strokeStyle = pal.border;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.4;
+    const xStep = (xMax - xMin) <= 6 ? 1 : ((xMax - xMin) <= 12 ? 1 : 2);
+    const ySpan = yMax - yMin;
+    const yStep = ySpan <= 8 ? 1 : (ySpan <= 16 ? 2 : 5);
+
+    ctx.beginPath();
+    for (let x = Math.ceil(xMin / xStep) * xStep; x <= xMax + 1e-6; x += xStep) {
+      const px = toX(x);
+      ctx.moveTo(px, pad.t);
+      ctx.lineTo(px, h - pad.b);
+    }
+    for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax + 1e-6; y += yStep) {
+      const py = toY(y);
+      ctx.moveTo(pad.l, py);
+      ctx.lineTo(w - pad.r, py);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Main axes
+    ctx.strokeStyle = pal.muted;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    if (yMin <= 0 && yMax >= 0) {
+      const y0 = toY(0);
+      ctx.moveTo(pad.l, y0);
+      ctx.lineTo(w - pad.r, y0);
+    }
+    if (xMin <= 0 && xMax >= 0) {
+      const x0 = toX(0);
+      ctx.moveTo(x0, pad.t);
+      ctx.lineTo(x0, h - pad.b);
+    }
+    ctx.stroke();
+
+    // Tick labels (min 12px)
+    ctx.fillStyle = pal.muted;
+    ctx.font = "12px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    const xAxisY = (yMin <= 0 && yMax >= 0) ? Math.min(h - pad.b + 4, toY(0) + 5) : h - pad.b + 5;
+    for (let x = Math.ceil(xMin / xStep) * xStep; x <= xMax + 1e-6; x += xStep) {
+      if (Math.abs(x) < 1e-6 && xMin < 0 && xMax > 0) continue;
+      ctx.fillText(String(Number(x.toFixed(1))), toX(x), xAxisY);
+    }
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    const yAxisX = (xMin <= 0 && xMax >= 0) ? Math.max(pad.l - 6, toX(0) - 6) : pad.l - 6;
+    for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax + 1e-6; y += yStep) {
+      if (Math.abs(y) < 1e-6 && yMin < 0 && yMax > 0) continue;
+      ctx.fillText(String(Number(y.toFixed(1))), yAxisX, toY(y));
+    }
+
+    return { toX, toY, plotW, plotH };
+  }
+
+  // =========================================================================
+  // TAB SWITCHING
+  // =========================================================================
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabBtns.forEach(b => b.classList.remove("active"));
+      tabPanels.forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+      requestAnimationFrame(redrawAll);
+    });
+  });
+
+  // =========================================================================
+  // TAB 1 (4.1): ANTIDERIVATIVE FAMILY LAB
+  // =========================================================================
+  const deModels = {
+    quad: {
+      name: "dy/dx = 2x",
+      f: (x, c) => x * x + c,
+      df: x => 2 * x,
+      eqStr: c => `y = x² ${c >= 0 ? "+" : "−"} ${Math.abs(c).toFixed(1).replace(/\.0$/, "")}`,
+      slopeStr: x0 => `Slope dy/dx = 2(${x0}) = ${(2 * x0).toFixed(2)} — identical for every value of C!`,
+      pt: { x: 2, y: 8 },
+      targetC: 4,
+      xMin: -3.5, xMax: 3.5, yMin: -6, yMax: 12,
+      ghosts: [-4, -2, 0, 2, 4, 6],
+      solveText: "Plug (2, 8) into y = x² + C → 8 = 2² + C → 8 = 4 + C → C = 4. Particular solution: y = x² + 4!"
+    },
+    cos: {
+      name: "dy/dx = cos(x)",
+      f: (x, c) => Math.sin(x) + c,
+      df: x => Math.cos(x),
+      eqStr: c => `y = sin(x) ${c >= 0 ? "+" : "−"} ${Math.abs(c).toFixed(1).replace(/\.0$/, "")}`,
+      slopeStr: x0 => `Slope dy/dx = cos(${x0}) = ${Math.cos(x0).toFixed(2)} — identical for every value of C!`,
+      pt: { x: 0, y: 3 },
+      targetC: 3,
+      xMin: -4.5, xMax: 4.5, yMin: -6, yMax: 7,
+      ghosts: [-4, -2, 0, 2, 3, 5],
+      solveText: "Plug (0, 3) into y = sin(x) + C → 3 = sin(0) + C → 3 = 0 + C → C = 3. Particular solution: y = sin(x) + 3!"
+    }
+  };
+
+  let state41 = { model: "quad", c: 0, x0: 1, showPt: true };
+  const canvas41 = document.getElementById("canvas-41");
+  const sliderC = document.getElementById("slider-c");
+  const sliderX0 = document.getElementById("slider-x0");
+
+  function draw41() {
+    if (!canvas41.offsetParent) return;
+    const pal = themePalette();
+    const { ctx, w, h } = setupCanvas(canvas41);
+    const m = deModels[state41.model];
+    const pad = { l: 38, r: 18, t: 18, b: 28 };
+    const { toX, toY } = drawAxes(ctx, w, h, m.xMin, m.xMax, m.yMin, m.yMax, pad, pal);
+
+    // Clip to plot area
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(pad.l, pad.t, w - pad.l - pad.r, h - pad.t - pad.b);
+    ctx.clip();
+
+    // Ghost family curves
+    m.ghosts.forEach(gc => {
+      ctx.beginPath();
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      for (let i = 0; i <= 140; i++) {
+        const x = m.xMin + (i / 140) * (m.xMax - m.xMin);
+        const y = m.f(x, gc);
+        if (i === 0) ctx.moveTo(toX(x), toY(y));
+        else ctx.lineTo(toX(x), toY(y));
+      }
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    // Active curve
+    const isHit = state41.showPt && Math.abs(state41.c - m.targetC) < 1e-6;
+    ctx.beginPath();
+    ctx.strokeStyle = isHit ? pal.success : pal.primary;
+    ctx.lineWidth = 3;
+    for (let i = 0; i <= 180; i++) {
+      const x = m.xMin + (i / 180) * (m.xMax - m.xMin);
+      const y = m.f(x, state41.c);
+      if (i === 0) ctx.moveTo(toX(x), toY(y));
+      else ctx.lineTo(toX(x), toY(y));
+    }
+    ctx.stroke();
+
+    // Vertical guide at x0
+    const x0 = state41.x0;
+    const y0 = m.f(x0, state41.c);
+    const slope = m.df(x0);
+
+    ctx.strokeStyle = pal.warning;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(toX(x0), pad.t);
+    ctx.lineTo(toX(x0), h - pad.b);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Parallel tangent segments on a couple ghost curves to prove slope invariance
+    m.ghosts.forEach(gc => {
+      if (Math.abs(gc - state41.c) < 0.1) return;
+      const gy = m.f(x0, gc);
+      const dxSeg = 0.55;
+      ctx.strokeStyle = pal.warning;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(toX(x0 - dxSeg), toY(gy - slope * dxSeg));
+      ctx.lineTo(toX(x0 + dxSeg), toY(gy + slope * dxSeg));
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+
+    // Active tangent segment
+    const dxMain = 0.9;
+    ctx.strokeStyle = pal.warning;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(toX(x0 - dxMain), toY(y0 - slope * dxMain));
+    ctx.lineTo(toX(x0 + dxMain), toY(y0 + slope * dxMain));
+    ctx.stroke();
+
+    // Point at x0
+    ctx.fillStyle = pal.warning;
+    ctx.beginPath();
+    ctx.arc(toX(x0), toY(y0), 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Target Point
+    if (state41.showPt) {
+      const px = toX(m.pt.x);
+      const py = toY(m.pt.y);
+      ctx.fillStyle = isHit ? pal.success : pal.error;
+      ctx.beginPath();
+      ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = pal.bg;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = isHit ? pal.success : pal.error;
+      ctx.font = "bold 12px -apple-system, sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(`(${m.pt.x}, ${m.pt.y})`, px - 8, py - 6);
+    }
+
+    ctx.restore();
+
+    // Update readouts
+    document.getElementById("val-c").textContent = `C = ${state41.c.toFixed(1)}`;
+    document.getElementById("val-x0").textContent = `x₀ = ${x0.toFixed(2)}`;
+    document.getElementById("readout-x0-lbl").textContent = `x = ${x0.toFixed(2)}`;
+    document.getElementById("readout-eq41").textContent = m.eqStr(state41.c);
+    document.getElementById("readout-slope41").textContent = m.slopeStr(x0.toFixed(2));
+
+    const statusEl = document.getElementById("particular-status");
+    const ptBtn = document.getElementById("btn-toggle-pt");
+    ptBtn.textContent = state41.showPt
+      ? `Hide Target Point (${m.pt.x}, ${m.pt.y})`
+      : `Show Target Point (${m.pt.x}, ${m.pt.y})`;
+
+    if (isHit) {
+      statusEl.className = "callout callout-success";
+      statusEl.innerHTML = `<strong>Locked Particular Solution!</strong> ${m.solveText}`;
+    } else if (state41.showPt) {
+      statusEl.className = "callout";
+      statusEl.innerHTML = `<strong>Try it:</strong> Drag <strong>C</strong> until the curve passes right through the red point <strong>(${m.pt.x}, ${m.pt.y})</strong>. Notice how the orange tangent lines at <span class="math">x₀</span> stay completely parallel on every curve in the family!`;
+    } else {
+      statusEl.className = "callout";
+      statusEl.innerHTML = `<strong>Family of Antiderivatives:</strong> All dashed curves share the exact same derivative <strong>${m.name}</strong>. Turning on a target point lets you solve for one exact value of <span class="math">C</span>.`;
+    }
+  }
+
+  sliderC.addEventListener("input", () => { state41.c = parseFloat(sliderC.value); draw41(); });
+  sliderX0.addEventListener("input", () => { state41.x0 = parseFloat(sliderX0.value); draw41(); });
+  document.getElementById("btn-toggle-pt").addEventListener("click", () => { state41.showPt = !state41.showPt; draw41(); });
+  document.getElementById("btn-snap-c").addEventListener("click", () => {
+    state41.showPt = true;
+    state41.c = deModels[state41.model].targetC;
+    sliderC.value = state41.c;
+    draw41();
+  });
+  document.querySelectorAll("[data-de]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-de]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state41.model = btn.dataset.de;
+      state41.c = 0;
+      sliderC.value = 0;
+      draw41();
+    });
+  });
+
+  // Vocabulary Explorer (4.1)
+  const vocabData = {
+    sign: "<strong>Integral Sign (∫):</strong> Means &ldquo;undo the derivative.&rdquo; Together, the amber expression <span class='math'>∫ 2x dx</span> is called the <strong>Indefinite Integral</strong>.",
+    integrand: "<strong>Integrand (2x):</strong> The function being integrated — think of it as &ldquo;the derivative&rdquo; you are working backward from.",
+    dx: "<strong>Variable of Integration (dx):</strong> Tells you <em>with respect to x</em> (which variable is changing). Never drop <span class='math'>dx</span>!",
+    anti: "<strong>Antiderivative (x²):</strong> A function whose derivative gives back the integrand <span class='math'>2x</span>. Together with <span class='math'>+ C</span>, the blue expression is the <strong>General Antiderivative</strong>.",
+    const: "<strong>Constant of Integration (+ C):</strong> Represents any real number. Because <span class='math'>d/dx[C] = 0</span>, infinitely many shifted curves share the same derivative."
+  };
+  document.querySelectorAll("#vocab-bar .tok").forEach(tok => {
+    tok.addEventListener("click", () => {
+      document.querySelectorAll("#vocab-bar .tok").forEach(t => t.classList.remove("selected"));
+      tok.classList.add("selected");
+      document.getElementById("vocab-desc").innerHTML = vocabData[tok.dataset.v];
+    });
+  });
+
+  // Rewrite Studio (4.1)
+  const rewrites = [
+    {
+      title: "∫ √x dx",
+      why: "Radicals don't match the Power Rule yet — convert √x to a fractional exponent first.",
+      steps: [
+        { lbl: "Step 1 — Rewrite", html: "<span class='math'>∫ x<sup>1/2</sup> dx</span>" },
+        { lbl: "Step 2 — Power Rule", html: "<span class='math'><span class='frac'><span>x<sup>3/2</sup></span><span>3/2</span></span> + C</span> &nbsp;(add 1 to 1/2 → 3/2, divide by 3/2)" },
+        { lbl: "Step 3 — Simplify", html: "<span class='math'><strong><span class='frac'><span>2x<sup>3/2</sup></span><span>3</span></span> + C</strong></span> &nbsp;(dividing by 3/2 = multiplying by 2/3)" }
+      ]
+    },
+    {
+      title: "∫ (1 / x⁴) dx",
+      why: "No Quotient Rule! Move x⁴ to the numerator with a negative exponent.",
+      steps: [
+        { lbl: "Step 1 — Rewrite", html: "<span class='math'>∫ x<sup>−4</sup> dx</span>" },
+        { lbl: "Step 2 — Power Rule", html: "<span class='math'><span class='frac'><span>x<sup>−3</sup></span><span>−3</span></span> + C</span> &nbsp;(careful: −4 + 1 = −3, NOT −5!)" },
+        { lbl: "Step 3 — Simplify", html: "<span class='math'><strong>−<span class='frac'><span>1</span><span>3x³</span></span> + C</strong></span>" }
+      ]
+    },
+    {
+      title: "∫ (2x + 1)(x − 3) dx",
+      why: "No Product Rule! Expand (FOIL) into a polynomial first.",
+      steps: [
+        { lbl: "Step 1 — Expand", html: "<span class='math'>∫ (2x² − 5x − 3) dx</span>" },
+        { lbl: "Step 2 — Integrate Term-by-Term", html: "<span class='math'>2·<span class='frac'><span>x³</span><span>3</span></span> − 5·<span class='frac'><span>x²</span><span>2</span></span> − 3x + C</span>" },
+        { lbl: "Step 3 — Final Answer", html: "<span class='math'><strong><span class='frac'><span>2x³</span><span>3</span></span> − <span class='frac'><span>5x²</span><span>2</span></span> − 3x + C</strong></span>" }
+      ]
+    },
+    {
+      title: "∫ (x + 2) / √x dx",
+      why: "No Quotient Rule! Split the fraction by dividing every numerator term by x^(1/2).",
+      steps: [
+        { lbl: "Step 1 — Rewrite & Distribute", html: "<span class='math'>∫ x<sup>−1/2</sup>(x + 2) dx = ∫ (x<sup>1/2</sup> + 2x<sup>−1/2</sup>) dx</span>" },
+        { lbl: "Step 2 — Power Rule on Each Term", html: "<span class='math'><span class='frac'><span>x<sup>3/2</sup></span><span>3/2</span></span> + 2·<span class='frac'><span>x<sup>1/2</sup></span><span>1/2</span></span> + C</span>" },
+        { lbl: "Step 3 — Simplify", html: "<span class='math'><strong><span class='frac'><span>2x<sup>3/2</sup></span><span>3</span></span> + 4x<sup>1/2</sup> + C</strong></span>" }
+      ]
+    },
+    {
+      title: "∫ (sin x / cos²x) dx",
+      why: "No Quotient Rule! Split cos²x into cos x · cos x to recognize a trig rule from Page 3.",
+      steps: [
+        { lbl: "Step 1 — Split Fraction", html: "<span class='math'>∫ <span class='frac'><span>sin x</span><span>cos x</span></span> · <span class='frac'><span>1</span><span>cos x</span></span> dx</span>" },
+        { lbl: "Step 2 — Trig Identities", html: "<span class='math'>∫ tan x · sec x dx</span> &nbsp;(Matches Rule #10!)" },
+        { lbl: "Step 3 — Integrate", html: "<span class='math'><strong>sec x + C</strong></span>" }
+      ]
+    }
+  ];
+  let rwIdx = 0, rwStep = 1;
+  function renderRewrite() {
+    const item = rewrites[rwIdx];
+    let html = `<div class="step-box" style="background:rgba(37,99,235,0.05);"><strong>Problem:</strong> <span class="math-lg">${item.title}</span><div class="small muted" style="margin-top:4px;"><em>Strategy:</em> ${item.why}</div></div>`;
+    for (let i = 0; i < rwStep; i++) {
+      html += `<div class="step-box"><span class="step-badge">${item.steps[i].lbl}</span> ${item.steps[i].html}</div>`;
+    }
+    document.getElementById("rewrite-stage").innerHTML = html;
+    document.getElementById("btn-rw-next").disabled = rwStep >= item.steps.length;
+    document.getElementById("btn-rw-next").textContent = rwStep >= item.steps.length ? "All Steps Shown ✓" : `Reveal Step ${rwStep + 1} of ${item.steps.length}`;
+  }
+  document.querySelectorAll("#rewrite-picker .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#rewrite-picker .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      rwIdx = parseInt(btn.dataset.rw, 10);
+      rwStep = 1;
+      renderRewrite();
+    });
+  });
+  document.getElementById("btn-rw-next").addEventListener("click", () => {
+    if (rwStep < rewrites[rwIdx].steps.length) { rwStep++; renderRewrite(); }
+  });
+  document.getElementById("btn-rw-reset").addEventListener("click", () => { rwStep = 1; renderRewrite(); });
+  renderRewrite();
+
+  // =========================================================================
+  // TAB 2 (4.2): AREA APPROXIMATION LAB
+  // =========================================================================
+  const fn42Models = {
+    note: {
+      label: "f(x) = x² + 1 on [1, 3]",
+      f: x => x * x + 1,
+      a: 1, b: 3, exact: 32 / 3, exactFrac: "= 32/3 = 10.6̄",
+      xMin: 0, xMax: 3.5, yMin: 0, yMax: 11.2,
+      mono: "increasing", conc: "concave up",
+      noteFracsN4: { right: "= 51/4 (Notes p.5)", left: "= 35/4 (Notes p.5)", mid: "= 85/8 (Notes p.5)", trap: "= 43/4 (Notes p.6)" }
+    },
+    deccd: {
+      label: "f(x) = 9 − x² on [0, 3]",
+      f: x => 9 - x * x,
+      a: 0, b: 3, exact: 18, exactFrac: "= 18 (exact)",
+      xMin: -0.3, xMax: 3.4, yMin: 0, yMax: 10.2,
+      mono: "decreasing", conc: "concave down"
+    },
+    inccd: {
+      label: "f(x) = √x + 1 on [0, 4]",
+      f: x => Math.sqrt(Math.max(0, x)) + 1,
+      a: 0, b: 4, exact: 28 / 3, exactFrac: "= 28/3 ≈ 9.3333",
+      xMin: -0.3, xMax: 4.4, yMin: 0, yMax: 3.6,
+      mono: "increasing", conc: "concave down"
+    },
+    deccu: {
+      label: "f(x) = 8 / x on [1, 4]",
+      f: x => 8 / x,
+      a: 1, b: 4, exact: 8 * Math.log(4), exactFrac: "= 8 ln(4) ≈ 11.0904",
+      xMin: 0.4, xMax: 4.4, yMin: 0, yMax: 9.2,
+      mono: "decreasing", conc: "concave up"
+    }
+  };
+
+  let state42 = { fn: "note", method: "right", n: 4, hoverStrip: -1 };
+  const canvas42 = document.getElementById("canvas-42");
+  const sliderN42 = document.getElementById("slider-n42");
+
+  function computeSum42(model, method, n) {
+    const dx = (model.b - model.a) / n;
+    let total = 0;
+    const strips = [];
+    for (let i = 0; i < n; i++) {
+      const xL = model.a + i * dx;
+      const xR = xL + dx;
+      const xM = (xL + xR) / 2;
+      let area = 0, sampleText = "", heightText = "";
+      if (method === "right") {
+        const h = model.f(xR);
+        area = h * dx;
+        sampleText = `x = ${xR.toFixed(3).replace(/\.?0+$/, "")}`;
+        heightText = `f(${xR.toFixed(2).replace(/\.?0+$/, "")}) = ${h.toFixed(4)}`;
+        strips.push({ xL, xR, type: "rect", h, sx: xR, sy: h, area, sampleText, heightText });
+      } else if (method === "left") {
+        const h = model.f(xL);
+        area = h * dx;
+        sampleText = `x = ${xL.toFixed(3).replace(/\.?0+$/, "")}`;
+        heightText = `f(${xL.toFixed(2).replace(/\.?0+$/, "")}) = ${h.toFixed(4)}`;
+        strips.push({ xL, xR, type: "rect", h, sx: xL, sy: h, area, sampleText, heightText });
+      } else if (method === "mid") {
+        const h = model.f(xM);
+        area = h * dx;
+        sampleText = `x = ${xM.toFixed(3).replace(/\.?0+$/, "")}`;
+        heightText = `f(${xM.toFixed(3).replace(/\.?0+$/, "")}) = ${h.toFixed(4)}`;
+        strips.push({ xL, xR, type: "rect", h, sx: xM, sy: h, area, sampleText, heightText });
+      } else {
+        const h1 = model.f(xL), h2 = model.f(xR);
+        area = 0.5 * (h1 + h2) * dx;
+        sampleText = `${xL.toFixed(2).replace(/\.?0+$/, "")}, ${xR.toFixed(2).replace(/\.?0+$/, "")}`;
+        heightText = `½(${h1.toFixed(2)} + ${h2.toFixed(2)})`;
+        strips.push({ xL, xR, type: "trap", h1, h2, area, sampleText, heightText });
+      }
+      total += area;
+    }
+    return { total, dx, strips };
+  }
+
+  function estimateReason(model, method, approx) {
+    const diff = approx - model.exact;
+    const isOver = diff > 1e-6;
+    const status = Math.abs(diff) < 1e-6 ? "Exact" : (isOver ? "Overestimate" : "Underestimate");
+    let why = "";
+    if (method === "right") {
+      why = model.mono === "increasing"
+        ? `Because ${model.label} is strictly <strong>increasing</strong>, the right endpoint of every subinterval is its highest point, so rectangles stick above the curve.`
+        : `Because ${model.label} is strictly <strong>decreasing</strong>, the right endpoint of every subinterval is its lowest point, so rectangles stay below the curve.`;
+    } else if (method === "left") {
+      why = model.mono === "increasing"
+        ? `Because ${model.label} is strictly <strong>increasing</strong>, the left endpoint is the lowest point of each subinterval, leaving gaps below the curve.`
+        : `Because ${model.label} is strictly <strong>decreasing</strong>, the left endpoint is the highest point of each subinterval, so rectangles extend above the curve.`;
+    } else if (method === "trap") {
+      why = model.conc === "concave up"
+        ? `Because the curve is <strong>concave up (∪)</strong>, each trapezoid's straight top edge sits slightly <em>above</em> the curve.`
+        : `Because the curve is <strong>concave down (∩)</strong>, each trapezoid's straight top edge sits slightly <em>below</em> the curve.`;
+    } else {
+      why = model.conc === "concave up"
+        ? `Because the curve is <strong>concave up (∪)</strong>, the tangent-equivalent midpoint rectangle slightly <em>underestimates</em> the exact area (and is usually closer than Left/Right!).`
+        : `Because the curve is <strong>concave down (∩)</strong>, the midpoint rectangle slightly <em>overestimates</em> the exact area (and is usually much closer than Left/Right!).`;
+    }
+    return { status, isOver, diff, why };
+  }
+
+  function draw42() {
+    if (!canvas42.offsetParent) return;
+    const pal = themePalette();
+    const { ctx, w, h } = setupCanvas(canvas42);
+    const m = fn42Models[state42.fn];
+    const pad = { l: 40, r: 18, t: 18, b: 28 };
+    const { toX, toY } = drawAxes(ctx, w, h, m.xMin, m.xMax, m.yMin, m.yMax, pad, pal);
+
+    const res = computeSum42(m, state42.method, state42.n);
+
+    // Subtle exact area fill
+    ctx.beginPath();
+    ctx.moveTo(toX(m.a), toY(0));
+    for (let i = 0; i <= 120; i++) {
+      const x = m.a + (i / 120) * (m.b - m.a);
+      ctx.lineTo(toX(x), toY(m.f(x)));
+    }
+    ctx.lineTo(toX(m.b), toY(0));
+    ctx.closePath();
+    ctx.fillStyle = "rgba(16, 185, 129, 0.10)";
+    ctx.fill();
+
+    // Draw strips
+    const fillCol = state42.method === "trap" ? "rgba(245, 158, 11, 0.24)" : "rgba(37, 99, 235, 0.22)";
+    const strokeCol = state42.method === "trap" ? pal.warning : pal.primary;
+
+    res.strips.forEach((s, idx) => {
+      const isHl = idx === state42.hoverStrip;
+      ctx.beginPath();
+      if (s.type === "rect") {
+        ctx.rect(toX(s.xL), toY(s.h), toX(s.xR) - toX(s.xL), toY(0) - toY(s.h));
+      } else {
+        ctx.moveTo(toX(s.xL), toY(0));
+        ctx.lineTo(toX(s.xL), toY(s.h1));
+        ctx.lineTo(toX(s.xR), toY(s.h2));
+        ctx.lineTo(toX(s.xR), toY(0));
+        ctx.closePath();
+      }
+      ctx.fillStyle = isHl ? "rgba(244, 63, 94, 0.35)" : fillCol;
+      ctx.fill();
+      ctx.strokeStyle = isHl ? pal.error : strokeCol;
+      ctx.lineWidth = state42.n <= 25 ? (isHl ? 2.4 : 1.4) : 0.7;
+      ctx.stroke();
+
+      // Sample dot when n <= 12
+      if (state42.n <= 12) {
+        ctx.fillStyle = isHl ? pal.error : strokeCol;
+        if (s.type === "rect") {
+          ctx.beginPath();
+          ctx.arc(toX(s.sx), toY(s.sy), 3.6, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(toX(s.xL), toY(s.h1), 3.2, 0, Math.PI * 2);
+          ctx.arc(toX(s.xR), toY(s.h2), 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    });
+
+    // Draw curve on top
+    ctx.beginPath();
+    ctx.strokeStyle = pal.fg;
+    ctx.lineWidth = 2.6;
+    const xStart = Math.max(m.xMin, state42.fn === "deccu" ? 0.85 : (state42.fn === "inccd" ? 0 : m.xMin));
+    for (let i = 0; i <= 160; i++) {
+      const x = xStart + (i / 160) * (m.xMax - xStart);
+      const y = m.f(x);
+      if (i === 0) ctx.moveTo(toX(x), toY(y));
+      else ctx.lineTo(toX(x), toY(y));
+    }
+    ctx.stroke();
+
+    // Update numeric UI
+    const methodNames = { right: "Right Hand Sum", left: "Left Hand Sum", mid: "Midpoint Sum", trap: "Trapezoidal Sum" };
+    document.getElementById("val-n42").textContent = `n = ${state42.n}  |  Δx = ${res.dx.toFixed(4).replace(/\.?0+$/, "")}`;
+    document.getElementById("lbl-approx42").textContent = methodNames[state42.method];
+    document.getElementById("val-approx42").textContent = res.total.toFixed(4);
+    document.getElementById("val-frac42").textContent = (state42.fn === "note" && state42.n === 4)
+      ? m.noteFracsN4[state42.method]
+      : `Error = ${(res.total - m.exact >= 0 ? "+" : "")}${(res.total - m.exact).toFixed(4)}`;
+    document.getElementById("val-exact42").textContent = m.exact.toFixed(4);
+    document.getElementById("val-exact-frac42").textContent = m.exactFrac;
+    document.getElementById("cmp-n-lbl").textContent = `n = ${state42.n}`;
+
+    const info = estimateReason(m, state42.method, res.total);
+    const estEl = document.getElementById("est-callout");
+    estEl.className = "callout " + (info.isOver ? "callout-warn" : "callout");
+    estEl.innerHTML = `<span class="tag-badge ${info.isOver ? "tag-over" : "tag-under"}" style="margin-right:6px;">${info.status}</span> ${info.why}`;
+
+    // Comparison table for all 4 methods
+    const cmpBody = document.getElementById("cmp-table-body");
+    cmpBody.innerHTML = ["right", "left", "mid", "trap"].map(k => {
+      const r = computeSum42(m, k, state42.n);
+      const d = r.total - m.exact;
+      const badge = d > 1e-6 ? `<span class="tag-badge tag-over">Over</span>` : `<span class="tag-badge tag-under">Under</span>`;
+      const activeStyle = k === state42.method ? "font-weight:700; background:rgba(37,99,235,0.08);" : "";
+      return `<tr style="${activeStyle}"><td>${methodNames[k]}</td><td>${r.total.toFixed(4)}</td><td>${d >= 0 ? "+" : ""}${d.toFixed(4)}</td><td>${badge}</td></tr>`;
+    }).join("");
+
+    // Detailed strip table (show when n <= 8)
+    const stripWrap = document.getElementById("strip-table-wrap");
+    const stripBody = document.getElementById("strip-table-body");
+    if (state42.n <= 8) {
+      stripWrap.style.display = "block";
+      stripBody.innerHTML = res.strips.map((s, idx) => `
+        <tr class="hover-row ${idx === state42.hoverStrip ? "highlighted" : ""}" data-sidx="${idx}">
+          <td><strong>#${idx + 1}</strong></td>
+          <td class="math">[${s.xL.toFixed(2).replace(/\.?0+$/, "")}, ${s.xR.toFixed(2).replace(/\.?0+$/, "")}]</td>
+          <td class="math">${s.sampleText}</td>
+          <td class="math">${s.heightText}</td>
+          <td><strong>${s.area.toFixed(4)}</strong></td>
+        </tr>`).join("");
+      stripBody.querySelectorAll("tr").forEach(tr => {
+        tr.addEventListener("mouseenter", () => { state42.hoverStrip = parseInt(tr.dataset.sidx, 10); draw42(); });
+        tr.addEventListener("mouseleave", () => { state42.hoverStrip = -1; draw42(); });
+      });
+    } else {
+      stripWrap.style.display = "none";
+    }
+  }
+
+  document.querySelectorAll("#fn42-picker .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#fn42-picker .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state42.fn = btn.dataset.fn42;
+      state42.hoverStrip = -1;
+      draw42();
+    });
+  });
+  document.querySelectorAll("#method42-picker .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#method42-picker .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state42.method = btn.dataset.m42;
+      state42.hoverStrip = -1;
+      draw42();
+    });
+  });
+  sliderN42.addEventListener("input", () => { state42.n = parseInt(sliderN42.value, 10); state42.hoverStrip = -1; draw42(); });
+  document.querySelectorAll("[data-setn]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state42.n = parseInt(btn.dataset.setn, 10);
+      sliderN42.value = state42.n;
+      state42.hoverStrip = -1;
+      draw42();
+    });
+  });
+
+  // =========================================================================
+  // TAB 3 (4.3): SIGMA MAPPER, SIGNED AREA LAB & PROPERTIES SANDBOX
+  // =========================================================================
+  const sigmaExplain = {
+    lim: "<strong>Limit of Sum (lim<sub>n→∞</sub> Σ) ↔ Integral Sign (∫<sub>a</sub><sup>b</sup>):</strong> Adding infinitely many rectangles turns the discrete summation Σ into the elongated S-shape integral symbol ∫ over [a, b].",
+    width: "<strong>Rectangle Width (b − a)/n ↔ dx:</strong> Every strip has uniform width Δx = (b − a)/n. As n → ∞, Δx shrinks to the infinitesimal width <strong>dx</strong>. Watch for (b − a)/n appearing <em>twice</em>: once inside f(...) and once outside!",
+    start: "<strong>Left Bound (a):</strong> Where your interval starts on the x-axis. Inside f(a + Δx·i), the constant number added before the i-term tells you the lower limit <strong>a</strong>.",
+    idx: "<strong>Step Counter (i):</strong> Counts how many widths you've walked from a. For a Right Hand Sum, i runs 1 to n (first step lands at a + 1·Δx). For a Left Hand Sum, replace i with <strong>(i − 1)</strong> so the first strip starts at a + 0·Δx.",
+    func: "<strong>Rectangle Height f(x<sub>i</sub>) ↔ Integrand f(x):</strong> Plugging the sample point x<sub>i</sub> = a + Δx·i into f gives the height of the i-th rectangle."
+  };
+  function showSigma(key) {
+    document.querySelectorAll("#sigma-bar .tok").forEach(t => {
+      t.classList.toggle("selected", t.dataset.s === key);
+    });
+    document.getElementById("sigma-desc").innerHTML = sigmaExplain[key];
+  }
+  document.querySelectorAll("#sigma-bar .tok").forEach(tok => {
+    tok.addEventListener("click", () => showSigma(tok.dataset.s));
+  });
+  showSigma("lim");
+
+  // AP Left Sum Indexing toggle
+  function renderLeftIdx(mode) {
+    const el = document.getElementById("left-idx-output");
+    if (mode === "ap") {
+      el.innerHTML = `
+        <div class="math" style="margin-bottom:6px;"><strong>Σ<sub>i=1</sub><sup>4</sup> ½ · f(1 + ½(i − 1))</strong></div>
+        <ul style="margin:0; padding-left:18px;">
+          <li>i = 1 → x = 1 + ½(0) = <strong>1.0</strong></li>
+          <li>i = 2 → x = 1 + ½(1) = <strong>1.5</strong></li>
+          <li>i = 3 → x = 1 + ½(2) = <strong>2.0</strong></li>
+          <li>i = 4 → x = 1 + ½(3) = <strong>2.5</strong></li>
+        </ul>
+        <div class="muted" style="margin-top:6px;">Why AP prefers this: keeping <span class="math">i = 1 to n</span> lets you see immediately that there are <strong>n</strong> rectangles, while <span class="math">(i − 1)</span> prevents adding the first width.</div>`;
+    } else {
+      el.innerHTML = `
+        <div class="math" style="margin-bottom:6px;"><strong>Σ<sub>i=0</sub><sup>3</sup> ½ · f(1 + ½·i)</strong></div>
+        <ul style="margin:0; padding-left:18px;">
+          <li>i = 0 → x = 1 + ½(0) = <strong>1.0</strong></li>
+          <li>i = 1 → x = 1 + ½(1) = <strong>1.5</strong></li>
+          <li>i = 2 → x = 1 + ½(2) = <strong>2.0</strong></li>
+          <li>i = 3 → x = 1 + ½(3) = <strong>2.5</strong></li>
+        </ul>
+        <div class="muted" style="margin-top:6px;">Exact same 4 sample points! Starting at <span class="math">i = 0</span> means the first rectangle adds 0 widths.</div>`;
+    }
+  }
+  document.querySelectorAll("#left-idx-picker .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#left-idx-picker .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderLeftIdx(btn.dataset.lidx);
+    });
+  });
+  renderLeftIdx("ap");
+
+  // Riemann Sum Converter Mini-Drill
+  const convExamples = [
+    {
+      expr: "Σ<sub>i=1</sub><sup>10</sup> (4/5) · [ (−3 + (4/5)i)² + 1 ]",
+      decode: "<strong>From Notes p. 7 (Right Sum, n = 10):</strong><br/>• Start <span class='math'>a = −3</span><br/>• Width <span class='math'>Δx = (b − a)/10 = 4/5 = 8/10 → b − (−3) = 8 → b = 5</span><br/>• Function <span class='math'>f(x) = x² + 1</span> (if n → ∞, this becomes <span class='math'>∫<sub>−3</sub><sup>5</sup> (x² + 1) dx</span>)"
+    },
+    {
+      expr: "lim<sub>n→∞</sub> Σ<sub>i=1</sub><sup>n</sup> (3/n) · (2 + 3i/n)²",
+      decode: "<strong>Decode Step-by-Step:</strong><br/>• Width <span class='math'>Δx = 3/n → b − a = 3</span><br/>• Inside <span class='math'>( )²</span> starts at <span class='math'>a = 2</span> → so <span class='math'>b = 2 + 3 = 5</span><br/>• Function <span class='math'>f(x) = x²</span><br/>• Definite Integral: <strong><span class='math'>∫<sub>2</sub><sup>5</sup> x² dx</span></strong>"
+    },
+    {
+      expr: "lim<sub>n→∞</sub> Σ<sub>i=1</sub><sup>n</sup> (π/n) · sin(πi/n)",
+      decode: "<strong>Decode Step-by-Step:</strong><br/>• Width <span class='math'>Δx = π/n → b − a = π</span><br/>• Inside <span class='math'>sin(0 + πi/n)</span> starts at <span class='math'>a = 0</span> → so <span class='math'>b = π</span><br/>• Function <span class='math'>f(x) = sin(x)</span><br/>• Definite Integral: <strong><span class='math'>∫<sub>0</sub><sup>π</sup> sin(x) dx</span></strong>"
+    }
+  ];
+  let convIdx = 0;
+  function renderConv(revealed) {
+    const item = convExamples[convIdx];
+    document.getElementById("conv-box").innerHTML = `
+      <div class="math" style="padding:8px 10px; border-radius:8px; background:var(--card,#fff); border:1px solid var(--border,#e2e8f0); margin-bottom:8px;">${item.expr}</div>
+      ${revealed
+        ? `<div class="callout callout-success" style="margin:0;">${item.decode}</div>`
+        : `<button class="btn btn-primary" id="btn-reveal-conv">Decode Into Integral</button>`}`;
+    const btn = document.getElementById("btn-reveal-conv");
+    if (btn) btn.addEventListener("click", () => renderConv(true));
+  }
+  document.querySelectorAll("#conv-picker .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#conv-picker .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      convIdx = parseInt(btn.dataset.cv, 10);
+      renderConv(false);
+    });
+  });
+  renderConv(false);
+
+  // Signed Area Interactive Lab (4.3)
+  function F_circle(x) {
+    const cl = Math.max(-5, Math.min(5, x));
+    return 0.5 * (cl * Math.sqrt(Math.max(0, 25 - cl * cl)) + 25 * Math.asin(cl / 5));
+  }
+  const fn43Models = {
+    lin: {
+      name: "2x",
+      f: x => 2 * x,
+      F: x => x * x,
+      absF: x => (x >= 0 ? x * x : -x * x), // antiderivative of |2x|
+      min: -3, max: 3, step: 0.5, defA: -1, defB: 2,
+      xMin: -3.5, xMax: 3.5, yMin: -6.5, yMax: 6.5,
+      describe: (a, b, signed, total) => {
+        if (Math.abs(a - b) < 1e-6) return `<strong>Zero-Width Interval:</strong> Lower and upper bounds are both ${a}, so <span class="math">∫<sub>${a}</sub><sup>${b}</sup> 2x dx = 0</span>.`;
+        const lo = Math.min(a, b), hi = Math.max(a, b);
+        const rev = a > b;
+        let parts = [];
+        if (lo < 0 && hi > 0) {
+          const negArea = lo * lo;
+          const posArea = hi * hi;
+          parts.push(`Below x-axis on [${lo}, 0]: triangle area = <strong>−${negArea.toFixed(2)}</strong>.`);
+          parts.push(`Above x-axis on [0, ${hi}]: triangle area = <strong>+${posArea.toFixed(2)}</strong>.`);
+          parts.push(`Net signed area from ${lo} to ${hi} = <strong>${(posArea - negArea).toFixed(2)}</strong>.`);
+        } else {
+          parts.push(`Region on [${lo}, ${hi}] stays on one side of the x-axis (signed value = ${(hi*hi - lo*lo).toFixed(2)}).`);
+        }
+        if (rev) parts.push(`<strong>Reversed bounds (a &gt; b):</strong> Sign flips to <strong>${signed.toFixed(2)}</strong>!`);
+        return parts.join(" ");
+      }
+    },
+    circ: {
+      name: "√(25 − x²)",
+      f: x => Math.sqrt(Math.max(0, 25 - x * x)),
+      F: F_circle,
+      absF: F_circle,
+      min: -5, max: 5, step: 1, defA: -5, defB: 0,
+      xMin: -5.8, xMax: 5.8, yMin: -1, yMax: 6,
+      describe: (a, b, signed) => {
+        if (Math.abs(a - b) < 1e-6) return `<strong>Zero-Width Interval:</strong> Area = 0.`;
+        if (a === -5 && b === 0) return `<strong>Notes Page 9 #3 Completed!</strong> <span class="math">y = √(25 − x²)</span> is the top half of a circle with radius <span class="math">r = 5</span>. From <span class="math">−5</span> to <span class="math">0</span> is a <strong>quarter-circle</strong>: <span class="math">¼ · π(5²) = 25π/4 ≈ 19.635</span>.`;
+        if (a === -5 && b === 5) return `<strong>Full Semicircle!</strong> Radius <span class="math">r = 5</span> → <span class="math">½ · π(5²) = 25π/2 ≈ 39.270</span>.`;
+        if (a > b) return `<strong>Reversed bounds (${a} &gt; ${b}):</strong> Integrating right-to-left negates the positive circular area → <strong>${signed.toFixed(3)}</strong>.`;
+        return `Circular region under the upper semicircle <span class="math">x² + y² = 25</span> on [${a}, ${b}] gives area <strong>${signed.toFixed(3)}</strong>.`;
+      }
+    },
+    const: {
+      name: "3",
+      f: () => 3,
+      F: x => 3 * x,
+      absF: x => 3 * x,
+      min: 0, max: 10, step: 1, defA: 2, defB: 8,
+      xMin: -0.5, xMax: 10.5, yMin: -1, yMax: 5,
+      describe: (a, b, signed) => {
+        if (Math.abs(a - b) < 1e-6) return `<strong>Zero-Width Interval:</strong> Rectangle width = 0, so integral = 0.`;
+        if (a > b) return `<strong>Reversed bounds (${a} &gt; ${b}):</strong> Height 3 × directed width (${b} − ${a} = ${b - a}) = <strong>${signed.toFixed(2)}</strong>.`;
+        return `<strong>Notes Page 9 #1:</strong> Constant height 3 × width (${b} − ${a} = ${b - a}) = rectangle area <strong>${signed.toFixed(2)}</strong>.`;
+      }
+    }
+  };
+
+  let state43 = { fn: "lin", a: -1, b: 2 };
+  const canvas43 = document.getElementById("canvas-43");
+  const sliderA43 = document.getElementById("slider-a43");
+  const sliderB43 = document.getElementById("slider-b43");
+
+  function syncSliders43() {
+    const m = fn43Models[state43.fn];
+    sliderA43.min = m.min; sliderA43.max = m.max; sliderA43.step = m.step; sliderA43.value = state43.a;
+    sliderB43.min = m.min; sliderB43.max = m.max; sliderB43.step = m.step; sliderB43.value = state43.b;
+  }
+
+  function draw43() {
+    if (!canvas43.offsetParent) return;
+    const pal = themePalette();
+    const { ctx, w, h } = setupCanvas(canvas43);
+    const m = fn43Models[state43.fn];
+    const pad = { l: 40, r: 18, t: 18, b: 28 };
+    const { toX, toY } = drawAxes(ctx, w, h, m.xMin, m.xMax, m.yMin, m.yMax, pad, pal);
+
+    const a = state43.a, b = state43.b;
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    const reversed = a > b;
+
+    // Fill positive and negative regions separately
+    if (hi > lo) {
+      const steps = 140;
+      for (let i = 0; i < steps; i++) {
+        const x1 = lo + (i / steps) * (hi - lo);
+        const x2 = lo + ((i + 1) / steps) * (hi - lo);
+        const ym = m.f((x1 + x2) / 2);
+        const effPositive = reversed ? (ym < 0) : (ym >= 0);
+        ctx.fillStyle = effPositive ? "rgba(16, 185, 129, 0.28)" : "rgba(220, 38, 38, 0.26)";
+        ctx.beginPath();
+        ctx.moveTo(toX(x1), toY(0));
+        ctx.lineTo(toX(x1), toY(m.f(x1)));
+        ctx.lineTo(toX(x2), toY(m.f(x2)));
+        ctx.lineTo(toX(x2), toY(0));
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // Curve
+    ctx.beginPath();
+    ctx.strokeStyle = pal.fg;
+    ctx.lineWidth = 2.6;
+    const cMin = state43.fn === "circ" ? -5 : m.xMin;
+    const cMax = state43.fn === "circ" ? 5 : m.xMax;
+    for (let i = 0; i <= 180; i++) {
+      const x = cMin + (i / 180) * (cMax - cMin);
+      const y = m.f(x);
+      if (i === 0) ctx.moveTo(toX(x), toY(y));
+      else ctx.lineTo(toX(x), toY(y));
+    }
+    ctx.stroke();
+
+    // Bound markers
+    [{ val: a, lbl: `a=${a}`, col: pal.primary }, { val: b, lbl: `b=${b}`, col: pal.warning }].forEach(mk => {
+      ctx.strokeStyle = mk.col;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(toX(mk.val), toY(0));
+      ctx.lineTo(toX(mk.val), toY(m.f(mk.val)));
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = mk.col;
+      ctx.beginPath();
+      ctx.arc(toX(mk.val), toY(0), 5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Direction arrow along top
+    if (Math.abs(a - b) > 1e-6) {
+      const yArr = pad.t + 14;
+      const xStart = toX(a), xEnd = toX(b);
+      ctx.strokeStyle = reversed ? pal.error : pal.success;
+      ctx.fillStyle = reversed ? pal.error : pal.success;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(xStart, yArr);
+      ctx.lineTo(xEnd, yArr);
+      ctx.stroke();
+      const dir = xEnd > xStart ? 1 : -1;
+      ctx.beginPath();
+      ctx.moveTo(xEnd, yArr);
+      ctx.lineTo(xEnd - dir * 8, yArr - 4);
+      ctx.lineTo(xEnd - dir * 8, yArr + 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.font = "bold 12px -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(reversed ? "Reversed (a → b goes left!)" : "Standard direction (a → b)", (xStart + xEnd) / 2, yArr - 2);
+    }
+
+    const signedVal = m.F(b) - m.F(a);
+    const totalVal = m.absF(hi) - m.absF(lo);
+    document.getElementById("val-a43").textContent = `a = ${a}`;
+    document.getElementById("val-b43").textContent = `b = ${b}`;
+    document.getElementById("lbl-int43").innerHTML = `<span class="math">∫<sub>${a}</sub><sup>${b}</sup> ${m.name} dx</span> (Signed Area)`;
+    document.getElementById("val-int43").textContent = (signedVal >= 0 ? "+" : "") + signedVal.toFixed(2);
+    document.getElementById("val-tot43").textContent = totalVal.toFixed(2);
+
+    const exEl = document.getElementById("geo-explain43");
+    exEl.className = "callout " + (reversed ? "callout-error" : "callout-success");
+    exEl.innerHTML = m.describe(a, b, signedVal, totalVal);
+  }
+
+  document.querySelectorAll("#fn43-picker .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#fn43-picker .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state43.fn = btn.dataset.fn43;
+      state43.a = fn43Models[state43.fn].defA;
+      state43.b = fn43Models[state43.fn].defB;
+      syncSliders43();
+      draw43();
+    });
+  });
+  sliderA43.addEventListener("input", () => { state43.a = parseFloat(sliderA43.value); draw43(); });
+  sliderB43.addEventListener("input", () => { state43.b = parseFloat(sliderB43.value); draw43(); });
+  document.getElementById("btn-swap-ab").addEventListener("click", () => {
+    const tmp = state43.a; state43.a = state43.b; state43.b = tmp; syncSliders43(); draw43();
+  });
+  document.getElementById("btn-equal-ab").addEventListener("click", () => {
+    state43.b = state43.a; syncSliders43(); draw43();
+  });
+  document.getElementById("btn-reset-ab").addEventListener("click", () => {
+    state43.a = fn43Models[state43.fn].defA; state43.b = fn43Models[state43.fn].defB; syncSliders43(); draw43();
+  });
+  syncSliders43();
+
+  // Property Path Walkthrough
+  const propPaths = {
+    a: {
+      cls: "callout callout-success",
+      html: `<strong>Valid Path A (Subtract, Keep Original Bounds):</strong><br/>
+        Start from the additive fact: <span class="math">∫<sub>−2</sub><sup>0</sup> f + ∫<sub>0</sub><sup>5</sup> f = ∫<sub>−2</sub><sup>5</sup> f</span>.<br/>
+        Subtract <span class="math">∫<sub>0</sub><sup>5</sup> f</span> from both sides:<br/>
+        <span class="math">∫<sub>−2</sub><sup>0</sup> f = ∫<sub>−2</sub><sup>5</sup> f <strong>−</strong> ∫<sub>0</sub><sup>5</sup> f = 8 − (−3) = <strong>11</strong></span>.`
+    },
+    b: {
+      cls: "callout callout-success",
+      html: `<strong>Valid Path B (Domino Add, Flip Bounds Once):</strong><br/>
+        Connect <span class="math">−2 → 5 → 0</span> using the Domino Rule (with a <strong>PLUS</strong> sign!):<br/>
+        <span class="math">∫<sub>−2</sub><sup>0</sup> f = ∫<sub>−2</sub><sup>5</sup> f <strong>+</strong> ∫<sub>5</sub><sup>0</sup> f</span>.<br/>
+        Since <span class="math">∫<sub>0</sub><sup>5</sup> f = −3</span>, flipping bounds gives <span class="math">∫<sub>5</sub><sup>0</sup> f = +3</span>.<br/>
+        So <span class="math">8 + (+3) = <strong>11</strong></span>!`
+    },
+    trap: {
+      cls: "callout callout-error",
+      html: `<strong>⚠ The Double-Flip Trap (Spotted on Notes p. 9):</strong><br/>
+        Writing <span class="math">∫<sub>−2</sub><sup>5</sup> f <strong>−</strong> ∫<sub>5</sub><sup>0</sup> f</span> flips the bounds (which negates −3 into +3) <em>AND</em> subtracts it, which actually equals <span class="math">8 − (+3) = 5</span>, not 11!<br/>
+        <strong>Golden Rule:</strong> Either use <strong>minus</strong> with the original bounds <span class="math">(0 to 5)</span>, OR use <strong>plus</strong> with flipped bounds <span class="math">(5 to 0)</span> — never do both!`
+    }
+  };
+  function showPropPath(k) {
+    const out = document.getElementById("prop-path-out");
+    out.className = propPaths[k].cls;
+    out.innerHTML = propPaths[k].html;
+  }
+  document.querySelectorAll("#prop-path-picker .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#prop-path-picker .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      showPropPath(btn.dataset.pp);
+    });
+  });
+  showPropPath("a");
+
+  // =========================================================================
+  // TAB 4: GUIDED CONCEPT CHECK (8 QUESTIONS, SCAFFOLDING HINTS)
+  // =========================================================================
+  const quizQuestions = [
+    {
+      sec: "4.1 Antiderivatives",
+      q: "Why do y = x² + 5 and y = x² − 12 BOTH have the same derivative f'(x) = 2x?",
+      hint: "Think about what happens to any constant number when you take its derivative, and what happens geometrically when you shift a graph up or down.",
+      options: [
+        { text: "Because shifting a graph vertically doesn't change its slope at any x, and d/dx[C] = 0.", correct: true, fb: "Exactly! Vertical shifts keep every tangent line parallel, so infinitely many antiderivatives share the same derivative — that's why + C is mandatory." },
+        { text: "Because x² is the only part of the function that can be graphed.", correct: false, fb: "Both constants change the graph's height! Ask yourself: does moving a graph straight up or down change how steep it is?" },
+        { text: "Because integrals always ignore numbers bigger than 1.", correct: false, fb: "Not quite — constants aren't ignored in general (for example, ∫ 5 dx = 5x + C). Think about differentiating the constant C." },
+        { text: "Because particular solutions always have C = 0.", correct: false, fb: "A particular solution can have any C depending on the given point (for example, (2, 8) gave C = 4). Focus on what d/dx[C] equals." }
+      ]
+    },
+    {
+      sec: "4.1 Power Rule",
+      q: "Why does the Power Rule ∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C fail when n = −1?",
+      hint: "Plug n = −1 directly into the denominator (n + 1).",
+      options: [
+        { text: "Because negative exponents can never be integrated.", correct: false, fb: "Negative exponents like x⁻⁴ work fine with the Power Rule (Notes p. 4 Ex #3 gave −1/(3x³) + C). Check the denominator when n = −1!" },
+        { text: "Because n + 1 becomes 0, causing division by zero.", correct: true, fb: "Spot on! When n = −1, x⁰ / 0 is undefined. (You'll learn later that ∫ (1/x) dx uses ln|x| + C instead!)" },
+        { text: "Because x⁻¹ is already a constant.", correct: false, fb: "x⁻¹ = 1/x changes with x, so it's not a constant. Plug n = −1 into xⁿ⁺¹/(n+1) to see what blows up." },
+        { text: "Because the + C cancels out when n = −1.", correct: false, fb: "+ C never cancels out. Look specifically at the fraction's denominator (n + 1)." }
+      ]
+    },
+    {
+      sec: "4.1 Integration Strategy",
+      q: "You need to evaluate ∫ (x + 2)/√x dx. What is the right FIRST step?",
+      hint: "Remember the big blue warning on Page 3 of your notes: 'No Quotient Rule!'",
+      options: [
+        { text: "Integrate the numerator (x + 2) and denominator √x separately, then divide the results.", correct: false, fb: "Trap! There is NO Quotient Rule for integration — integrating top and bottom separately gives the wrong answer. Rewrite algebraically first!" },
+        { text: "Rewrite as ∫ (x^(1/2) + 2x^(−1/2)) dx by dividing each term by x^(1/2).", correct: true, fb: "Yes! Splitting into a sum of pure powers lets you apply the Power Rule term-by-term cleanly." },
+        { text: "Pull √x outside the integral sign.", correct: false, fb: "You can only pull a CONSTANT (like 3 or π) outside the integral — never a variable like √x!" },
+        { text: "Use the derivative Quotient Rule in reverse.", correct: false, fb: "There is no reverse Quotient Rule formula here — algebraic rewriting turns the fraction into simple power terms." }
+      ]
+    },
+    {
+      sec: "4.2 Riemann Sums",
+      q: "Suppose g(x) is strictly DECREASING and positive on [1, 5]. Will a Left Hand Sum overestimate or underestimate the exact area?",
+      hint: "Picture a downhill curve. On any subinterval, is the LEFT endpoint higher or lower than the rest of that strip?",
+      options: [
+        { text: "Underestimate, because Left Hand Sums always underestimate.", correct: false, fb: "Careful! Left Hand Sums only underestimate when the function is INCREASING. Try switching to '9 − x²' in the Tab 2 lab to see a decreasing curve!" },
+        { text: "Overestimate, because on a decreasing curve the left endpoint is the highest point on each subinterval.", correct: true, fb: "Nailed it! Always tie Left/Right estimates to whether the curve is increasing or decreasing — never memorize 'Left = under' blindly." },
+        { text: "Exact, because decreasing curves have straight edges.", correct: false, fb: "Horizontal rectangles still stick out above a downhill curve. Check which endpoint is taller!" },
+        { text: "Impossible to tell without knowing concavity.", correct: false, fb: "Concavity controls Trapezoidal & Midpoint sums, whereas Increasing/Decreasing alone completely determines Left & Right sums!" }
+      ]
+    },
+    {
+      sec: "4.2 Trapezoidal Rule",
+      q: "On f(x) = x² + 1 over [1, 3], why was the Trapezoidal Sum (43/4 = 10.75) slightly GREATER than the exact area (32/3 = 10.6̄)?",
+      hint: "Look at the shape of y = x² + 1 (concave up ∪) and imagine connecting two points on a bowl with a straight ruler.",
+      options: [
+        { text: "Because f(x) is concave up (∪), so the straight top edge of each trapezoid lies slightly above the curve.", correct: true, fb: "Exactly! A straight secant chord across a ∪-shaped curve always sits above the curve, making the Trapezoidal Sum an overestimate." },
+        { text: "Because f(x) is increasing on [1, 3].", correct: false, fb: "Increasing/decreasing controls Left & Right sums, not Trapezoids! (Try √x + 1 in Tab 2: it's ALSO increasing, yet Trapezoidal underestimates it because it's concave down!)" },
+        { text: "Because trapezoids always overestimate every function.", correct: false, fb: "On concave-down (∩) curves like 9 − x², trapezoids sit BELOW the curve and underestimate!" },
+        { text: "Because 4 subintervals is an even number.", correct: false, fb: "Whether n is even or odd doesn't flip over vs. under — the curve's concavity does." }
+      ]
+    },
+    {
+      sec: "4.3 Limit of Riemann Sum",
+      q: "Which definite integral is equivalent to  lim_{n→∞} Σ_{i=1}^n (3/n) · (2 + 3i/n)² ?",
+      hint: "Match Δx = (b − a)/n = 3/n (so interval length is 3), and read the starting point a = 2 inside (2 + 3i/n)².",
+      options: [
+        { text: "∫₀³ x² dx", correct: false, fb: "Close on the width (3), but look inside the parentheses: it starts at 2 + (3/n)i, not 0 + (3/n)i! What are a and b?" },
+        { text: "∫₂³ x² dx", correct: false, fb: "Careful! The 3 in 3/n is the WIDTH (b − a), NOT the upper limit b! If a = 2 and b − a = 3, what must b be?" },
+        { text: "∫₂⁵ x² dx", correct: true, fb: "Awesome! Δx = 3/n means b − a = 3. Starting at a = 2 gives b = 2 + 3 = 5, and x_i = 2 + (3/n)i is being squared, so f(x) = x²!" },
+        { text: "∫₂⁵ (x + 2)² dx", correct: false, fb: "You already used the '2' as the lower limit a = 2! Don't include the +2 twice inside f(x)." }
+      ]
+    },
+    {
+      sec: "4.3 Signed Area",
+      q: "Using geometry, what is the value of the definite integral ∫₋₂² 2x dx ?",
+      hint: "Sketch y = 2x from x = −2 to x = 2 (or test it in Tab 3!). Compare the triangle below the x-axis with the triangle above.",
+      options: [
+        { text: "8 (sum of two triangles of area 4 each)", correct: false, fb: "8 is the TOTAL geometric area, not the definite integral! Remember: region below the x-axis counts as NEGATIVE in a definite integral." },
+        { text: "0 (the negative area −4 and positive area +4 cancel out)", correct: true, fb: "Exactly right! From −2 to 0 the signed area is −4, and from 0 to 2 it's +4, so the net signed area is −4 + 4 = 0." },
+        { text: "4 (only the positive triangle counts)", correct: false, fb: "Both sides count — the left side counts as −4 and the right side counts as +4." },
+        { text: "−8", correct: false, fb: "Only the part on [−2, 0] is below the x-axis; on [0, 2], 2x is positive!" }
+      ]
+    },
+    {
+      sec: "4.3 Integral Properties",
+      q: "Given ∫₁⁶ g(x) dx = 10 and ∫₄⁶ g(x) dx = −2, what is ∫₁⁴ g(x) dx ?",
+      hint: "Draw a quick number line: 1 → 4 → 6. Since ∫₁⁴ + ∫₄⁶ = ∫₁⁶, solve carefully without double-flipping!",
+      options: [
+        { text: "8", correct: false, fb: "Watch out for the sign! You likely did 10 + (−2) = 8, or fell into the Double-Flip Trap. Set up: ∫₁⁴ + (−2) = 10." },
+        { text: "12", correct: true, fb: "Perfect! ∫₁⁴ g = ∫₁⁶ g − ∫₄⁶ g = 10 − (−2) = 12 (or using Domino Add: ∫₁⁶ g + ∫₆⁴ g = 10 + 2 = 12). Zero double-flip errors!" },
+        { text: "−12", correct: false, fb: "Check the order of limits: we want ∫₁⁴ (left to right), not ∫₄¹." },
+        { text: "−8", correct: false, fb: "Write the additive equation first: ∫₁⁴ g + ∫₄⁶ g = ∫₁⁶ g, then plug in −2 and 10." }
+      ]
+    }
+  ];
+
+  const quizMastered = new Set();
+
+  function updateScoreBadge() {
+    document.getElementById("header-score").textContent = `Concept Check: ${quizMastered.size} / ${quizQuestions.length} Mastered`;
+  }
+
+  function renderQuiz() {
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = quizQuestions.map((item, qi) => `
+      <div class="quiz-card" id="qcard-${qi}">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="pill">${item.sec} &nbsp;•&nbsp; Q${qi + 1} of ${quizQuestions.length}</span>
+          <button class="btn" data-hint="${qi}">Need a Hint?</button>
+        </div>
+        <div class="quiz-q math">${item.q}</div>
+        <div id="qhint-${qi}" class="callout callout-warn" style="display:none; margin-bottom:10px;">
+          <strong>Hint:</strong> ${item.hint}
+        </div>
+        <div>
+          ${item.options.map((opt, oi) => `
+            <button class="quiz-opt" data-qi="${qi}" data-oi="${oi}">
+              <strong>${String.fromCharCode(65 + oi)}.</strong> <span class="math">${opt.text}</span>
+            </button>`).join("")}
+        </div>
+        <div class="quiz-feedback" id="qfb-${qi}"></div>
+      </div>
+    `).join("");
+
+    container.querySelectorAll("[data-hint]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const el = document.getElementById("qhint-" + btn.dataset.hint);
+        el.style.display = el.style.display === "none" ? "block" : "none";
+      });
+    });
+
+    container.querySelectorAll(".quiz-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qi = parseInt(btn.dataset.qi, 10);
+        const oi = parseInt(btn.dataset.oi, 10);
+        const opt = quizQuestions[qi].options[oi];
+        const card = document.getElementById("qcard-" + qi);
+        card.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("correct", "wrong"));
+        btn.classList.add(opt.correct ? "correct" : "wrong");
+
+        const fb = document.getElementById("qfb-" + qi);
+        fb.style.display = "block";
+        fb.className = "quiz-feedback " + (opt.correct ? "callout callout-success" : "callout callout-error");
+        fb.innerHTML = (opt.correct ? "<strong>Correct!</strong> " : "<strong>Not quite — try again:</strong> ") + opt.fb;
+
+        if (opt.correct) {
+          quizMastered.add(qi);
+          updateScoreBadge();
+        }
+      });
+    });
+  }
+
+  document.getElementById("btn-reset-quiz").addEventListener("click", () => {
+    quizMastered.clear();
+    updateScoreBadge();
+    renderQuiz();
+  });
+  renderQuiz();
+
+  // =========================================================================
+  // GLOBAL REDRAW & RESIZE / THEME SYNC
+  // =========================================================================
+  function redrawAll() {
+    draw41();
+    draw42();
+    draw43();
+  }
+
+  window.addEventListener("resize", () => requestAnimationFrame(redrawAll));
+  window.addEventListener("themechange", () => requestAnimationFrame(redrawAll));
+  requestAnimationFrame(redrawAll);
+})();
+</script>
+</body>
+</html>
