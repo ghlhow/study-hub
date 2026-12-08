@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Unit 3 Algebra 2 — Polynomial Functions, Theorems &amp; All Zeros</title>
+<title>Unit 3 Algebra 2 — Polynomial Functions, Theorems &amp; All Zeros (Tutor Edition)</title>
 <style>
   :root {
     --background: #f6f8fb;
@@ -47,672 +47,537 @@
   }
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--background);
-    color: var(--foreground);
+    margin: 0; padding: 0; background: var(--background); color: var(--foreground);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+    font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased;
   }
-
-  .app-shell {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 20px 18px 56px;
-  }
+  .app-shell { max-width: 1120px; margin: 0 auto; padding: 20px 18px 56px; }
 
   .hero {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px 24px;
-    margin-bottom: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px 24px; margin-bottom: 18px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 16px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
-  .hero-title {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    color: var(--foreground);
-  }
-  .hero-sub {
-    margin: 4px 0 0;
-    font-size: 13.5px;
-    color: var(--muted-foreground);
-  }
-  .hero-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
+  .hero-title { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.015em; }
+  .hero-sub { margin: 4px 0 0; font-size: 13.5px; color: var(--muted-foreground); }
+  .hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    background: var(--secondary);
-    color: var(--secondary-foreground);
-    border: 1px solid var(--border);
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+    border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--secondary); color: var(--secondary-foreground); border: 1px solid var(--border);
   }
-  .pill-score {
-    background: rgba(16, 185, 129, 0.14);
-    color: var(--success);
-    border-color: rgba(16, 185, 129, 0.35);
-  }
+  .pill-score { background: rgba(16, 185, 129, 0.14); color: var(--success); border-color: rgba(16, 185, 129, 0.35); }
+  .pill-l1 { background: rgba(37, 99, 235, 0.12); color: var(--primary); border-color: rgba(37, 99, 235, 0.3); }
+  .pill-l2 { background: rgba(217, 119, 6, 0.14); color: var(--warning); border-color: rgba(217, 119, 6, 0.35); }
+  .pill-l3 { background: rgba(124, 58, 237, 0.14); color: var(--purple); border-color: rgba(124, 58, 237, 0.35); }
 
-  .tab-bar {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 20px;
-    border-bottom: 1px solid var(--border);
-    scrollbar-width: thin;
-  }
-  @media (min-width: 820px) {
-    .tab-bar { flex-wrap: wrap; overflow-x: visible; }
-  }
+  .tab-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 20px; border-bottom: 1px solid var(--border); scrollbar-width: thin; }
+  @media (min-width: 820px) { .tab-bar { flex-wrap: wrap; overflow-x: visible; } }
   .tab-btn {
-    appearance: none;
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--muted-foreground);
-    font-size: 13.5px;
-    font-weight: 600;
-    padding: 9px 15px;
-    border-radius: 10px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.15s ease;
+    appearance: none; border: 1px solid transparent; background: transparent;
+    color: var(--muted-foreground); font-size: 13.5px; font-weight: 600;
+    padding: 9px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
   }
-  .tab-btn:hover {
-    background: var(--card);
-    color: var(--foreground);
-    border-color: var(--border);
-  }
-  .tab-btn.active {
-    background: var(--primary);
-    color: var(--primary-foreground);
-    border-color: var(--primary);
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
-  }
+  .tab-btn:hover { background: var(--card); color: var(--foreground); border-color: var(--border); }
+  .tab-btn.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22); }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 22px;
-    margin-bottom: 18px;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
-  }
-  .card h2 {
-    margin: 0 0 6px;
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--foreground);
-  }
-  .card h3 {
-    margin: 0 0 8px;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--foreground);
-  }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03); }
+  .card h2 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
   .muted { color: var(--muted-foreground); }
   .small { font-size: 12.5px; }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  @media (min-width: 820px) {
-    .grid-2 { grid-template-columns: 1.25fr 1fr; }
-    .grid-2-eq { grid-template-columns: 1fr 1fr; }
-  }
-  .grid-4 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 10px;
-  }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 820px) { .grid-2 { grid-template-columns: 1.25fr 1fr; } .grid-2-eq { grid-template-columns: 1fr 1fr; } }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 
-  .math {
-    font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
-    font-size: 1.07em;
-    letter-spacing: 0.01em;
-  }
-  .control-label {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 5px;
-  }
-  .mono-val {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--foreground);
-  }
-  .btn-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
+  .math { font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif; font-size: 1.07em; letter-spacing: 0.01em; }
+  .control-label { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  .mono-val { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--foreground); }
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; height: 6px; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .btn {
-    appearance: none;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--foreground);
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 7px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.14s ease;
+    appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--foreground); font-size: 12.5px; font-weight: 600; padding: 7px 12px;
+    border-radius: 8px; cursor: pointer; transition: all 0.14s ease;
   }
-  .btn:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-  }
-  .btn.active, .btn-primary {
-    background: var(--primary);
-    color: var(--primary-foreground);
-    border-color: var(--primary);
-  }
-  .btn-primary:hover {
-    opacity: 0.92;
-    color: var(--primary-foreground);
-  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn.active, .btn-primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .btn-primary:hover { opacity: 0.92; color: var(--primary-foreground); }
 
-  .canvas-box {
-    position: relative;
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--canvas-bg);
-  }
-  canvas {
-    display: block;
-    width: 100%;
-    height: 340px;
-  }
-  @media (max-width: 600px) {
-    canvas { height: 270px; }
-  }
+  .canvas-box { position: relative; width: 100%; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--canvas-bg); }
+  canvas { display: block; width: 100%; height: 340px; }
+  @media (max-width: 600px) { canvas { height: 270px; } }
 
-  .callout {
-    border-left: 4px solid var(--primary);
-    background: rgba(37, 99, 235, 0.07);
-    padding: 12px 14px;
-    border-radius: 0 10px 10px 0;
-    margin: 12px 0;
-    font-size: 13.5px;
-  }
-  .callout-warn {
-    border-left-color: var(--warning);
-    background: rgba(245, 158, 11, 0.1);
-  }
-  .callout-success {
-    border-left-color: var(--success);
-    background: rgba(16, 185, 129, 0.1);
-  }
-  .callout-error {
-    border-left-color: var(--error);
-    background: rgba(220, 38, 38, 0.09);
-  }
+  .callout { border-left: 4px solid var(--primary); background: rgba(37, 99, 235, 0.07); padding: 12px 14px; border-radius: 0 10px 10px 0; margin: 12px 0; font-size: 13.5px; }
+  .callout-warn { border-left-color: var(--warning); background: rgba(245, 158, 11, 0.1); }
+  .callout-success { border-left-color: var(--success); background: rgba(16, 185, 129, 0.1); }
+  .callout-error { border-left-color: var(--error); background: rgba(220, 38, 38, 0.09); }
 
-  .stat-card {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    background: var(--surface);
-  }
-  .stat-label {
-    font-size: 12px;
-    color: var(--muted-foreground);
-    margin-bottom: 2px;
-  }
-  .stat-value {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--foreground);
-  }
+  .stat-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+  .stat-label { font-size: 12px; color: var(--muted-foreground); margin-bottom: 2px; }
+  .stat-value { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; font-weight: 700; color: var(--foreground); }
+  .prog-track { width: 100%; height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 6px; }
+  .prog-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.25s ease; }
 
-  .step-box {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    background: var(--surface);
-  }
-  .step-badge {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-    margin-right: 6px;
-    background: var(--primary);
-    color: var(--primary-foreground);
-  }
+  .step-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: var(--surface); }
+  .step-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-right: 6px; background: var(--primary); color: var(--primary-foreground); }
 
-  /* Synthetic Division Table */
+  .coach-step { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: var(--surface); transition: opacity 0.2s; }
+  .coach-step.locked { opacity: 0.52; pointer-events: none; }
+  .coach-step.passed { border-color: var(--success); }
+  .coach-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .coach-fb { display: none; margin-top: 10px; }
+
   .table-wrap { overflow-x: auto; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-  th, td {
-    text-align: left;
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  th {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted-foreground);
-    background: var(--surface);
-  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-foreground); background: var(--surface); }
 
-  .synth-table {
-    width: auto;
-    min-width: 320px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    margin-top: 8px;
-    border-collapse: collapse;
-  }
-  .synth-table td {
-    text-align: center;
-    padding: 6px 12px;
-    border: none;
-  }
-  .synth-divisor {
-    border-right: 2.5px solid var(--primary) !important;
-    border-bottom: 2.5px solid var(--primary) !important;
-    font-weight: 800;
-    color: var(--primary);
-  }
-  .synth-line td:not(:first-child) {
-    border-bottom: 2px solid var(--foreground);
-  }
-  .synth-rem {
-    border: 2px solid var(--success) !important;
-    border-radius: 6px;
-    font-weight: 800;
-    color: var(--success);
-  }
-  .synth-q {
-    font-weight: 700;
-  }
+  .synth-table { width: auto; min-width: 320px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; margin-top: 8px; border-collapse: collapse; }
+  .synth-table td { text-align: center; padding: 6px 10px; border: none; }
+  .synth-divisor { border-right: 2.5px solid var(--primary) !important; border-bottom: 2.5px solid var(--primary) !important; font-weight: 800; color: var(--primary); }
+  .synth-line td:not(:first-child) { border-bottom: 2px solid var(--foreground); }
+  .synth-rem { border: 2px solid var(--success) !important; border-radius: 6px; font-weight: 800; color: var(--success); }
+  .cell-in { width: 58px; padding: 4px 6px; text-align: center; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--card); color: var(--foreground); font-size: 15px; font-family: ui-monospace, monospace; }
+  .cell-pair { display: inline-flex; align-items: center; gap: 3px; }
+  .cell-in-sm { width: 46px; padding: 4px 4px; text-align: center; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--card); color: var(--foreground); font-size: 14px; font-family: ui-monospace, monospace; }
 
-  .pq-chip {
-    display: inline-block;
-    margin: 3px 4px 3px 0;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12.5px;
-    font-weight: 700;
-    background: var(--secondary);
-    color: var(--secondary-foreground);
-    border: 1px solid var(--border);
-  }
+  .pq-chip { display: inline-block; margin: 3px 4px 3px 0; padding: 3px 9px; border-radius: 999px; font-family: ui-monospace, monospace; font-size: 12.5px; font-weight: 700; background: var(--secondary); color: var(--secondary-foreground); border: 1px solid var(--border); }
+  .num-input { width: 90px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--foreground); font-size: 16px; font-family: ui-monospace, monospace; }
 
-  /* Quiz & Drills */
-  .quiz-card {
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
-    background: var(--card);
-  }
-  .quiz-q {
-    font-size: 15px;
-    font-weight: 600;
-    margin: 8px 0 12px;
-  }
-  .quiz-opt {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 10px 14px;
-    margin-bottom: 8px;
-    border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--foreground);
-    font-size: 13.5px;
-    cursor: pointer;
-    transition: all 0.14s ease;
-  }
+  .quiz-card { border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; background: var(--card); }
+  .quiz-q { font-size: 15px; font-weight: 600; margin: 8px 0 12px; }
+  .quiz-opt { display: block; width: 100%; text-align: left; padding: 10px 14px; margin-bottom: 8px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--foreground); font-size: 13.5px; cursor: pointer; transition: all 0.14s ease; }
   .quiz-opt:hover { border-color: var(--primary); }
-  .quiz-opt.correct {
-    border-color: var(--success);
-    background: rgba(16, 185, 129, 0.14);
-    font-weight: 600;
-  }
-  .quiz-opt.wrong {
-    border-color: var(--error);
-    background: rgba(220, 38, 38, 0.11);
-  }
-  .quiz-feedback {
-    margin-top: 10px;
-    padding: 10px 13px;
-    border-radius: 10px;
-    font-size: 13px;
-    display: none;
-  }
-  .drill-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: flex-end;
-    margin: 10px 0 12px;
-  }
-  .drill-field {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .drill-field label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted-foreground);
-  }
-  .drill-input {
-    width: 130px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--foreground);
-    font-size: 16px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-  .drill-input:focus {
-    outline: 2px solid var(--primary);
-    border-color: var(--primary);
-  }
-  .num-input {
-    width: 90px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--foreground);
-    font-size: 16px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  .quiz-opt.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.14); font-weight: 600; }
+  .quiz-opt.wrong { border-color: var(--error); background: rgba(220, 38, 38, 0.11); }
+  .quiz-feedback { margin-top: 10px; padding: 10px 13px; border-radius: 10px; font-size: 13px; display: none; }
+
+  .drill-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 10px 0 12px; }
+  .drill-field { display: flex; flex-direction: column; gap: 4px; }
+  .drill-field label { font-size: 12px; font-weight: 600; color: var(--muted-foreground); }
+  .drill-input { width: 125px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--foreground); font-size: 16px; font-family: ui-monospace, monospace; }
+  .drill-input:focus, .cell-in:focus, .cell-in-sm:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+
+  pre.code-math {
+    margin: 6px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--card);
+    border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; line-height: 1.5; overflow-x: auto;
   }
 
-  a.ext-link {
-    color: var(--link);
-    text-decoration: none;
-    font-weight: 600;
-  }
+  a.ext-link { color: var(--link); text-decoration: none; font-weight: 600; }
   a.ext-link:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <div class="app-shell">
 
-  <!-- HEADER -->
   <header class="hero">
     <div>
       <div style="margin-bottom:6px;"><a class="ext-link" href="../../index.html" style="font-size:13px;">&larr; Back to Study Hub</a></div>
       <h1 class="hero-title">Unit 3 Algebra 2 — Polynomial Functions, Theorems &amp; All Zeros</h1>
-      <p class="hero-sub">Aligned to <strong>2025 SC CCR Algebra 2 with Probability (A2P.PAFR.1.3&ndash;1.5)</strong> &bull; Core Foundations &amp; Zero-Finding Mastery</p>
+      <p class="hero-sub"><strong>3-Layer Tutor Edition</strong> &bull; 2025 SC CCR Algebra 2 with Probability (<span class="math">A2P.PAFR.1.3&ndash;1.5</span>)</p>
     </div>
     <div class="hero-badges">
       <span class="pill">SC CCR: A2P.PAFR.1.3&ndash;1.5</span>
-      <span class="pill pill-score" id="header-score">Practice: 0 / 12 Mastered</span>
+      <span class="pill pill-score" id="header-score">Practice: 0 / 15 Mastered</span>
     </div>
   </header>
 
-  <!-- TABS -->
   <nav class="tab-bar" role="tablist" aria-label="Unit 3 Sections">
-    <button class="tab-btn active" data-tab="tab-u3-1">1. Multiplicity &amp; Graphs</button>
-    <button class="tab-btn" data-tab="tab-u3-2">2. Rational &amp; Conjugate Root Theorems</button>
-    <button class="tab-btn" data-tab="tab-u3-3">3. Chained Synthetic Division Studio</button>
-    <button class="tab-btn" data-tab="tab-u3-quiz">4. Targeted Practice (12 Questions)</button>
+    <button class="tab-btn active" data-tab="tab-u3-why">1. Core Intuition, Graphs &amp; Leading a</button>
+    <button class="tab-btn" data-tab="tab-u3-thms">2. Rational Roots, Conjugates &amp; Tree</button>
+    <button class="tab-btn" data-tab="tab-u3-coach">3. Guided Division &amp; Builder Coaches</button>
+    <button class="tab-btn" data-tab="tab-u3-quiz">4. Tiered Exam Practice (15 Questions)</button>
     <button class="tab-btn" data-tab="tab-u3-guide">5. Theorem Card &amp; Sources</button>
   </nav>
 
   <!-- ===================================================================== -->
-  <!-- TAB 1: MULTIPLICITY, END BEHAVIOR & POLYNOMIAL GRAPHS                 -->
+  <!-- TAB 1: MULTIPLICITY, LEADING COEFF a & WHY SYNTHETIC WORKS            -->
   <!-- ===================================================================== -->
-  <section id="tab-u3-1" class="tab-panel active">
+  <section id="tab-u3-why" class="tab-panel active">
+
     <div class="card">
       <h2>Lab 1A: Factored Form, Multiplicity &amp; End Behavior Explorer</h2>
       <p class="muted">
-        <strong>Core Intuition:</strong> The <strong>total degree</strong> (sum of exponents) and <strong>leading sign</strong> control both ends of the graph, while each factor's <strong>multiplicity <span class="math">m</span></strong> decides whether the curve <em>crosses</em> (<span class="math">m</span> odd) or <em>bounces tangent</em> (<span class="math">m</span> even) at that <span class="math">x</span>-intercept.
+        <strong>Core Intuition:</strong> Near a root <span class="math">r</span>, <span class="math">(x &minus; r)<sup>m</sup></span> acts like <span class="math">x<sup>m</sup></span>: odd <span class="math">m</span> changes sign (<strong>Cross</strong>), while even <span class="math">m</span> keeps the same sign (<strong>Bounce</strong>). Sum of all exponents = total degree!
       </p>
-
       <div class="btn-row" id="u3-poly-presets">
         <button class="btn active" data-pp="0">Cross &amp; Bounce: +(x+2)&sup2;(x&minus;1)(x&minus;3)</button>
         <button class="btn" data-pp="1">Inflection Cross: &minus;(x+1)&sup3;(x&minus;2)</button>
         <button class="btn" data-pp="2">Cubic Classic: +(x+2)(x&minus;1)&sup2;</button>
         <button class="btn" data-pp="3">Double Bounce: &minus;(x+2)&sup2;(x&minus;2)&sup2;</button>
       </div>
-
       <div class="grid-2">
-        <div class="canvas-box">
-          <canvas id="canvas-u3-poly"></canvas>
-        </div>
+        <div class="canvas-box"><canvas id="canvas-u3-poly"></canvas></div>
         <div>
-          <div style="margin-bottom:12px;">
-            <div class="control-label"><span>Leading Coefficient Sign</span></div>
-            <div class="btn-row" id="u3-sign-btns">
-              <button class="btn active" data-sign="1">+ Positive Leading Coeff</button>
-              <button class="btn" data-sign="-1">&minus; Negative Leading Coeff</button>
-            </div>
+          <div class="control-label"><span>Leading Coefficient Sign</span></div>
+          <div class="btn-row" id="u3-sign-btns">
+            <button class="btn active" data-sign="1">+ Positive</button>
+            <button class="btn" data-sign="-1">&minus; Negative</button>
           </div>
-
           <div class="step-box" style="padding:10px 12px;">
-            <div class="control-label"><span id="lbl-r0">Root r₁ = &minus;2</span><span class="mono-val" id="val-m0">m₁ = 2 (Bounce)</span></div>
-            <div class="btn-row" id="grp-m0" style="margin-bottom:4px;">
-              <button class="btn" data-r="0" data-m="1">m = 1 (Cross)</button>
-              <button class="btn active" data-r="0" data-m="2">m = 2 (Bounce)</button>
-              <button class="btn" data-r="0" data-m="3">m = 3 (Flatten Cross)</button>
+            <div class="control-label"><span id="lbl-r0">Root r₁ = &minus;2</span><span class="mono-val" id="val-m0">m₁ = 2</span></div>
+            <div class="btn-row" id="grp-m0" style="margin-bottom:2px;">
+              <button class="btn" data-r="0" data-m="1">m = 1</button><button class="btn active" data-r="0" data-m="2">m = 2</button><button class="btn" data-r="0" data-m="3">m = 3</button>
             </div>
           </div>
-
           <div class="step-box" style="padding:10px 12px;">
-            <div class="control-label"><span id="lbl-r1">Root r₂ = 1</span><span class="mono-val" id="val-m1">m₂ = 1 (Cross)</span></div>
-            <div class="btn-row" id="grp-m1" style="margin-bottom:4px;">
-              <button class="btn" data-r="1" data-m="0">Off (m=0)</button>
-              <button class="btn active" data-r="1" data-m="1">m = 1 (Cross)</button>
-              <button class="btn" data-r="1" data-m="2">m = 2 (Bounce)</button>
+            <div class="control-label"><span id="lbl-r1">Root r₂ = 1</span><span class="mono-val" id="val-m1">m₂ = 1</span></div>
+            <div class="btn-row" id="grp-m1" style="margin-bottom:2px;">
+              <button class="btn" data-r="1" data-m="0">Off</button><button class="btn active" data-r="1" data-m="1">m = 1</button><button class="btn" data-r="1" data-m="2">m = 2</button>
             </div>
           </div>
-
           <div class="step-box" style="padding:10px 12px;">
-            <div class="control-label"><span id="lbl-r2">Root r₃ = 3</span><span class="mono-val" id="val-m2">m₃ = 1 (Cross)</span></div>
-            <div class="btn-row" id="grp-m2" style="margin-bottom:4px;">
-              <button class="btn" data-r="2" data-m="0">Off (m=0)</button>
-              <button class="btn active" data-r="2" data-m="1">m = 1 (Cross)</button>
-              <button class="btn" data-r="2" data-m="2">m = 2 (Bounce)</button>
+            <div class="control-label"><span id="lbl-r2">Root r₃ = 3</span><span class="mono-val" id="val-m2">m₃ = 1</span></div>
+            <div class="btn-row" id="grp-m2" style="margin-bottom:2px;">
+              <button class="btn" data-r="2" data-m="0">Off</button><button class="btn active" data-r="2" data-m="1">m = 1</button><button class="btn" data-r="2" data-m="2">m = 2</button>
             </div>
           </div>
-
-          <div class="stat-card" style="margin-bottom:8px;">
-            <div class="stat-label">Active Factored Form &amp; Degree</div>
-            <div class="stat-value" id="stat-u3-eq" style="font-size:13.5px;"></div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">End Behavior (<span class="math">x &rarr; &minus;&infin;</span> and <span class="math">x &rarr; +&infin;</span>)</div>
-            <div class="stat-value" id="stat-u3-end" style="font-size:13px;"></div>
-          </div>
+          <div class="stat-card" style="margin-bottom:8px;"><div class="stat-label">Active Factored Form &amp; Degree</div><div class="stat-value" id="stat-u3-eq"></div></div>
+          <div class="stat-card"><div class="stat-label">End Behavior</div><div class="stat-value" id="stat-u3-end"></div></div>
         </div>
-      </div>
-
-      <div class="callout callout-warn" style="margin-bottom:0;">
-        <strong>Why Graphs Matter for Solving Higher-Degree Polynomials:</strong> When you spot a zero <span class="math">x = r</span> on a graph that <strong>bounces</strong>, that factor appears at least <strong>twice</strong> <span class="math">(x &minus; r)<sup>2</sup></span>! Divide out <span class="math">r</span> twice in synthetic division to drop the degree faster.
       </div>
     </div>
+
+    <div class="card">
+      <h2>Lab 1B: Finding Leading Coefficient <span class="math">a</span> From a Graph (Honors Skill!)</h2>
+      <p class="muted">
+        <strong>Classic Exam Mistake:</strong> Never assume <span class="math">a = 1</span> when writing an equation from a graph!
+        Suppose a cubic graph crosses at <span class="math">&minus;2</span>, bounces at <span class="math">1</span>, so <span class="math">P(x) = a(x + 2)(x &minus; 1)<sup>2</sup></span>, and passes through a known point like <span class="math">(0, y<sub>0</sub>)</span>. Plug in <span class="math">(0, y<sub>0</sub>)</span> to solve for <span class="math">a</span>!
+      </p>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:10px;">
+        <label style="font-weight:600;">Given y-intercept <span class="math">(0, y<sub>0</sub>)</span>:</label>
+        <input type="range" id="sl-u3-y0" min="-6" max="12" step="2" value="6" style="width:200px;" />
+        <span class="mono-val" id="val-u3-y0">y0 = 6</span>
+      </div>
+      <div class="step-box" id="u3-lead-out" style="margin-bottom:0;"></div>
+    </div>
+
+    <div class="card">
+      <h2>Lab 1C: Why Synthetic Division Works (Long Division vs. Synthetic Side-by-Side)</h2>
+      <p class="muted">
+        Compare <span class="math">(x<sup>3</sup> &minus; 4x<sup>2</sup> &minus; 7x + 10) &divide; (x &minus; 5)</span> side-by-side: synthetic division simply removes the repeated <span class="math">x</span> letters and flips <span class="math">&minus;5</span> into <span class="math">+5</span> so every subtraction becomes clean <strong>addition</strong>!
+      </p>
+      <div class="grid-2 grid-2-eq">
+        <div class="step-box" style="margin-bottom:0;">
+          <strong>Long Division (Subtracting <span class="math">x &minus; 5</span>):</strong>
+          <pre class="code-math">        x² +  1x − 2
+      ______________________
+x − 5 | x³ − 4x² − 7x + 10
+      −(x³ − 5x²)        &lt;-- subtract (−5) = ADD +5
+      -----------
+             1x² − 7x
+           −(1x² − 5x)   &lt;-- subtract (−5) = ADD +5
+           -----------
+                 −2x + 10
+               −(−2x + 10)
+               -----------
+                       0  (Remainder)</pre>
+        </div>
+        <div class="step-box" style="margin-bottom:0;">
+          <strong>Synthetic Division (Add with <span class="math">r = +5</span>):</strong>
+          <table class="synth-table">
+            <tr><td class="synth-divisor">+5</td><td>1</td><td>−4</td><td>−7</td><td>10</td></tr>
+            <tr class="synth-line"><td></td><td></td><td>+5</td><td>+5</td><td>−10</td></tr>
+            <tr><td></td><td class="synth-q">1</td><td class="synth-q">+1</td><td class="synth-q">−2</td><td class="synth-rem">0</td></tr>
+          </table>
+          <p class="small muted" style="margin-top:8px;">Notice identical middle rows (<span class="math">+5, +5, &minus;10</span>) and identical quotient (<span class="math">1x<sup>2</sup> + 1x &minus; 2</span>)!</p>
+        </div>
+      </div>
+    </div>
+
   </section>
 
   <!-- ===================================================================== -->
-  <!-- TAB 2: RATIONAL ROOT THEOREM & CONJUGATE ROOT THEOREMS                -->
+  <!-- TAB 2: RATIONAL ROOTS, CONJUGATE TWINS & NO-ROOT DECISION TREE        -->
   <!-- ===================================================================== -->
-  <section id="tab-u3-2" class="tab-panel">
-    <div class="card">
-      <h2>Lab 2A: Rational Root Theorem (<span class="math">&plusmn; p / q</span>) Interactive Generator</h2>
-      <p class="muted">
-        <strong>Precise Definition:</strong> If <span class="math">P(x) = a<sub>n</sub>x<sup>n</sup> + &hellip; + a<sub>0</sub></span> has integer coefficients, every rational zero in lowest terms has the form
-        <span class="math"><strong>&plusmn; (factor of constant term p) / (factor of leading coefficient q)</strong></span>.
-      </p>
+  <section id="tab-u3-thms" class="tab-panel">
 
+    <div class="card">
+      <h2>Lab 2A: Rational Root Theorem (<span class="math">&plusmn; p / q</span>) Generator</h2>
+      <p class="muted">
+        Every rational root in lowest terms has the form <span class="math"><strong>&plusmn; (factor of constant term p) / (factor of leading coefficient q)</strong></span>.
+      </p>
       <div class="btn-row" id="u3-pq-presets">
         <button class="btn active" data-p="6" data-q="2">2x&sup3; &minus; 3x&sup2; &minus; 11x + 6 &nbsp;(|p|=6, |q|=2)</button>
         <button class="btn" data-p="8" data-q="3">3x&#8308; &minus; 5x&sup2; + 8 &nbsp;(|p|=8, |q|=3)</button>
         <button class="btn" data-p="6" data-q="4">4x&sup3; &minus; 7x + 6 &nbsp;(|p|=6, |q|=4)</button>
       </div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-bottom:14px;">
-        <label style="font-weight:600;">Constant term <span class="math">|p|</span> (1&ndash;36):
-          <input class="num-input" type="number" id="inp-u3-p" min="1" max="36" value="6" />
-        </label>
-        <label style="font-weight:600;">Leading coefficient <span class="math">|q|</span> (1&ndash;12):
-          <input class="num-input" type="number" id="inp-u3-q" min="1" max="12" value="2" />
-        </label>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-bottom:12px;">
+        <label style="font-weight:600;">Constant term <span class="math">|p|</span> (1&ndash;36): <input class="num-input" type="number" id="inp-u3-p" min="1" max="36" value="6" /></label>
+        <label style="font-weight:600;">Leading coeff <span class="math">|q|</span> (1&ndash;12): <input class="num-input" type="number" id="inp-u3-q" min="1" max="12" value="2" /></label>
       </div>
-
-      <div class="grid-2 grid-2-eq" style="margin-bottom:12px;">
-        <div class="stat-card">
-          <div class="stat-label">Positive Factors of Constant <span class="math">p</span> (TOP)</div>
-          <div class="stat-value" id="out-p-facs"></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Positive Factors of Leading Coeff <span class="math">q</span> (BOTTOM)</div>
-          <div class="stat-value" id="out-q-facs"></div>
-        </div>
+      <div class="grid-2 grid-2-eq" style="margin-bottom:10px;">
+        <div class="stat-card"><div class="stat-label">Factors of <span class="math">p</span> (TOP)</div><div class="stat-value" id="out-p-facs"></div></div>
+        <div class="stat-card"><div class="stat-label">Factors of <span class="math">q</span> (BOTTOM)</div><div class="stat-value" id="out-q-facs"></div></div>
       </div>
-
-      <div class="step-box">
-        <div class="stat-label" style="margin-bottom:6px;">All Reduced Unique Candidate Ratios <span class="math">&plusmn; p / q</span>:</div>
-        <div id="out-pq-list"></div>
-      </div>
-
-      <div class="callout callout-error" style="margin-bottom:0;">
-        <strong>Two Classic Rational Root Traps:</strong><br />
-        1. <strong><span class="math">p</span> goes on TOP, <span class="math">q</span> goes on BOTTOM!</strong> Never flip them into leading/constant.<br />
-        2. <strong>NEVER forget <span class="math">&plusmn;</span></strong> &mdash; every fraction produces both a positive and a negative candidate!
-      </div>
+      <div class="step-box" style="margin-bottom:0;"><div class="stat-label" style="margin-bottom:6px;">All Simplified Unique Candidates <span class="math">&plusmn; p/q</span>:</div><div id="out-pq-list"></div></div>
     </div>
 
     <div class="card">
-      <h2>Lab 2B: Irrational &amp; Complex Conjugate Root Expander</h2>
-      <p class="muted">
-        <strong>Conjugate Pair Rule:</strong> Whenever coefficients are rational/real, irrational roots (<span class="math">a &minus; &radic;b</span>) and complex roots (<span class="math">a + bi</span>) NEVER travel alone &mdash; they always bring their conjugate twin!
-      </p>
+      <h2>Lab 2B: "No Root Given" Full Decision Tree (<span class="math">P(x) = 2x<sup>3</sup> &minus; 3x<sup>2</sup> &minus; 11x + 6</span>)</h2>
+      <p class="muted">When an Honors exam gives zero hints and no graph, execute this exact 4-step search systematically:</p>
+      <div class="step-box"><span class="step-badge">1. List &plusmn;p/q</span> <span class="math">|p| = 6, |q| = 2</span> &rArr; candidates <span class="math">&plusmn;1/2, &plusmn;1, &plusmn;3/2, &plusmn;2, &plusmn;3, &plusmn;6</span> (12 total).</div>
+      <div class="step-box"><span class="step-badge">2. Fast Remainder Test</span> Start with small integers:<br />&bull; <span class="math">P(1) = 2(1) &minus; 3(1) &minus; 11(1) + 6 = &minus;6 &ne; 0</span><br />&bull; <span class="math">P(&minus;1) = 2(&minus;1) &minus; 3(1) &minus; 11(&minus;1) + 6 = &minus;2 &minus; 3 + 11 + 6 = 12 &ne; 0</span><br />&bull; <span class="math">P(&minus;2) = 2(&minus;8) &minus; 3(4) &minus; 11(&minus;2) + 6 = &minus;16 &minus; 12 + 22 + 6 = <strong>0 &#10003;</strong></span> (<span class="math">r = &minus;2</span> works!)</div>
+      <div class="step-box"><span class="step-badge">3. Synthetic Divide by &minus;2</span> Divide <span class="math">[2, &minus;3, &minus;11, 6]</span> by <span class="math">&minus;2</span>:<br />Drop <span class="math">2</span> &rarr; <span class="math">&minus;2(2) = &minus;4; &minus;3 + (&minus;4) = &minus;7</span> &rarr; <span class="math">&minus;2(&minus;7) = 14; &minus;11 + 14 = 3</span> &rarr; <span class="math">&minus;2(3) = &minus;6; 6 + (&minus;6) = 0</span>.<br />Reduced quadratic quotient: <span class="math">2x<sup>2</sup> &minus; 7x + 3</span>.</div>
+      <div class="callout callout-success" style="margin-bottom:0;"><span class="step-badge">4. Factor Quotient</span> <span class="math">2x<sup>2</sup> &minus; 7x + 3 = (2x &minus; 1)(x &minus; 3) = 0</span> &rArr; All 3 zeros: <strong><span class="math">&minus;2, 1/2, 3</span></strong>. (And keep <span class="math">(x + 2)</span> if asked for complete factored form: <span class="math">(x + 2)(2x &minus; 1)(x &minus; 3)</span>!)</div>
+    </div>
 
-      <div class="table-wrap" style="margin-bottom:14px;">
-        <table>
-          <thead>
-            <tr>
-              <th>Given Single Zero</th>
-              <th>Automatic Twin</th>
-              <th>Shortcut Quadratic Product</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="math">a &minus; &radic;b</td>
-              <td class="math"><strong>a + &radic;b</strong> (rational coeffs)</td>
-              <td class="math"><strong>(x &minus; a)<sup>2</sup> &minus; b</strong></td>
-            </tr>
-            <tr>
-              <td class="math">bi &nbsp;(pure imaginary)</td>
-              <td class="math"><strong>&minus;bi</strong> (real coeffs)</td>
-              <td class="math"><strong>x<sup>2</sup> + b<sup>2</sup></strong></td>
-            </tr>
-            <tr>
-              <td class="math">a + bi &nbsp;(general complex)</td>
-              <td class="math"><strong>a &minus; bi</strong> (real coeffs)</td>
-              <td class="math"><strong>(x &minus; a)<sup>2</sup> + b<sup>2</sup></strong> &nbsp;(notice <strong>+</strong> b&sup2; because &minus;i&sup2; = +1!)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
+    <div class="card">
+      <h2>Lab 2C: Unskipped Conjugate Root Theorem Expander</h2>
+      <p class="muted">Every intermediate FOIL step written out so <span class="math">i<sup>2</sup> = &minus;1</span> sign errors never happen.</p>
       <div class="btn-row" id="u3-conj-presets">
         <button class="btn active" data-conj="irr">1. Irrational: zeros 2, 3 &minus; &radic;5</button>
-        <button class="btn" data-conj="imag">2. Pure Imaginary: zeros &minus;1 (mult. 2), 2i</button>
+        <button class="btn" data-conj="imag">2. Imaginary: zeros &minus;1 (m=2), 2i</button>
         <button class="btn" data-conj="cplx">3. General Complex: zeros 3, 1 + 2i</button>
       </div>
       <div id="u3-conj-output"></div>
     </div>
+
   </section>
 
   <!-- ===================================================================== -->
-  <!-- TAB 3: CHAINED SYNTHETIC DIVISION STUDIO                              -->
+  <!-- TAB 3: INTERACTIVE STEP-BY-STEP GUIDED COACHES (LAYER 2)              -->
   <!-- ===================================================================== -->
-  <section id="tab-u3-3" class="tab-panel">
-    <div class="card">
-      <h2>Lab 3A: Chained (Continued) Synthetic Division Studio</h2>
-      <p class="muted">
-        <strong>Golden Workflow:</strong> To find ALL zeros of a degree-3 or degree-4 polynomial, divide out known/graph zeros one after another <strong>directly on the reduced quotient row</strong> until you reach a quadratic, then solve by factoring or the Quadratic Formula!
-      </p>
+  <section id="tab-u3-coach" class="tab-panel">
 
-      <div class="btn-row" id="u3-syn-presets">
-        <button class="btn active" data-syn="0">1. Keep Given Factor: x&sup3; &minus; 4x&sup2; &minus; 7x + 10</button>
-        <button class="btn" data-syn="1">2. Chained Real Quartic: x&#8308; &minus; 2x&sup3; &minus; 7x&sup2; + 8x + 12</button>
-        <button class="btn" data-syn="2">3. Complex Conjugate Chain (2i &rarr; &minus;2i)</button>
-      </div>
-      <div class="btn-row">
-        <button class="btn" id="u3-syn-prev">&larr; Prev Step</button>
-        <button class="btn btn-primary" id="u3-syn-next">Next Step &rarr;</button>
-        <button class="btn" id="u3-syn-all">Show All Steps</button>
-      </div>
-
-      <div id="u3-syn-steps"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- TAB 4: TARGETED PRACTICE (9 MCQs + 3 ACTIVE-RECALL DRILLS)            -->
-  <!-- ===================================================================== -->
-  <section id="tab-u3-quiz" class="tab-panel">
+    <!-- Coach 1: Real Chained Synthetic Division -->
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
         <div>
-          <h2 style="margin-bottom:2px;">Targeted Practice (12 Questions)</h2>
-          <p class="muted small" style="margin:0;">9 Diagnostic Multiple Choice + 3 Active-Recall Drills targeting Unit 3 theorems and chained division.</p>
+          <h2 style="margin-bottom:2px;">Coach 1: Real Chained Synthetic Division (<span class="math">x&#8308; &minus; 2x&sup3; &minus; 7x&sup2; + 8x + 12</span>)</h2>
+          <p class="muted small" style="margin:0;">Known zeros: <span class="math">x = &minus;2</span> and <span class="math">x = 3</span>. Fill each quotient cell directly, then solve for all remaining zeros.</p>
+        </div>
+        <button class="btn" id="u3-c1-unlock">Unlock All Steps</button>
+      </div>
+
+      <div class="coach-step" id="u3-c1-s1">
+        <div class="coach-head">
+          <span><span class="step-badge">Step 1</span> Divide <span class="math">[1, &minus;2, &minus;7, 8, 12]</span> by <span class="math">r = &minus;2</span>. Fill the bottom quotient row &amp; remainder:</span>
+          <button class="btn" data-show-math="u3-c1-m1">Show Step Math</button>
+        </div>
+        <div class="table-wrap">
+          <table class="synth-table">
+            <tr><td class="synth-divisor">−2</td><td>1</td><td>−2</td><td>−7</td><td>8</td><td>12</td></tr>
+            <tr><td></td><td class="synth-q">1</td>
+              <td><input class="cell-in" id="u3-c1-a1" placeholder="?" /></td>
+              <td><input class="cell-in" id="u3-c1-a2" placeholder="?" /></td>
+              <td><input class="cell-in" id="u3-c1-a3" placeholder="?" /></td>
+              <td><input class="cell-in" id="u3-c1-ar" placeholder="Rem" /></td></tr>
+          </table>
+        </div>
+        <div style="margin-top:10px;"><button class="btn btn-primary" id="u3-c1-chk1">Check Step 1</button></div>
+        <div class="callout coach-fb" id="u3-c1-fb1"></div>
+        <div class="callout" id="u3-c1-m1" style="display:none;">
+          Drop <span class="math">1</span> &rarr; <span class="math">&minus;2(1) = &minus;2; &minus;2 + (&minus;2) = <strong>&minus;4</strong></span> &rarr; <span class="math">&minus;2(&minus;4) = 8; &minus;7 + 8 = <strong>1</strong></span> &rarr; <span class="math">&minus;2(1) = &minus;2; 8 + (&minus;2) = <strong>6</strong></span> &rarr; <span class="math">&minus;2(6) = &minus;12; 12 + (&minus;12) = <strong>0</strong></span>.
+        </div>
+      </div>
+
+      <div class="coach-step locked" id="u3-c1-s2">
+        <div class="coach-head">
+          <span><span class="step-badge">Step 2</span> CHAIN directly onto the reduced row <span class="math">[1, &minus;4, 1, 6]</span> using <span class="math">r = 3</span> (do NOT reset to degree 4!):</span>
+          <button class="btn" data-show-math="u3-c1-m2">Show Step Math</button>
+        </div>
+        <div class="table-wrap">
+          <table class="synth-table">
+            <tr><td class="synth-divisor">3</td><td>1</td><td>−4</td><td>1</td><td>6</td></tr>
+            <tr><td></td><td class="synth-q">1</td>
+              <td><input class="cell-in" id="u3-c1-b1" placeholder="?" /></td>
+              <td><input class="cell-in" id="u3-c1-b2" placeholder="?" /></td>
+              <td><input class="cell-in" id="u3-c1-br" placeholder="Rem" /></td></tr>
+          </table>
+        </div>
+        <div style="margin-top:10px;"><button class="btn btn-primary" id="u3-c1-chk2">Check Step 2</button></div>
+        <div class="callout coach-fb" id="u3-c1-fb2"></div>
+        <div class="callout" id="u3-c1-m2" style="display:none;">
+          Drop <span class="math">1</span> &rarr; <span class="math">3(1) = 3; &minus;4 + 3 = <strong>&minus;1</strong></span> &rarr; <span class="math">3(&minus;1) = &minus;3; 1 + (&minus;3) = <strong>&minus;2</strong></span> &rarr; <span class="math">3(&minus;2) = &minus;6; 6 + (&minus;6) = <strong>0</strong></span>.
+        </div>
+      </div>
+
+      <div class="coach-step locked" id="u3-c1-s3">
+        <div class="coach-head">
+          <span><span class="step-badge">Step 3</span> Solve the remaining quadratic <span class="math">x<sup>2</sup> &minus; x &minus; 2 = 0</span> for the other two zeros (any order):</span>
+          <button class="btn" data-show-math="u3-c1-m3">Show Step Math</button>
+        </div>
+        <div class="drill-row">
+          <div class="drill-field"><label>Other zero #1</label><input class="drill-input" id="u3-c1-z1" placeholder="?" /></div>
+          <div class="drill-field"><label>Other zero #2</label><input class="drill-input" id="u3-c1-z2" placeholder="?" /></div>
+          <button class="btn btn-primary" id="u3-c1-chk3">Check Step 3</button>
+        </div>
+        <div class="callout coach-fb" id="u3-c1-fb3"></div>
+        <div class="callout" id="u3-c1-m3" style="display:none;">
+          <span class="math">x<sup>2</sup> &minus; x &minus; 2 = (x &minus; 2)(x + 1) = 0</span> &rArr; zeros are <strong>2</strong> and <strong>&minus;1</strong> (full set: <span class="math">{&minus;2, &minus;1, 2, 3}</span>).
+        </div>
+      </div>
+    </div>
+
+    <!-- Coach 2: Complex Conjugate Chain Cell-by-Cell -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2 style="margin-bottom:2px;">Coach 2: Complex Conjugate Chain (<span class="math">x&#8308; &minus; 3x&sup3; + 2x&sup2; &minus; 12x &minus; 8</span>, given <span class="math">x = 2i</span>)</h2>
+          <p class="muted small" style="margin:0;">Every <span class="math">a + bi</span> cell is split into <span class="math">[Re] + [Im]i</span> boxes so every step is transparent. Remember <span class="math"><strong>i<sup>2</sup> = &minus;1</strong></span>!</p>
+        </div>
+        <button class="btn" id="u3-c2-unlock">Unlock All Steps</button>
+      </div>
+
+      <div class="callout" style="margin-top:0;">
+        <strong>Complex Multiply Scratchpad:</strong> Whenever you multiply the previous sum <span class="math">(a + bi)</span> by <span class="math">2i</span>:<br />
+        <span class="math">2i(a + bi) = 2ai + 2bi<sup>2</sup> = <strong>&minus;2b + 2ai</strong></span> (watch how <span class="math">i<sup>2</sup> = &minus;1</span> flips <span class="math">+2b</span> into a <strong>real</strong> <span class="math">&minus;2b</span>!).
+      </div>
+
+      <div class="coach-step" id="u3-c2-s1">
+        <div class="coach-head">
+          <span><span class="step-badge">Step 1</span> Synthetic divide <span class="math">[1, &minus;3, 2, &minus;12, &minus;8]</span> by <span class="math">2i</span>. Enter <span class="math">Re</span> and <span class="math">Im</span> of each bottom cell:</span>
+          <button class="btn" data-show-math="u3-c2-m1">Show Step Math</button>
+        </div>
+        <div class="table-wrap">
+          <table class="synth-table">
+            <tr><td class="synth-divisor">2i</td><td>1</td><td>−3</td><td>2</td><td>−12</td><td>−8</td></tr>
+            <tr><td></td><td class="synth-q">1</td>
+              <td><span class="cell-pair"><input class="cell-in-sm" id="u3-c2-q1r" placeholder="Re" />+<input class="cell-in-sm" id="u3-c2-q1i" placeholder="Im" />i</span></td>
+              <td><span class="cell-pair"><input class="cell-in-sm" id="u3-c2-q2r" placeholder="Re" />+<input class="cell-in-sm" id="u3-c2-q2i" placeholder="Im" />i</span></td>
+              <td><span class="cell-pair"><input class="cell-in-sm" id="u3-c2-q3r" placeholder="Re" />+<input class="cell-in-sm" id="u3-c2-q3i" placeholder="Im" />i</span></td>
+              <td><input class="cell-in-sm" id="u3-c2-rem1" placeholder="Rem" /></td></tr>
+          </table>
+        </div>
+        <div style="margin-top:10px;"><button class="btn btn-primary" id="u3-c2-chk1">Check Step 1</button></div>
+        <div class="callout coach-fb" id="u3-c2-fb1"></div>
+        <div class="callout" id="u3-c2-m1" style="display:none;">
+          &bull; Col 2: <span class="math">2i(1) = 2i</span>; add <span class="math">&minus;3</span> &rarr; <span class="math"><strong>&minus;3 + 2i</strong></span> (<span class="math">Re=&minus;3, Im=2</span>).<br />
+          &bull; Col 3: <span class="math">2i(&minus;3 + 2i) = &minus;6i + 4i<sup>2</sup> = &minus;4 &minus; 6i</span>; add <span class="math">2</span> &rarr; <span class="math"><strong>&minus;2 &minus; 6i</strong></span> (<span class="math">Re=&minus;2, Im=&minus;6</span>).<br />
+          &bull; Col 4: <span class="math">2i(&minus;2 &minus; 6i) = &minus;4i &minus; 12i<sup>2</sup> = +12 &minus; 4i</span>; add <span class="math">&minus;12</span> &rarr; <span class="math"><strong>0 &minus; 4i</strong></span> (<span class="math">Re=0, Im=&minus;4</span>).<br />
+          &bull; Col 5: <span class="math">2i(&minus;4i) = &minus;8i<sup>2</sup> = +8</span>; add <span class="math">&minus;8</span> &rarr; Rem <span class="math">= <strong>0</strong></span>.
+        </div>
+      </div>
+
+      <div class="coach-step locked" id="u3-c2-s2">
+        <div class="coach-head">
+          <span><span class="step-badge">Step 2</span> Pick the NEXT divisor to chain onto <span class="math">[1, &minus;3+2i, &minus;2&minus;6i, &minus;4i]</span>, then enter the real quotient row:</span>
+          <button class="btn" data-show-math="u3-c2-m2">Show Step Math</button>
+        </div>
+        <div class="btn-row" id="u3-c2-divpick">
+          <button class="btn" data-dv="2i">Next Divisor: 2i</button>
+          <button class="btn" data-dv="-2i">Next Divisor: &minus;2i</button>
+          <button class="btn" data-dv="4">Next Divisor: 4</button>
+        </div>
+        <div class="table-wrap">
+          <table class="synth-table">
+            <tr><td class="synth-divisor" id="u3-c2-dvshow">?</td><td>1</td><td>−3+2i</td><td>−2−6i</td><td>−4i</td></tr>
+            <tr><td></td><td class="synth-q">1</td>
+              <td><input class="cell-in" id="u3-c2-b1" placeholder="?" /></td>
+              <td><input class="cell-in" id="u3-c2-b2" placeholder="?" /></td>
+              <td><input class="cell-in" id="u3-c2-br" placeholder="Rem" /></td></tr>
+          </table>
+        </div>
+        <div style="margin-top:10px;"><button class="btn btn-primary" id="u3-c2-chk2">Check Step 2</button></div>
+        <div class="callout coach-fb" id="u3-c2-fb2"></div>
+        <div class="callout" id="u3-c2-m2" style="display:none;">
+          Because real coefficients guarantee conjugate <strong><span class="math">&minus;2i</span></strong>:<br />
+          &bull; <span class="math">&minus;2i(1) = &minus;2i</span>; add <span class="math">(&minus;3 + 2i)</span> &rarr; <strong><span class="math">&minus;3</span></strong> (the <span class="math">i</span> cancels!).<br />
+          &bull; <span class="math">&minus;2i(&minus;3) = +6i</span>; add <span class="math">(&minus;2 &minus; 6i)</span> &rarr; <strong><span class="math">&minus;2</span></strong>.<br />
+          &bull; <span class="math">&minus;2i(&minus;2) = +4i</span>; add <span class="math">&minus;4i</span> &rarr; Rem <span class="math">= <strong>0</strong></span>.
+        </div>
+      </div>
+
+      <div class="coach-step locked" id="u3-c2-s3">
+        <div class="coach-head">
+          <span><span class="step-badge">Step 3</span> Solve the remaining real quadratic <span class="math">x<sup>2</sup> &minus; 3x &minus; 2 = 0</span> using QF: <span class="math">x = (P &plusmn; &radic;R) / 2</span>.</span>
+          <button class="btn" data-show-math="u3-c2-m3">Show Step Math</button>
+        </div>
+        <div class="drill-row">
+          <div class="drill-field"><label>Numerator P</label><input class="drill-input" id="u3-c2-P" placeholder="?" /></div>
+          <div class="drill-field"><label>Radicand R</label><input class="drill-input" id="u3-c2-R" placeholder="?" /></div>
+          <button class="btn btn-primary" id="u3-c2-chk3">Check Step 3</button>
+        </div>
+        <div class="callout coach-fb" id="u3-c2-fb3"></div>
+        <div class="callout" id="u3-c2-m3" style="display:none;">
+          <span class="math">x = [3 &plusmn; &radic;((&minus;3)<sup>2</sup> &minus; 4(1)(&minus;2))] / 2 = <strong>(3 &plusmn; &radic;17) / 2</strong></span>. All 4 zeros: <span class="math">&plusmn;2i, (3 &plusmn; &radic;17)/2</span>.
+        </div>
+      </div>
+    </div>
+
+    <!-- Coach 3: Conjugate Builder -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2 style="margin-bottom:2px;">Coach 3: Conjugate Standard-Form Builder (Zeros <span class="math">&minus;1</span> and <span class="math">2 + 3i</span>, LC <span class="math">1</span>)</h2>
+          <p class="muted small" style="margin:0;">Build a real-coefficient polynomial from scratch without dropping the <span class="math">i<sup>2</sup> = &minus;1</span> sign flip.</p>
+        </div>
+        <button class="btn" id="u3-c3-unlock">Unlock All Steps</button>
+      </div>
+
+      <div class="coach-step" id="u3-c3-s1">
+        <div class="coach-head"><span><span class="step-badge">Step 1</span> What third zero <span class="math">a + bi</span> is GUARANTEED by the Complex Conjugate Theorem?</span><button class="btn" data-show-math="u3-c3-m1">Show Step Math</button></div>
+        <div class="drill-row">
+          <div class="drill-field"><label>Real part a</label><input class="drill-input" id="u3-c3-a" placeholder="?" /></div>
+          <div class="drill-field"><label>Imag coeff b</label><input class="drill-input" id="u3-c3-b" placeholder="?" /></div>
+          <button class="btn btn-primary" id="u3-c3-chk1">Check Step 1</button>
+        </div>
+        <div class="callout coach-fb" id="u3-c3-fb1"></div>
+        <div class="callout" id="u3-c3-m1" style="display:none;">Conjugate of <span class="math">2 + 3i</span> flips only the imaginary sign &rarr; <strong><span class="math">2 &minus; 3i</span></strong> (<span class="math">a = 2, b = &minus;3</span>).</div>
+      </div>
+
+      <div class="coach-step locked" id="u3-c3-s2">
+        <div class="coach-head"><span><span class="step-badge">Step 2</span> Multiply <span class="math">[x &minus; (2 + 3i)][x &minus; (2 &minus; 3i)]</span> into <span class="math">x<sup>2</sup> + Bx + C</span>:</span><button class="btn" data-show-math="u3-c3-m2">Show Step Math</button></div>
+        <div class="drill-row">
+          <div class="drill-field"><label>Coefficient B</label><input class="drill-input" id="u3-c3-B" placeholder="?" /></div>
+          <div class="drill-field"><label>Constant C</label><input class="drill-input" id="u3-c3-C" placeholder="?" /></div>
+          <button class="btn btn-primary" id="u3-c3-chk2">Check Step 2</button>
+        </div>
+        <div class="callout coach-fb" id="u3-c3-fb2"></div>
+        <div class="callout" id="u3-c3-m2" style="display:none;"><span class="math">((x &minus; 2) &minus; 3i)((x &minus; 2) + 3i) = (x &minus; 2)<sup>2</sup> &minus; 9i<sup>2</sup> = x<sup>2</sup> &minus; 4x + 4 + 9 = <strong>x<sup>2</sup> &minus; 4x + 13</strong></span>.</div>
+      </div>
+
+      <div class="coach-step locked" id="u3-c3-s3">
+        <div class="coach-head"><span><span class="step-badge">Step 3</span> Multiply by remaining factor <span class="math">(x + 1)</span> to write standard form <span class="math">x<sup>3</sup> + bx<sup>2</sup> + cx + d</span>:</span><button class="btn" data-show-math="u3-c3-m3">Show Step Math</button></div>
+        <div class="drill-row">
+          <div class="drill-field"><label>b (coeff of x&sup2;)</label><input class="drill-input" id="u3-c3-cb" placeholder="?" /></div>
+          <div class="drill-field"><label>c (coeff of x)</label><input class="drill-input" id="u3-c3-cc" placeholder="?" /></div>
+          <div class="drill-field"><label>Constant d</label><input class="drill-input" id="u3-c3-cd" placeholder="?" /></div>
+          <button class="btn btn-primary" id="u3-c3-chk3">Check Step 3</button>
+        </div>
+        <div class="callout coach-fb" id="u3-c3-fb3"></div>
+        <div class="callout" id="u3-c3-m3" style="display:none;"><span class="math">(x + 1)(x<sup>2</sup> &minus; 4x + 13) = x<sup>3</sup> &minus; 4x<sup>2</sup> + 13x + x<sup>2</sup> &minus; 4x + 13 = <strong>x<sup>3</sup> &minus; 3x<sup>2</sup> + 9x + 13</strong></span>.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 4: 15-QUESTION 3-TIER EXAM PRACTICE + WEAK-SPOT DASHBOARD         -->
+  <!-- ===================================================================== -->
+  <section id="tab-u3-quiz" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin-bottom:2px;">Weak-Spot Mastery Dashboard &amp; 3-Tier Exam Practice (15 Questions)</h2>
+          <p class="muted small" style="margin:0;">L1 tests Core Why, L2 mirrors standard exam checkpoints, and L3 challenges Honors synthesis.</p>
         </div>
         <button class="btn" id="btn-reset-quiz">Reset All Progress</button>
       </div>
-      <div class="btn-row" id="quiz-filters" style="margin-bottom:0;">
-        <button class="btn active" data-filter="all">All (12)</button>
-        <button class="btn" data-filter="Graphs & Factoring">Graphs &amp; Factoring</button>
-        <button class="btn" data-filter="Rational Roots">Rational Roots</button>
-        <button class="btn" data-filter="Conjugate Roots">Conjugate Roots</button>
-        <button class="btn" data-filter="Chained Division">Chained Division</button>
+      <div class="grid-4" id="topic-dashboard" style="margin-bottom:14px;"></div>
+      <div class="control-label"><span>Filter by Difficulty Tier</span></div>
+      <div class="btn-row" id="tier-filters">
+        <button class="btn active" data-tier="all">All Tiers (15)</button>
+        <button class="btn" data-tier="L1">L1: Concept &amp; Why (5)</button>
+        <button class="btn" data-tier="L2">L2: Exam Checkpoints (6)</button>
+        <button class="btn" data-tier="L3">L3: Honors Challenge (4)</button>
+      </div>
+      <div class="control-label"><span>Filter by Topic</span></div>
+      <div class="btn-row" id="topic-filters" style="margin-bottom:0;">
+        <button class="btn active" data-topic="all">All Topics</button>
+        <button class="btn" data-topic="Graphs & Factoring">Graphs &amp; Factoring (4)</button>
+        <button class="btn" data-topic="Rational Roots">Rational Roots (3)</button>
+        <button class="btn" data-topic="Conjugate Roots">Conjugate Roots (4)</button>
+        <button class="btn" data-topic="Chained Division">Chained Division (4)</button>
       </div>
     </div>
 
@@ -725,50 +590,22 @@
   <section id="tab-u3-guide" class="tab-panel">
     <div class="card">
       <h2>Unit 3 Essential Theorem &amp; Anti-Trap Reference Card</h2>
-      <div class="step-box">
-        <span class="step-badge">1</span> <strong>Don't Drop the Given Factor in Factored Form:</strong> Dividing <span class="math">P(x)</span> by <span class="math">(x &minus; r)</span> gives the quotient <span class="math">Q(x)</span>. Complete factored form MUST include BOTH: <span class="math">P(x) = (x &minus; r) &middot; Q(x)</span>.
-      </div>
-      <div class="step-box">
-        <span class="step-badge">2</span> <strong>Rational Root Theorem (<span class="math">&plusmn;p/q</span>):</strong> Put factors of the <strong>constant term (<span class="math">p</span>)</strong> on top, factors of the <strong>leading coefficient (<span class="math">q</span>)</strong> on bottom, and include <strong><span class="math">&plusmn;</span></strong> on every simplified ratio.
-      </div>
-      <div class="step-box">
-        <span class="step-badge">3</span> <strong>Conjugate Root Shortcuts:</strong> Pairs <span class="math">(x &minus; (a &minus; &radic;b))(x &minus; (a + &radic;b)) = (x &minus; a)<sup>2</sup> &minus; b</span> and <span class="math">(x &minus; (a + bi))(x &minus; (a &minus; bi)) = (x &minus; a)<sup>2</sup> + b<sup>2</sup></span>. Never miss the <span class="math">+</span> sign from <span class="math">&minus;b<sup>2</sup>i<sup>2</sup> = +b<sup>2</sup></span>!
-      </div>
-      <div class="step-box">
-        <span class="step-badge">4</span> <strong>Chained Synthetic Division Rule:</strong> Always pass the <strong>quotient coefficients</strong> into the next synthetic division &mdash; never reset back to the original degree-4 row!
-      </div>
-      <div class="step-box">
-        <span class="step-badge">5</span> <strong>Complex Synthetic Division Chain:</strong> After dividing out <span class="math">2i</span>, the next division uses <strong><span class="math">&minus;2i</span></strong> (the conjugate), NEVER <span class="math">2i</span> twice.
-      </div>
+      <div class="step-box"><span class="step-badge">1</span> <strong>Keep Given Factors in Factored Form:</strong> Dividing <span class="math">P(x)</span> by <span class="math">(x &minus; r)</span> yields quotient <span class="math">Q(x)</span> &rArr; write <span class="math">P(x) = (x &minus; r)Q(x)</span>.</div>
+      <div class="step-box"><span class="step-badge">2</span> <strong>Never Assume <span class="math">a = 1</span> From a Graph:</strong> Always plug the given extra point / y-intercept into <span class="math">a&middot;(factors)</span> to solve for <span class="math">a</span>.</div>
+      <div class="step-box"><span class="step-badge">3</span> <strong>Rational Root Theorem (<span class="math">&plusmn;p/q</span>):</strong> Constant factors on TOP (<span class="math">p</span>), leading factors on BOTTOM (<span class="math">q</span>), always include <span class="math">&plusmn;</span>.</div>
+      <div class="step-box"><span class="step-badge">4</span> <strong>Conjugate Shortcuts:</strong> <span class="math">(x &minus; a)<sup>2</sup> &minus; b</span> for irrational <span class="math">a &plusmn; &radic;b</span>; <span class="math">(x &minus; a)<sup>2</sup> + b<sup>2</sup></span> for complex <span class="math">a &plusmn; bi</span>.</div>
+      <div class="step-box"><span class="step-badge">5</span> <strong>Chained Synthetic Division:</strong> Always chain onto the reduced quotient row, and after dividing by <span class="math">ki</span>, chain with conjugate <strong><span class="math">&minus;ki</span></strong>!</div>
     </div>
 
     <div class="card">
       <h2>Curriculum Alignment &amp; Authoritative Sources</h2>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Standard / Topic</th>
-              <th>Resource Link</th>
-              <th>Coverage</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Standard / Topic</th><th>Resource Link</th><th>Coverage</th></tr></thead>
           <tbody>
-            <tr>
-              <td><strong>SC CCR 2025 (A2P)</strong></td>
-              <td><a class="ext-link" href="https://ed.sc.gov/instruction/standards/mathematics/standards/" target="_blank" rel="noopener">South Carolina Dept. of Education &mdash; Math Standards &#8599;</a></td>
-              <td>Official <em>Algebra 2 with Probability</em> polynomial standards (`A2P.PAFR.1.3&ndash;1.5`)</td>
-            </tr>
-            <tr>
-              <td><strong>Khan Academy SC CCR</strong></td>
-              <td><a class="ext-link" href="https://www.khanacademy.org/standards/SCCCR.Math/A2P.PAFR" target="_blank" rel="noopener">Khan Academy &mdash; SC CCR A2P.PAFR Alignment &#8599;</a></td>
-              <td>Zeros, multiplicity, factorization, and end behavior practice</td>
-            </tr>
-            <tr>
-              <td><strong>Khan Academy Algebra 2</strong></td>
-              <td><a class="ext-link" href="https://www.khanacademy.org/math/algebra2" target="_blank" rel="noopener">Khan Academy &mdash; Algebra 2 &#8599;</a></td>
-              <td>Polynomial division, Rational &amp; Conjugate Root Theorems</td>
-            </tr>
+            <tr><td><strong>SC CCR 2025 (A2P)</strong></td><td><a class="ext-link" href="https://ed.sc.gov/instruction/standards/mathematics/standards/" target="_blank" rel="noopener">South Carolina Dept. of Education &mdash; Math Standards &#8599;</a></td><td>Official <em>Algebra 2 with Probability</em> polynomial standards (`A2P.PAFR.1.3&ndash;1.5`)</td></tr>
+            <tr><td><strong>Khan Academy SC CCR</strong></td><td><a class="ext-link" href="https://www.khanacademy.org/standards/SCCCR.Math/A2P.PAFR" target="_blank" rel="noopener">Khan Academy &mdash; SC CCR A2P.PAFR Alignment &#8599;</a></td><td>Zeros, multiplicity, factorization &amp; end behavior</td></tr>
+            <tr><td><strong>Khan Academy Algebra 2</strong></td><td><a class="ext-link" href="https://www.khanacademy.org/math/algebra2" target="_blank" rel="noopener">Khan Academy &mdash; Algebra 2 &#8599;</a></td><td>Polynomial division, Rational &amp; Conjugate Root Theorems</td></tr>
           </tbody>
         </table>
       </div>
@@ -781,100 +618,46 @@
 (function() {
   "use strict";
 
-  function cssVar(name, fallback) {
-    const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    return val || fallback;
-  }
+  function cssVar(n, f) { const v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v || f; }
   function getPalette() {
-    return {
-      fg: cssVar("--foreground", "#0f172a"),
-      muted: cssVar("--muted-foreground", "#475569"),
-      border: cssVar("--border-strong", "#cbd5e1"),
-      bg: cssVar("--canvas-bg", "#fbfdff"),
-      primary: cssVar("--primary", "#2563eb"),
-      success: cssVar("--success", "#059669"),
-      warning: cssVar("--warning", "#d97706"),
-      error: cssVar("--error", "#dc2626"),
-      purple: cssVar("--purple", "#7c3aed")
-    };
+    return { fg: cssVar("--foreground", "#0f172a"), muted: cssVar("--muted-foreground", "#475569"), border: cssVar("--border-strong", "#cbd5e1"), bg: cssVar("--canvas-bg", "#fbfdff"), primary: cssVar("--primary", "#2563eb"), success: cssVar("--success", "#059669"), warning: cssVar("--warning", "#d97706"), error: cssVar("--error", "#dc2626"), purple: cssVar("--purple", "#7c3aed") };
   }
   function setupCanvas(canvas) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.getBoundingClientRect();
-    const w = Math.max(280, Math.floor(rect.width));
-    const h = Math.max(220, Math.floor(rect.height));
-    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-    }
-    const ctx = canvas.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { ctx, w, h };
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), rect = canvas.getBoundingClientRect();
+    const w = Math.max(280, Math.floor(rect.width)), h = Math.max(220, Math.floor(rect.height));
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) { canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr); }
+    const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return { ctx, w, h };
   }
   function drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad, pal) {
-    const plotW = w - pad.l - pad.r;
-    const plotH = h - pad.t - pad.b;
-    const toX = x => pad.l + ((x - xMin) / (xMax - xMin)) * plotW;
-    const toY = y => pad.t + ((yMax - y) / (yMax - yMin)) * plotH;
-
-    ctx.fillStyle = pal.bg;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.strokeStyle = pal.border;
-    ctx.lineWidth = 1;
-    ctx.globalAlpha = 0.45;
-    ctx.beginPath();
-    for (let x = Math.ceil(xMin); x <= xMax + 1e-6; x += 1) {
-      ctx.moveTo(toX(x), pad.t);
-      ctx.lineTo(toX(x), h - pad.b);
-    }
-    for (let y = Math.ceil(yMin); y <= yMax + 1e-6; y += 2) {
-      ctx.moveTo(pad.l, toY(y));
-      ctx.lineTo(w - pad.r, toY(y));
-    }
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-
-    ctx.strokeStyle = pal.muted;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    if (yMin <= 0 && yMax >= 0) {
-      ctx.moveTo(pad.l, toY(0));
-      ctx.lineTo(w - pad.r, toY(0));
-    }
-    if (xMin <= 0 && xMax >= 0) {
-      ctx.moveTo(toX(0), pad.t);
-      ctx.lineTo(toX(0), h - pad.b);
-    }
-    ctx.stroke();
-
-    ctx.fillStyle = pal.muted;
-    ctx.font = "12px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "top";
-    const xAxisY = toY(0) + 5;
-    for (let x = Math.ceil(xMin); x <= xMax + 1e-6; x += 1) {
-      if (x === 0) continue;
-      ctx.fillText(String(x), toX(x), xAxisY);
-    }
+    const plotW = w - pad.l - pad.r, plotH = h - pad.t - pad.b;
+    const toX = x => pad.l + ((x - xMin) / (xMax - xMin)) * plotW, toY = y => pad.t + ((yMax - y) / (yMax - yMin)) * plotH;
+    ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = pal.border; ctx.lineWidth = 1; ctx.globalAlpha = 0.45; ctx.beginPath();
+    for (let x = Math.ceil(xMin); x <= xMax + 1e-6; x += 1) { ctx.moveTo(toX(x), pad.t); ctx.lineTo(toX(x), h - pad.b); }
+    for (let y = Math.ceil(yMin); y <= yMax + 1e-6; y += 2) { ctx.moveTo(pad.l, toY(y)); ctx.lineTo(w - pad.r, toY(y)); }
+    ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = pal.muted; ctx.lineWidth = 1.6; ctx.beginPath();
+    ctx.moveTo(pad.l, toY(0)); ctx.lineTo(w - pad.r, toY(0)); ctx.moveTo(toX(0), pad.t); ctx.lineTo(toX(0), h - pad.b); ctx.stroke();
+    ctx.fillStyle = pal.muted; ctx.font = "12px -apple-system, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (let x = Math.ceil(xMin); x <= xMax + 1e-6; x += 1) if (x !== 0) ctx.fillText(String(x), toX(x), toY(0) + 5);
     return { toX, toY };
   }
+  function parseMathVal(str) {
+    const s = String(str).trim().replace(/\u2212/g, "-").replace(/\s+/g, "");
+    if (!s) return NaN;
+    if (/^[+-]?\d+\/[+-]?\d+$/.test(s)) { const [n, d] = s.split("/").map(Number); return d === 0 ? NaN : n / d; }
+    const v = Number(s); return Number.isFinite(v) ? v : NaN;
+  }
 
-  // Tab switching
-  const tabBtns = document.querySelectorAll(".tab-btn");
-  const tabPanels = document.querySelectorAll(".tab-panel");
-  tabBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      tabBtns.forEach(b => b.classList.remove("active"));
-      tabPanels.forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(btn.dataset.tab).classList.add("active");
-      requestAnimationFrame(draw1A);
-    });
-  });
+  document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active"); document.getElementById(btn.dataset.tab).classList.add("active");
+    requestAnimationFrame(draw1A);
+  }));
 
   // =========================================================================
-  // LAB 1A: MULTIPLICITY & POLYNOMIAL GRAPHER
+  // LAB 1A & LAB 1B
   // =========================================================================
   const polyPresets = [
     { sign: 1, roots: [-2, 1, 3], mults: [2, 1, 1] },
@@ -882,603 +665,366 @@
     { sign: 1, roots: [-2, 1, 3], mults: [1, 2, 0] },
     { sign: -1, roots: [-2, 1, 2], mults: [2, 0, 2] }
   ];
-  const state1A = { sign: 1, roots: [-2, 1, 3], mults: [2, 1, 1] };
-
+  const st1A = { sign: 1, roots: [-2, 1, 3], mults: [2, 1, 1] };
   function syncPolyUI() {
-    document.querySelectorAll("#u3-sign-btns .btn").forEach(b => {
-      b.classList.toggle("active", parseInt(b.dataset.sign, 10) === state1A.sign);
-    });
-    for (let idx = 0; idx < 3; idx++) {
-      const r = state1A.roots[idx];
-      const m = state1A.mults[idx];
-      document.getElementById(`lbl-r${idx}`).textContent = `Root r${idx + 1} = ${r < 0 ? "−" + Math.abs(r) : r}`;
-      const desc = m === 0 ? "Off" : (m % 2 === 0 ? "Bounce" : (m === 3 ? "Flatten & Cross" : "Cross"));
-      document.getElementById(`val-m${idx}`).textContent = `m${idx + 1} = ${m} (${desc})`;
-      document.querySelectorAll(`#grp-m${idx} .btn`).forEach(b => {
-        b.classList.toggle("active", parseInt(b.dataset.m, 10) === m);
-      });
-    }
-  }
-
-  function rawPoly(x) {
-    let v = state1A.sign;
+    document.querySelectorAll("#u3-sign-btns .btn").forEach(b => b.classList.toggle("active", parseInt(b.dataset.sign, 10) === st1A.sign));
     for (let i = 0; i < 3; i++) {
-      if (state1A.mults[i] > 0) v *= Math.pow(x - state1A.roots[i], state1A.mults[i]);
+      const r = st1A.roots[i], m = st1A.mults[i];
+      document.getElementById(`lbl-r${i}`).textContent = `Root r${i + 1} = ${r < 0 ? "−" + Math.abs(r) : r}`;
+      document.getElementById(`val-m${i}`).textContent = `m${i + 1} = ${m} (${m === 0 ? "Off" : (m % 2 === 0 ? "Bounce" : (m === 3 ? "Flatten Cross" : "Cross"))})`;
+      document.querySelectorAll(`#grp-m${i} .btn`).forEach(b => b.classList.toggle("active", parseInt(b.dataset.m, 10) === m));
     }
-    return v;
   }
-
+  function rawPoly(x) { let v = st1A.sign; for (let i = 0; i < 3; i++) if (st1A.mults[i] > 0) v *= Math.pow(x - st1A.roots[i], st1A.mults[i]); return v; }
   function draw1A() {
     const canvas = document.getElementById("canvas-u3-poly");
     if (!canvas || canvas.offsetParent === null) return;
-    const { ctx, w, h } = setupCanvas(canvas);
-    const pal = getPalette();
+    const { ctx, w, h } = setupCanvas(canvas); const pal = getPalette();
     const pad = { l: 24, r: 24, t: 24, b: 32 };
-    const xMin = -4, xMax = 4.5, yMin = -6, yMax = 6;
-    const { toX, toY } = drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad, pal);
-
-    // Auto-normalize scale cleanly over inner domain so bumps fit nicely
-    let maxAbs = 1;
-    for (let i = 0; i <= 140; i++) {
-      const x = -3.1 + (i / 140) * 6.5;
-      maxAbs = Math.max(maxAbs, Math.abs(rawPoly(x)));
-    }
+    const { toX, toY } = drawAxes(ctx, w, h, -4, 4.5, -6, 6, pad, pal);
+    let maxAbs = 1; for (let i = 0; i <= 140; i++) maxAbs = Math.max(maxAbs, Math.abs(rawPoly(-3.1 + (i / 140) * 6.5)));
     const scale = 4.2 / maxAbs;
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(pad.l, pad.t, w - pad.l - pad.r, h - pad.t - pad.b);
-    ctx.clip();
-
-    ctx.strokeStyle = pal.primary;
-    ctx.lineWidth = 2.6;
-    ctx.beginPath();
-    const steps = 260;
-    for (let i = 0; i <= steps; i++) {
-      const x = xMin + (i / steps) * (xMax - xMin);
-      const y = rawPoly(x) * scale;
-      if (i === 0) ctx.moveTo(toX(x), toY(y));
-      else ctx.lineTo(toX(x), toY(y));
-    }
-    ctx.stroke();
-    ctx.restore();
-
-    // Label each active root with multiplicity behavior
-    state1A.roots.forEach((r, idx) => {
-      const m = state1A.mults[idx];
-      if (m === 0) return;
-      const isEven = m % 2 === 0;
-      const col = isEven ? pal.warning : (m === 3 ? pal.purple : pal.success);
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.arc(toX(r), toY(0), 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = pal.bg;
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-
-      ctx.font = "bold 11.5px -apple-system, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "bottom";
-      const tag = `r=${r} (m=${m})`;
-      ctx.fillText(tag, toX(r), toY(0) - 10 - (idx % 2) * 14);
+    ctx.save(); ctx.beginPath(); ctx.rect(pad.l, pad.t, w - pad.l - pad.r, h - pad.t - pad.b); ctx.clip();
+    ctx.strokeStyle = pal.primary; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let i = 0; i <= 260; i++) { const x = -4 + (i / 260) * 8.5, y = rawPoly(x) * scale; if (i === 0) ctx.moveTo(toX(x), toY(y)); else ctx.lineTo(toX(x), toY(y)); }
+    ctx.stroke(); ctx.restore();
+    st1A.roots.forEach((r, idx) => {
+      const m = st1A.mults[idx]; if (m === 0) return;
+      ctx.fillStyle = m % 2 === 0 ? pal.warning : (m === 3 ? pal.purple : pal.success);
+      ctx.beginPath(); ctx.arc(toX(r), toY(0), 6, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = pal.bg; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.font = "bold 11.5px -apple-system, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+      ctx.fillText(`r=${r} (m=${m})`, toX(r), toY(0) - 10 - (idx % 2) * 14);
     });
-
-    // Factored string + End behavior
-    const deg = state1A.mults.reduce((a, b) => a + b, 0);
-    const factorsStr = state1A.roots.map((r, i) => {
-      const m = state1A.mults[i];
-      if (m === 0) return "";
-      const inner = r < 0 ? `(x + ${Math.abs(r)})` : `(x − ${r})`;
-      return m === 1 ? inner : `${inner}^${m}`;
-    }).filter(Boolean).join("");
-    const leadSym = state1A.sign > 0 ? "+" : "−";
-    document.getElementById("stat-u3-eq").textContent = `f(x) = ${leadSym}${factorsStr || "1"}   |   Degree = ${deg}`;
-
-    const isEvenDeg = deg % 2 === 0;
-    const rightEnd = state1A.sign > 0 ? "+∞" : "−∞";
-    const leftEnd = isEvenDeg ? rightEnd : (state1A.sign > 0 ? "−∞" : "+∞");
-    document.getElementById("stat-u3-end").textContent = `As x → −∞, f(x) → ${leftEnd}   |   As x → +∞, f(x) → ${rightEnd}  (${isEvenDeg ? "Even" : "Odd"} deg, ${state1A.sign > 0 ? "Pos" : "Neg"} LC)`;
+    const deg = st1A.mults.reduce((a, b) => a + b, 0);
+    const fs = st1A.roots.map((r, i) => { const m = st1A.mults[i]; if (!m) return ""; const t = r < 0 ? `(x + ${Math.abs(r)})` : `(x − ${r})`; return m === 1 ? t : `${t}^${m}`; }).filter(Boolean).join("");
+    document.getElementById("stat-u3-eq").textContent = `f(x) = ${st1A.sign > 0 ? "+" : "−"}${fs || "1"} | Deg = ${deg}`;
+    const isEven = deg % 2 === 0, rE = st1A.sign > 0 ? "+∞" : "−∞", lE = isEven ? rE : (st1A.sign > 0 ? "−∞" : "+∞");
+    document.getElementById("stat-u3-end").textContent = `x → −∞: ${lE}  |  x → +∞: ${rE}`;
   }
-
-  document.querySelectorAll("#u3-poly-presets .btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#u3-poly-presets .btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const pr = polyPresets[parseInt(btn.dataset.pp, 10)];
-      state1A.sign = pr.sign;
-      state1A.roots = [...pr.roots];
-      state1A.mults = [...pr.mults];
-      syncPolyUI();
-      draw1A();
-    });
-  });
-  document.querySelectorAll("#u3-sign-btns .btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      state1A.sign = parseInt(btn.dataset.sign, 10);
-      syncPolyUI();
-      draw1A();
-    });
-  });
-  document.querySelectorAll("#grp-m0 .btn, #grp-m1 .btn, #grp-m2 .btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const rIdx = parseInt(btn.dataset.r, 10);
-      const mVal = parseInt(btn.dataset.m, 10);
-      state1A.mults[rIdx] = mVal;
-      syncPolyUI();
-      draw1A();
-    });
-  });
+  document.querySelectorAll("#u3-poly-presets .btn").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#u3-poly-presets .btn").forEach(x => x.classList.remove("active")); b.classList.add("active");
+    const pr = polyPresets[parseInt(b.dataset.pp, 10)]; st1A.sign = pr.sign; st1A.roots = [...pr.roots]; st1A.mults = [...pr.mults]; syncPolyUI(); draw1A();
+  }));
+  document.querySelectorAll("#u3-sign-btns .btn").forEach(b => b.addEventListener("click", () => { st1A.sign = parseInt(b.dataset.sign, 10); syncPolyUI(); draw1A(); }));
+  document.querySelectorAll("#grp-m0 .btn, #grp-m1 .btn, #grp-m2 .btn").forEach(b => b.addEventListener("click", () => { st1A.mults[parseInt(b.dataset.r, 10)] = parseInt(b.dataset.m, 10); syncPolyUI(); draw1A(); }));
   syncPolyUI();
 
-  // =========================================================================
-  // LAB 2A: RATIONAL ROOT THEOREM GENERATOR
-  // =========================================================================
-  const inpP = document.getElementById("inp-u3-p");
-  const inpQ = document.getElementById("inp-u3-q");
-  function getFactors(n) {
-    const facs = [];
-    for (let i = 1; i <= n; i++) if (n % i === 0) facs.push(i);
-    return facs;
+  // Lab 1B Leading coeff a
+  const slY0 = document.getElementById("sl-u3-y0");
+  function updateLeadA() {
+    const y0 = parseInt(slY0.value, 10);
+    const a = y0 / 2;
+    document.getElementById("val-u3-y0").textContent = `y0 = ${y0}`;
+    document.getElementById("u3-lead-out").innerHTML = `
+      <span class="step-badge">Unskipped Solve for a</span><br />
+      1. Factor template from zeros (<span class="math">&minus;2</span> cross, <span class="math">1</span> bounce): <span class="math">P(x) = a(x + 2)(x &minus; 1)<sup>2</sup></span><br />
+      2. Plug in point <span class="math">(0, ${y0})</span>: <span class="math">${y0} = a(0 + 2)(0 &minus; 1)<sup>2</sup> = a(2)(1) = 2a</span><br />
+      3. Divide by 2: <span class="math">a = ${y0} / 2 = <strong>${a}</strong></span> &rArr; <strong><span class="math">P(x) = ${a}(x + 2)(x &minus; 1)<sup>2</sup></span></strong>!`;
   }
+  slY0.addEventListener("input", updateLeadA); updateLeadA();
+
+  // Lab 2A Rational Roots Generator
+  const inpP = document.getElementById("inp-u3-p"), inpQ = document.getElementById("inp-u3-q");
+  function facs(n) { const a = []; for (let i = 1; i <= n; i++) if (n % i === 0) a.push(i); return a; }
   function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
-
   function updatePQ() {
-    let p = Math.min(36, Math.max(1, parseInt(inpP.value, 10) || 1));
-    let q = Math.min(12, Math.max(1, parseInt(inpQ.value, 10) || 1));
-    const pFacs = getFactors(p);
-    const qFacs = getFactors(q);
-    document.getElementById("out-p-facs").textContent = `±{ ${pFacs.join(", ")} }`;
-    document.getElementById("out-q-facs").textContent = `±{ ${qFacs.join(", ")} }`;
-
-    const ratios = new Map();
-    pFacs.forEach(pf => {
-      qFacs.forEach(qf => {
-        const g = gcd(pf, qf);
-        const rn = pf / g, rd = qf / g;
-        const val = rn / rd;
-        const label = rd === 1 ? `±${rn}` : `±${rn}/${rd}`;
-        if (!ratios.has(label)) ratios.set(label, val);
-      });
-    });
-    const sorted = Array.from(ratios.entries()).sort((a, b) => a[1] - b[1]);
-    document.getElementById("out-pq-list").innerHTML = sorted.map(([lbl]) => `<span class="pq-chip">${lbl}</span>`).join("");
+    const p = Math.min(36, Math.max(1, parseInt(inpP.value, 10) || 1)), q = Math.min(12, Math.max(1, parseInt(inpQ.value, 10) || 1));
+    const pf = facs(p), qf = facs(q);
+    document.getElementById("out-p-facs").textContent = `±{ ${pf.join(", ")} }`;
+    document.getElementById("out-q-facs").textContent = `±{ ${qf.join(", ")} }`;
+    const m = new Map();
+    pf.forEach(x => qf.forEach(y => { const g = gcd(x, y), rn = x / g, rd = y / g, lbl = rd === 1 ? `±${rn}` : `±${rn}/${rd}`; if (!m.has(lbl)) m.set(lbl, rn / rd); }));
+    document.getElementById("out-pq-list").innerHTML = Array.from(m.entries()).sort((a, b) => a[1] - b[1]).map(([l]) => `<span class="pq-chip">${l}</span>`).join("");
   }
+  document.querySelectorAll("#u3-pq-presets .btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#u3-pq-presets .btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); inpP.value = b.dataset.p; inpQ.value = b.dataset.q; updatePQ(); }));
+  inpP.addEventListener("input", updatePQ); inpQ.addEventListener("input", updatePQ); updatePQ();
 
-  document.querySelectorAll("#u3-pq-presets .btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#u3-pq-presets .btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      inpP.value = btn.dataset.p;
-      inpQ.value = btn.dataset.q;
-      updatePQ();
-    });
-  });
-  inpP.addEventListener("input", updatePQ);
-  inpQ.addEventListener("input", updatePQ);
-  updatePQ();
-
-  // =========================================================================
-  // LAB 2B: CONJUGATE ROOT EXPANDER
-  // =========================================================================
+  // Lab 2C Conjugates
   const conjData = {
-    irr: `
-      <div class="step-box"><span class="step-badge">Step 1</span> Pair <span class="math">3 &minus; &radic;5</span> with its conjugate twin <span class="math">3 + &radic;5</span>. All zeros: <span class="math">2, 3 &minus; &radic;5, 3 + &radic;5</span> (min. degree = 3).</div>
-      <div class="step-box"><span class="step-badge">Step 2</span> Multiply conjugate factors with shortcut <span class="math">(x &minus; a)<sup>2</sup> &minus; b</span>: <span class="math">(x &minus; 3)<sup>2</sup> &minus; 5 = x<sup>2</sup> &minus; 6x + 9 &minus; 5 = <strong>x<sup>2</sup> &minus; 6x + 4</strong></span>.</div>
-      <div class="step-box"><span class="step-badge">Step 3</span> Multiply by remaining factor <span class="math">(x &minus; 2)</span>: <span class="math">(x &minus; 2)(x<sup>2</sup> &minus; 6x + 4) = x<sup>3</sup> &minus; 6x<sup>2</sup> + 4x &minus; 2x<sup>2</sup> + 12x &minus; 8</span></div>
-      <div class="callout callout-success" style="margin-bottom:0;"><strong>Standard Form:</strong> <span class="math">P(x) = x<sup>3</sup> &minus; 8x<sup>2</sup> + 16x &minus; 8</span></div>`,
-    imag: `
-      <div class="step-box"><span class="step-badge">Step 1</span> Zeros are <span class="math">&minus;1</span> (multiplicity 2), <span class="math">2i</span>, and conjugate twin <span class="math">&minus;2i</span> (min. degree = 4).</div>
-      <div class="step-box"><span class="step-badge">Step 2</span> Form quadratic blocks: <span class="math">(x + 1)<sup>2</sup> = x<sup>2</sup> + 2x + 1</span> and <span class="math">(x &minus; 2i)(x + 2i) = <strong>x<sup>2</sup> + 4</strong></span>.</div>
-      <div class="step-box"><span class="step-badge">Step 3</span> Expand product: <span class="math">(x<sup>2</sup> + 2x + 1)(x<sup>2</sup> + 4) = x<sup>4</sup> + 2x<sup>3</sup> + x<sup>2</sup> + 4x<sup>2</sup> + 8x + 4</span></div>
-      <div class="callout callout-success" style="margin-bottom:0;"><strong>Standard Form:</strong> <span class="math">P(x) = x<sup>4</sup> + 2x<sup>3</sup> + 5x<sup>2</sup> + 8x + 4</span></div>`,
-    cplx: `
-      <div class="step-box"><span class="step-badge">Step 1</span> Pair <span class="math">1 + 2i</span> with <span class="math">1 &minus; 2i</span>. Zeros: <span class="math">3, 1 + 2i, 1 &minus; 2i</span> (min. degree = 3).</div>
-      <div class="step-box"><span class="step-badge">Step 2</span> Apply <span class="math">(x &minus; a)<sup>2</sup> + b<sup>2</sup></span>: <span class="math">(x &minus; 1)<sup>2</sup> + 2<sup>2</sup> = x<sup>2</sup> &minus; 2x + 1 + 4 = <strong>x<sup>2</sup> &minus; 2x + 5</strong></span>.</div>
-      <div class="step-box"><span class="step-badge">Step 3</span> Multiply by <span class="math">(x &minus; 3)</span>: <span class="math">(x &minus; 3)(x<sup>2</sup> &minus; 2x + 5) = x<sup>3</sup> &minus; 2x<sup>2</sup> + 5x &minus; 3x<sup>2</sup> + 6x &minus; 15</span></div>
-      <div class="callout callout-success" style="margin-bottom:0;"><strong>Standard Form:</strong> <span class="math">P(x) = x<sup>3</sup> &minus; 5x<sup>2</sup> + 11x &minus; 15</span></div>`
+    irr: `<div class="step-box"><span class="step-badge">1</span> Pair <span class="math">3 &minus; &radic;5</span> with twin <span class="math">3 + &radic;5</span>.</div>
+      <div class="step-box"><span class="step-badge">2</span> Shortcut FOIL: <span class="math">[(x &minus; 3) + &radic;5][(x &minus; 3) &minus; &radic;5] = (x &minus; 3)<sup>2</sup> &minus; (&radic;5)<sup>2</sup> = (x<sup>2</sup> &minus; 6x + 9) &minus; 5 = <strong>x<sup>2</sup> &minus; 6x + 4</strong></span>.</div>
+      <div class="callout callout-success" style="margin-bottom:0;"><span class="step-badge">3</span> <span class="math">(x &minus; 2)(x<sup>2</sup> &minus; 6x + 4) = x<sup>3</sup> &minus; 6x<sup>2</sup> + 4x &minus; 2x<sup>2</sup> + 12x &minus; 8 = <strong>x<sup>3</sup> &minus; 8x<sup>2</sup> + 16x &minus; 8</strong></span></div>`,
+    imag: `<div class="step-box"><span class="step-badge">1</span> Zeros <span class="math">&minus;1</span> (mult. 2), <span class="math">2i</span>, conjugate <span class="math">&minus;2i</span> (min degree 4).</div>
+      <div class="step-box"><span class="step-badge">2</span> <span class="math">(x + 1)<sup>2</sup> = x<sup>2</sup> + 2x + 1</span> and <span class="math">(x &minus; 2i)(x + 2i) = x<sup>2</sup> &minus; 4i<sup>2</sup> = x<sup>2</sup> &minus; 4(&minus;1) = <strong>x<sup>2</sup> + 4</strong></span>.</div>
+      <div class="callout callout-success" style="margin-bottom:0;"><span class="step-badge">3</span> <span class="math">(x<sup>2</sup> + 2x + 1)(x<sup>2</sup> + 4) = x<sup>4</sup> + 2x<sup>3</sup> + x<sup>2</sup> + 4x<sup>2</sup> + 8x + 4 = <strong>x&#8308; + 2x&sup3; + 5x&sup2; + 8x + 4</strong></span></div>`,
+    cplx: `<div class="step-box"><span class="step-badge">1</span> Pair <span class="math">1 + 2i</span> with <span class="math">1 &minus; 2i</span>.</div>
+      <div class="step-box"><span class="step-badge">2</span> <span class="math">(x &minus; 1)<sup>2</sup> &minus; (2i)<sup>2</sup> = x<sup>2</sup> &minus; 2x + 1 &minus; 4i<sup>2</sup> = x<sup>2</sup> &minus; 2x + 1 + 4 = <strong>x<sup>2</sup> &minus; 2x + 5</strong></span>.</div>
+      <div class="callout callout-success" style="margin-bottom:0;"><span class="step-badge">3</span> <span class="math">(x &minus; 3)(x<sup>2</sup> &minus; 2x + 5) = x<sup>3</sup> &minus; 2x<sup>2</sup> + 5x &minus; 3x<sup>2</sup> + 6x &minus; 15 = <strong>x<sup>3</sup> &minus; 5x<sup>2</sup> + 11x &minus; 15</strong></span></div>`
   };
   function showConj(k) { document.getElementById("u3-conj-output").innerHTML = conjData[k]; }
-  document.querySelectorAll("#u3-conj-presets .btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#u3-conj-presets .btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      showConj(btn.dataset.conj);
-    });
-  });
+  document.querySelectorAll("#u3-conj-presets .btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#u3-conj-presets .btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); showConj(b.dataset.conj); }));
   showConj("irr");
 
   // =========================================================================
-  // LAB 3A: CHAINED SYNTHETIC DIVISION STUDIO
+  // TAB 3: INTERACTIVE GUIDED COACHES (LAYER 2)
   // =========================================================================
-  function buildSynthHTML(div, top, mid, bot) {
-    return `
-      <div class="table-wrap">
-        <table class="synth-table">
-          <tr><td class="synth-divisor">${div}</td>${top.map(c => `<td>${c}</td>`).join("")}</tr>
-          <tr class="synth-line"><td></td>${mid.map(c => `<td>${c}</td>`).join("")}</tr>
-          <tr><td></td>${bot.slice(0, -1).map(c => `<td class="synth-q">${c}</td>`).join("")}<td class="synth-rem">${bot[bot.length - 1]}</td></tr>
-        </table>
-      </div>`;
+  document.querySelectorAll("[data-show-math]").forEach(btn => btn.addEventListener("click", () => { const el = document.getElementById(btn.dataset.showMath); el.style.display = el.style.display === "none" ? "block" : "none"; }));
+  function setCoachFb(id, ok, msg, stepId, unlockId) {
+    const fb = document.getElementById(id); fb.style.display = "block";
+    fb.className = "callout coach-fb " + (ok ? "callout-success" : "callout-error");
+    fb.innerHTML = (ok ? "<strong>Step Mastered!</strong> " : "<strong>Check This Cell:</strong> ") + msg;
+    if (ok) { document.getElementById(stepId).classList.add("passed"); if (unlockId) document.getElementById(unlockId).classList.remove("locked"); }
   }
 
-  const synCases = [
-    [
-      `<span class="step-badge">Step 1</span> <strong>Divide <span class="math">P(x) = x<sup>3</sup> &minus; 4x<sup>2</sup> &minus; 7x + 10</span> by known factor <span class="math">(x &minus; 5)</span> (<span class="math">r = 5</span>):</strong>` +
-      buildSynthHTML("5", ["1", "−4", "−7", "10"], ["", "5", "5", "−10"], ["1", "1", "−2", "0"]),
-      `<span class="step-badge">Step 2</span> <strong>Factor the reduced quadratic quotient:</strong> <span class="math">x<sup>2</sup> + x &minus; 2 = (x + 2)(x &minus; 1)</span>.`,
-      `<span class="step-badge">Step 3</span> <span style="color:var(--error); font-weight:700;">Don't Drop the Given Factor!</span> Combine <span class="math">(x &minus; 5)</span> with your factored quotient:<br /><strong>Complete Factored Form:</strong> <span class="math">P(x) = <strong>(x &minus; 5)</strong>(x + 2)(x &minus; 1)</span>.`
-    ],
-    [
-      `<span class="step-badge">Step 1</span> <strong>Quartic <span class="math">x<sup>4</sup> &minus; 2x<sup>3</sup> &minus; 7x<sup>2</sup> + 8x + 12</span>: Divide by first known zero <span class="math">r = &minus;2</span>:</strong>` +
-      buildSynthHTML("−2", ["1", "−2", "−7", "8", "12"], ["", "−2", "8", "−2", "−12"], ["1", "−4", "1", "6", "0"]),
-      `<span class="step-badge">Step 2</span> <strong>CHAIN directly onto the reduced cubic row <span class="math">[1, &minus;4, 1, 6]</span> with <span class="math">r = 3</span></strong> (NEVER restart on the degree-4 row!):` +
-      buildSynthHTML("3", ["1", "−4", "1", "6"], ["", "3", "−3", "−6"], ["1", "−1", "−2", "0"]),
-      `<span class="step-badge">Step 3</span> <strong>Factor final quadratic <span class="math">x<sup>2</sup> &minus; x &minus; 2 = (x &minus; 2)(x + 1)</span>:</strong><br />All 4 zeros are <span class="math">{&minus;2, &minus;1, 2, 3}</span>.`
-    ],
-    [
-      `<span class="step-badge">Step 1</span> <strong>Complex zero <span class="math">2i</span> on <span class="math">x<sup>4</sup> &minus; 3x<sup>3</sup> + 2x<sup>2</sup> &minus; 12x &minus; 8</span>:</strong>` +
-      buildSynthHTML("2i", ["1", "−3", "2", "−12", "−8"], ["", "2i", "−4−6i", "12−4i", "8"], ["1", "−3+2i", "−2−6i", "−4i", "0"]),
-      `<span class="step-badge">Step 2</span> <span style="color:var(--error); font-weight:700;">CHAIN WITH CONJUGATE &minus;2i</span> (NEVER <span class="math">2i</span> twice!) onto <span class="math">[1, &minus;3+2i, &minus;2&minus;6i, &minus;4i]</span>:` +
-      buildSynthHTML("−2i", ["1", "−3+2i", "−2−6i", "−4i"], ["", "−2i", "6i", "4i"], ["1", "−3", "−2", "0"]),
-      `<span class="step-badge">Step 3</span> <strong>All imaginary terms cancel cleanly!</strong> Remaining quadratic <span class="math">x<sup>2</sup> &minus; 3x &minus; 2 = 0</span> gives <span class="math">x = (3 &plusmn; &radic;17) / 2</span>. All 4 zeros: <span class="math">&plusmn;2i, (3 &plusmn; &radic;17)/2</span>.`
-    ]
-  ];
-
-  let synIdx = 0, synShown = 3;
-  function renderSynSteps() {
-    document.getElementById("u3-syn-steps").innerHTML = synCases[synIdx].slice(0, synShown).map(s => `<div class="step-box">${s}</div>`).join("");
-  }
-  document.querySelectorAll("#u3-syn-presets .btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#u3-syn-presets .btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      synIdx = parseInt(btn.dataset.syn, 10);
-      synShown = 1;
-      renderSynSteps();
-    });
+  // Coach 1: Real Chained Synthetic Division
+  document.getElementById("u3-c1-unlock").addEventListener("click", () => ["u3-c1-s2", "u3-c1-s3"].forEach(id => document.getElementById(id).classList.remove("locked")));
+  document.getElementById("u3-c1-chk1").addEventListener("click", () => {
+    const a1 = parseMathVal(document.getElementById("u3-c1-a1").value), a2 = parseMathVal(document.getElementById("u3-c1-a2").value), a3 = parseMathVal(document.getElementById("u3-c1-a3").value), ar = parseMathVal(document.getElementById("u3-c1-ar").value);
+    if (Math.abs(a1 + 4) > 0.02) return setCoachFb("u3-c1-fb1", false, "Col 2: −2(1) = −2, and −2 + (−2) = −4.", "u3-c1-s1");
+    if (Math.abs(a2 - 1) > 0.02) return setCoachFb("u3-c1-fb1", false, "Col 3: −2(−4) = +8, and −7 + 8 = 1.", "u3-c1-s1");
+    if (Math.abs(a3 - 6) > 0.02 || Math.abs(ar) > 0.02) return setCoachFb("u3-c1-fb1", false, "Col 4 & Rem: −2(1)=−2 → 8+(−2)=6; then −2(6)=−12 → 12+(−12)=0.", "u3-c1-s1");
+    setCoachFb("u3-c1-fb1", true, "Quotient [1, −4, 1, 6 | 0] verified! Step 2 unlocked with that reduced row.", "u3-c1-s1", "u3-c1-s2");
   });
-  document.getElementById("u3-syn-prev").addEventListener("click", () => { synShown = Math.max(1, synShown - 1); renderSynSteps(); });
-  document.getElementById("u3-syn-next").addEventListener("click", () => { synShown = Math.min(3, synShown + 1); renderSynSteps(); });
-  document.getElementById("u3-syn-all").addEventListener("click", () => { synShown = 3; renderSynSteps(); });
-  renderSynSteps();
+  document.getElementById("u3-c1-chk2").addEventListener("click", () => {
+    const b1 = parseMathVal(document.getElementById("u3-c1-b1").value), b2 = parseMathVal(document.getElementById("u3-c1-b2").value), br = parseMathVal(document.getElementById("u3-c1-br").value);
+    if (Math.abs(b1 + 1) > 0.02 || Math.abs(b2 + 2) > 0.02 || Math.abs(br) > 0.02)
+      return setCoachFb("u3-c1-fb2", false, "Multiply & add down: 3(1)=3 → −4+3=−1; 3(−1)=−3 → 1−3=−2; 3(−2)=−6 → Rem=0.", "u3-c1-s2");
+    setCoachFb("u3-c1-fb2", true, "Reduced quadratic x² − x − 2 obtained! Step 3 unlocked.", "u3-c1-s2", "u3-c1-s3");
+  });
+  document.getElementById("u3-c1-chk3").addEventListener("click", () => {
+    const z = [parseMathVal(document.getElementById("u3-c1-z1").value), parseMathVal(document.getElementById("u3-c1-z2").value)].sort((a, b) => a - b);
+    if (z.some(Number.isNaN) || Math.abs(z[0] + 1) > 0.02 || Math.abs(z[1] - 2) > 0.02)
+      return setCoachFb("u3-c1-fb3", false, "Factor x² − x − 2 = (x − 2)(x + 1) = 0 to get 2 and −1.", "u3-c1-s3");
+    setCoachFb("u3-c1-fb3", true, "All 4 zeros {−2, −1, 2, 3} complete!", "u3-c1-s3");
+  });
+
+  // Coach 2: Complex Conjugate Chain
+  let c2DivChoice = "";
+  document.querySelectorAll("#u3-c2-divpick .btn").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#u3-c2-divpick .btn").forEach(x => x.classList.remove("active")); b.classList.add("active");
+    c2DivChoice = b.dataset.dv; document.getElementById("u3-c2-dvshow").textContent = c2DivChoice === "-2i" ? "−2i" : c2DivChoice;
+  }));
+  document.getElementById("u3-c2-unlock").addEventListener("click", () => ["u3-c2-s2", "u3-c2-s3"].forEach(id => document.getElementById(id).classList.remove("locked")));
+  document.getElementById("u3-c2-chk1").addEventListener("click", () => {
+    const q1r = parseMathVal(document.getElementById("u3-c2-q1r").value), q1i = parseMathVal(document.getElementById("u3-c2-q1i").value);
+    const q2r = parseMathVal(document.getElementById("u3-c2-q2r").value), q2i = parseMathVal(document.getElementById("u3-c2-q2i").value);
+    const q3r = parseMathVal(document.getElementById("u3-c2-q3r").value), q3i = parseMathVal(document.getElementById("u3-c2-q3i").value);
+    const rem1 = parseMathVal(document.getElementById("u3-c2-rem1").value);
+    if (Math.abs(q1r + 3) > 0.02 || Math.abs(q1i - 2) > 0.02) return setCoachFb("u3-c2-fb1", false, "Col 2: 2i(1)=2i; −3 + 2i gives Re = −3, Im = 2.", "u3-c2-s1");
+    if (Math.abs(q2r - 6) < 0.02 || Math.abs(q2r + 2) > 0.02 || Math.abs(q2i + 6) > 0.02)
+      return setCoachFb("u3-c2-fb1", false, "Col 3 trap! 2i(−3 + 2i) = −6i + 4i² = −4 − 6i. Add +2 to get Re = −2, Im = −6!", "u3-c2-s1");
+    if (Math.abs(q3r) > 0.02 || Math.abs(q3i + 4) > 0.02 || Math.abs(rem1) > 0.02)
+      return setCoachFb("u3-c2-fb1", false, "Col 4: 2i(−2−6i) = +12 − 4i; add −12 → Re = 0, Im = −4; Rem = 0.", "u3-c2-s1");
+    setCoachFb("u3-c2-fb1", true, "First complex division row verified! Step 2 unlocked.", "u3-c2-s1", "u3-c2-s2");
+  });
+  document.getElementById("u3-c2-chk2").addEventListener("click", () => {
+    if (c2DivChoice === "2i") return setCoachFb("u3-c2-fb2", false, "NEVER divide by 2i twice! You must chain with its conjugate −2i so i cancels out.", "u3-c2-s2");
+    if (c2DivChoice !== "-2i") return setCoachFb("u3-c2-fb2", false, "Click 'Next Divisor: −2i' first (the complex conjugate of 2i).", "u3-c2-s2");
+    const b1 = parseMathVal(document.getElementById("u3-c2-b1").value), b2 = parseMathVal(document.getElementById("u3-c2-b2").value), br = parseMathVal(document.getElementById("u3-c2-br").value);
+    if (Math.abs(b1 + 3) > 0.02 || Math.abs(b2 + 2) > 0.02 || Math.abs(br) > 0.02)
+      return setCoachFb("u3-c2-fb2", false, "Check each column: −2i(1)=−2i adds to −3+2i giving −3; −2i(−3)=6i adds to −2−6i giving −2; Rem = 0.", "u3-c2-s2");
+    setCoachFb("u3-c2-fb2", true, "Every imaginary term canceled cleanly → x² − 3x − 2! Step 3 unlocked.", "u3-c2-s2", "u3-c2-s3");
+  });
+  document.getElementById("u3-c2-chk3").addEventListener("click", () => {
+    const P = parseMathVal(document.getElementById("u3-c2-P").value), R = parseMathVal(document.getElementById("u3-c2-R").value);
+    if (Math.abs(P - 3) > 0.02 || Math.abs(R - 17) > 0.02) return setCoachFb("u3-c2-fb3", false, "QF on x² − 3x − 2: P = −(−3) = 3, R = (−3)² − 4(1)(−2) = 9 + 8 = 17.", "u3-c2-s3");
+    setCoachFb("u3-c2-fb3", true, "Remaining zeros (3 ± √17)/2 mastered!", "u3-c2-s3");
+  });
+
+  // Coach 3: Conjugate Builder
+  document.getElementById("u3-c3-unlock").addEventListener("click", () => ["u3-c3-s2", "u3-c3-s3"].forEach(id => document.getElementById(id).classList.remove("locked")));
+  document.getElementById("u3-c3-chk1").addEventListener("click", () => {
+    const a = parseMathVal(document.getElementById("u3-c3-a").value), b = parseMathVal(document.getElementById("u3-c3-b").value);
+    if (Math.abs(a - 2) > 0.02 || Math.abs(b + 3) > 0.02) return setCoachFb("u3-c3-fb1", false, "Keep real part +2 and flip only imaginary +3i to −3i → a = 2, b = −3.", "u3-c3-s1");
+    setCoachFb("u3-c3-fb1", true, "Conjugate twin 2 − 3i confirmed! Step 2 unlocked.", "u3-c3-s1", "u3-c3-s2");
+  });
+  document.getElementById("u3-c3-chk2").addEventListener("click", () => {
+    const B = parseMathVal(document.getElementById("u3-c3-B").value), C = parseMathVal(document.getElementById("u3-c3-C").value);
+    if (Math.abs(C + 5) < 0.02) return setCoachFb("u3-c3-fb2", false, "Sign trap! (x − 2)² − 9i² = x² − 4x + 4 + 9 = +13, NOT 4 − 9 = −5!", "u3-c3-s2");
+    if (Math.abs(B + 4) > 0.02 || Math.abs(C - 13) > 0.02) return setCoachFb("u3-c3-fb2", false, "Apply (x − 2)² + 3² = x² − 4x + 4 + 9 → B = −4, C = 13.", "u3-c3-s2");
+    setCoachFb("u3-c3-fb2", true, "Quadratic block x² − 4x + 13 ready! Step 3 unlocked.", "u3-c3-s2", "u3-c3-s3");
+  });
+  document.getElementById("u3-c3-chk3").addEventListener("click", () => {
+    const cb = parseMathVal(document.getElementById("u3-c3-cb").value), cc = parseMathVal(document.getElementById("u3-c3-cc").value), cd = parseMathVal(document.getElementById("u3-c3-cd").value);
+    if (Math.abs(cb + 3) > 0.02 || Math.abs(cc - 9) > 0.02 || Math.abs(cd - 13) > 0.02)
+      return setCoachFb("u3-c3-fb3", false, "Expand (x + 1)(x² − 4x + 13) = x³ − 4x² + 13x + x² − 4x + 13 = x³ − 3x² + 9x + 13.", "u3-c3-s3");
+    setCoachFb("u3-c3-fb3", true, "Standard form x³ − 3x² + 9x + 13 mastered!", "u3-c3-s3");
+  });
 
   // =========================================================================
-  // TAB 4: TARGETED PRACTICE (9 MCQs + 3 ACTIVE-RECALL DRILLS)
+  // TAB 4: 15-QUESTION 3-TIER PRACTICE + WEAK-SPOT DASHBOARD
   // =========================================================================
+  const topicsList = ["Graphs & Factoring", "Rational Roots", "Conjugate Roots", "Chained Division"];
   const quizItems = [
-    {
-      type: "mcq",
-      sec: "Graphs & Factoring",
-      q: "For f(x) = −2(x + 3)²(x − 1)³, identify the degree, end behavior, and x-intercept behavior at x = −3 and x = 1.",
-      hint: "Add exponents (2 + 3) for degree. Odd degree with negative leading coefficient rises left and falls right; even multiplicity bounces, odd multiplicity crosses.",
-      options: [
-        { text: "Degree 5; rises left, falls right; crosses at x = −3 and bounces at x = 1.", correct: false, fb: "Swapped the multiplicities! (x + 3)² has EVEN multiplicity 2 (bounce), and (x − 1)³ has ODD multiplicity 3 (crosses)." },
-        { text: "Degree 6; falls both sides; bounces at x = −3 and crosses at x = 1.", correct: false, fb: "Check how exponents combine: (x + 3)²(x − 1)³ multiplies x² · x³ = x⁵, so you ADD exponents (2 + 3 = 5), not multiply!" },
-        { text: "Degree 5; rises left (+∞), falls right (−∞); bounces at x = −3 and flattens/crosses at x = 1.", correct: true, fb: "Spot on! Degree 2 + 3 = 5 (odd) with −2 < 0 rises left and falls right, while m = 2 bounces and m = 3 flattens & crosses." },
-        { text: "Degree 5; falls left (−∞), rises right (+∞); bounces at x = −3 and crosses at x = 1.", correct: false, fb: "Don't forget the negative leading coefficient (−2): it flips standard odd-degree end behavior upside down!" }
-      ]
+    // L1: 5 MCQs
+    { type: "mcq", tier: "L1", sec: "Graphs & Factoring", q: "For f(x) = −2(x + 3)²(x − 1)³, identify degree, end behavior, and behavior at x = −3 and x = 1.", hint: "Add exponents (2 + 3 = 5) for degree; −2 flips ends; even multiplicity bounces, odd crosses.", options: [
+      { text: "Degree 5; rises left, falls right; crosses at −3, bounces at 1.", correct: false, fb: "(x + 3)² has even multiplicity 2 (bounces) and (x − 1)³ is odd (crosses)." },
+      { text: "Degree 6; falls both sides; bounces at −3, crosses at 1.", correct: false, fb: "Add exponents (2 + 3 = 5), never multiply!" },
+      { text: "Degree 5; rises left (+∞), falls right (−∞); bounces at −3, flattens/crosses at 1.", correct: true, fb: "Spot on! Degree 5 (odd) with negative leading coeff rises left & falls right." },
+      { text: "Degree 5; falls left, rises right; bounces at −3, crosses at 1.", correct: false, fb: "Negative leading coefficient −2 reverses standard positive odd end behavior." }
+    ]},
+    { type: "mcq", tier: "L1", sec: "Graphs & Factoring", q: "Factor P(x) = x³ + 2x² − 11x − 12 COMPLETELY, given that (x + 1) is one factor.", hint: "Divide by −1 to factor the quadratic quotient, and NEVER drop the given factor (x + 1)!", options: [
+      { text: "(x + 4)(x − 3)", correct: false, fb: "Trap! (x + 4)(x − 3) is only degree 2 — you dropped the given factor (x + 1)!" },
+      { text: "(x + 1)(x + 4)(x − 3)", correct: true, fb: "Exact! Keep (x + 1) alongside quotient factors (x + 4)(x − 3)." },
+      { text: "(x − 1)(x + 4)(x − 3)", correct: false, fb: "Given factor is (x + 1), not (x − 1)." },
+      { text: "(x + 1)(x − 4)(x + 3)", correct: false, fb: "+4x − 3x = +1x matches +x in quotient x² + x − 12." }
+    ]},
+    { type: "mcq", tier: "L1", sec: "Rational Roots", q: "List ALL possible rational zeros of  f(x) = 3x⁴ − 5x² + 4  using ± p/q.", hint: "Constant factors p = {1, 2, 4} over leading factors q = {1, 3}, including ±!", options: [
+      { text: "±1, ±2, ±4, ±1/3, ±2/3, ±4/3", correct: true, fb: "Clean! All simplified ratios of factors of 4 over factors of 3 with ±." },
+      { text: "1, 2, 4, 1/3, 2/3, 4/3", correct: false, fb: "Never forget ±!" },
+      { text: "±1, ±3, ±1/2, ±3/2, ±1/4, ±3/4", correct: false, fb: "Upside-down! That is q/p instead of p/q." },
+      { text: "±1, ±2, ±4", correct: false, fb: "Missing fractions over leading coeff factor 3." }
+    ]},
+    { type: "mcq", tier: "L1", sec: "Conjugate Roots", q: "A polynomial with RATIONAL coefficients has zeros 4 and 2 − √3. Minimum degree and guaranteed twin?", hint: "Irrational zeros with rational coefficients come in pairs a ± √b.", options: [
+      { text: "Degree 2; no twin needed", correct: false, fb: "Without 2 + √3, multiplying leaves √3 in the coefficients." },
+      { text: "Degree 3; twin is −2 + √3", correct: false, fb: "Conjugate flips ONLY the radical sign: 2 + √3, not −2 + √3." },
+      { text: "Degree 3; twin is 2 + √3", correct: true, fb: "Exact! Zeros 4, 2 − √3, and 2 + √3 require minimum degree 3." },
+      { text: "Degree 4; twins −4 and 2 + √3", correct: false, fb: "Rational root 4 does not require −4." }
+    ]},
+    { type: "mcq", tier: "L1", sec: "Chained Division", q: "A degree-4 polynomial with REAL coefficients has zero x = 3i. After dividing by 3i, what must you divide the reduced row by next?", hint: "Only the complex conjugate cancels every imaginary term in the reduced row!", options: [
+      { text: "3i again", correct: false, fb: "Dividing by 3i twice creates non-zero i terms instead of canceling them." },
+      { text: "−3", correct: false, fb: "−3 is real, not the conjugate of 3i." },
+      { text: "−3i", correct: true, fb: "Spot on! Chaining with conjugate −3i cancels all i terms and yields a real quadratic quotient." },
+      { text: "9", correct: false, fb: "Synthetic division uses each root ±3i one at a time, not 9." }
+    ]},
+    // L2: 6 Paper-Exam Checkpoints
+    { type: "drill", tier: "L2", id: "u3-q6", sec: "Graphs & Factoring", q: "Solve on paper: A degree-3 polynomial crosses at x = −2, bounces at x = 1, and passes through (0, −6). Find leading coeff a and P(2).", hint1: "Write P(x) = a(x + 2)(x − 1)², plug in (0, −6) to solve for a, then evaluate P(2).", hint2: "−6 = a(2)(−1)² = 2a ⇒ a = −3.",
+      fields: [{ key: "a", label: "Leading coeff a", expected: -3 }, { key: "p2", label: "Value P(2)", expected: -12 }],
+      sol: `1. <span class="math">P(0) = a(0 + 2)(0 &minus; 1)<sup>2</sup> = 2a = &minus;6 &rArr; <strong>a = &minus;3</strong></span>.<br />2. <span class="math">P(2) = &minus;3(2 + 2)(2 &minus; 1)<sup>2</sup> = &minus;3(4)(1) = <strong>&minus;12</strong></span>.`
     },
-    {
-      type: "mcq",
-      sec: "Graphs & Factoring",
-      q: "Factor P(x) = x³ + 2x² − 11x − 12 COMPLETELY, given that (x + 1) is one factor.",
-      hint: "Synthetic divide [1, 2, −11, −12] by −1 to find the quadratic quotient, factor it, AND remember to keep (x + 1) in your final answer!",
-      options: [
-        { text: "(x + 4)(x − 3)", correct: false, fb: "Classic trap! Multiplying (x + 4)(x − 3) only gives degree 2 (x² + x − 12). You dropped the given factor (x + 1)!" },
-        { text: "(x + 1)(x + 4)(x − 3)", correct: true, fb: "Exact! Synthetic dividing by −1 leaves quotient x² + x − 12 = (x + 4)(x − 3), so P(x) = (x + 1)(x + 4)(x − 3)." },
-        { text: "(x − 1)(x + 4)(x − 3)", correct: false, fb: "The problem states (x + 1) is the given factor (r = −1), not (x − 1)." },
-        { text: "(x + 1)(x − 4)(x + 3)", correct: false, fb: "Check the signs of the quadratic factors: +4x − 3x = +1x, matching +x in x² + x − 12." }
-      ]
+    { type: "drill", tier: "L2", id: "u3-q7", sec: "Rational Roots", q: "Solve on paper: For g(x) = 2x³ − 7x + 6, count ALL unique ±p/q rational candidates, and find Remainder g(2).", hint1: "Factors of p = 6 over factors of q = 2, remembering ± doubles the positive count.", hint2: "Positive ratios {1/2, 1, 3/2, 2, 3, 6} gives 12 total; evaluate 2(2)³ − 7(2) + 6.",
+      fields: [{ key: "cnt", label: "Total ±p/q count", expected: 12 }, { key: "rem", label: "Remainder g(2)", expected: 8 }],
+      sol: `Positive <span class="math">p/q</span> list: <span class="math">1/2, 1, 3/2, 2, 3, 6</span> &rArr; with <span class="math">&plusmn;</span> there are <strong>12</strong> candidates. <span class="math">g(2) = 16 &minus; 14 + 6 = <strong>8</strong></span>.`
     },
-    {
-      type: "mcq",
-      sec: "Rational Roots",
-      q: "List ALL possible rational zeros of  f(x) = 3x⁴ − 5x² + 4  using the Rational Root Theorem.",
-      hint: "Factors of constant term p = 4 go in the NUMERATOR; factors of leading coefficient q = 3 go in the DENOMINATOR. Include ±!",
-      options: [
-        { text: "±1, ±2, ±4, ±1/3, ±2/3, ±4/3", correct: true, fb: "Clean! Factors of 4 are {1, 2, 4} over factors of 3 {1, 3}, with ± on every unique simplified ratio." },
-        { text: "1, 2, 4, 1/3, 2/3, 4/3", correct: false, fb: "Always include ±! Both positive and negative ratios are possible candidates." },
-        { text: "±1, ±3, ±1/2, ±3/2, ±1/4, ±3/4", correct: false, fb: "Ratio is upside-down! You wrote q/p (leading/constant) instead of p/q (constant/leading)." },
-        { text: "±1, ±2, ±4", correct: false, fb: "You forgot to divide by leading coefficient factor q = 3!" }
-      ]
+    { type: "drill", tier: "L2", id: "u3-q8", sec: "Conjugate Roots", q: "Solve on paper: Expand (x − (1 + 2i))(x − (1 − 2i)) into x² + bx + c, then find the constant term when multiplied by (x + 2).", hint1: "Apply ((x − 1) − 2i)((x − 1) + 2i) = (x − 1)² + 4.", hint2: "(x − 1)² + 4 = x² − 2x + 5; multiply constant 5 by +2.",
+      fields: [{ key: "b", label: "b in x² + bx + c", expected: -2 }, { key: "c", label: "c in x² + bx + c", expected: 5 }, { key: "k", label: "Final constant term", expected: 10 }],
+      sol: `<span class="math">(x &minus; 1)<sup>2</sup> + 2<sup>2</sup> = x<sup>2</sup> &minus; 2x + 5</span> (<span class="math">b=&minus;2, c=5</span>); <span class="math">(x + 2)(x<sup>2</sup> &minus; 2x + 5)</span> has constant <span class="math">2 &middot; 5 = <strong>10</strong></span>.`
     },
-    {
-      type: "mcq",
-      sec: "Rational Roots",
-      q: "Which number is NOT a possible rational zero of  g(x) = 2x³ − 7x + 6 ?",
-      hint: "Here constant p = 6 (factors 1, 2, 3, 6) and leading coefficient q = 2 (factors 1, 2). Can the denominator ever be 3?",
-      options: [
-        { text: "−3/2", correct: false, fb: "3 divides 6 and 2 divides 2, so −3/2 IS a valid p/q candidate." },
-        { text: "2/3", correct: true, fb: "Correct! Denominator q must divide leading coefficient 2, and 3 does NOT divide 2, so 2/3 is impossible." },
-        { text: "−6", correct: false, fb: "6/1 divides p = 6 and q = 2, so −6 IS a possible rational zero." },
-        { text: "1/2", correct: false, fb: "1 divides 6 and 2 divides 2, so 1/2 IS a possible rational zero." }
-      ]
+    { type: "drill", tier: "L2", id: "u3-q9", sec: "Conjugate Roots", q: "Solve on paper: Expand (x − 1)(x − (2 − √5))(x − (2 + √5)) into standard form x³ + bx² + cx + d.", hint1: "First multiply conjugate pair as (x − 2)² − 5 = x² − 4x − 1.", hint2: "Multiply (x − 1)(x² − 4x − 1) carefully distributing −1.",
+      fields: [{ key: "b", label: "b (coeff x²)", expected: -5 }, { key: "c", label: "c (coeff x)", expected: 3 }, { key: "d", label: "Constant d", expected: 1 }],
+      sol: `<span class="math">(x &minus; 2)<sup>2</sup> &minus; 5 = x<sup>2</sup> &minus; 4x &minus; 1</span>.<br /><span class="math">(x &minus; 1)(x<sup>2</sup> &minus; 4x &minus; 1) = x<sup>3</sup> &minus; 4x<sup>2</sup> &minus; x &minus; x<sup>2</sup> + 4x + 1 = x<sup>3</sup> <strong>&minus; 5</strong>x<sup>2</sup> + <strong>3</strong>x + <strong>1</strong></span>.`
     },
-    {
-      type: "mcq",
-      sec: "Conjugate Roots",
-      q: "A polynomial with RATIONAL coefficients has zeros 4 and 2 − √3. What is its minimum degree and guaranteed additional zero?",
-      hint: "Irrational roots with rational coefficients always come in conjugate pairs a ± √b.",
-      options: [
-        { text: "Minimum degree 2; no additional zero needed", correct: false, fb: "An unpaired irrational root like 2 − √3 would leave √3 in the polynomial's coefficients!" },
-        { text: "Minimum degree 3; guaranteed additional zero −2 + √3", correct: false, fb: "Only flip the sign in front of the radical √3, NOT the rational part 2: conjugate of 2 − √3 is 2 + √3." },
-        { text: "Minimum degree 3; guaranteed additional zero 2 + √3", correct: true, fb: "Spot on! Conjugates keep the same rational part (2) and flip the radical sign, giving 3 zeros: 4, 2 − √3, and 2 + √3." },
-        { text: "Minimum degree 4; guaranteed additional zeros −4 and 2 + √3", correct: false, fb: "Real rational zeros like 4 do NOT force −4 to be a zero — only irrational/complex roots require twins." }
-      ]
+    { type: "drill", tier: "L2", id: "u3-q10", sec: "Chained Division", q: "Solve on paper: Given P(x) = x⁴ − x³ − 7x² + x + 6 and known zeros 1 and −2, use chained synthetic division to find the OTHER TWO zeros (any order).", hint1: "Divide [1, −1, −7, 1, 6] by 1, then chain on that reduced cubic using −2.", hint2: "Dividing by 1 leaves [1, 0, −7, −6]; chaining −2 leaves [1, −2, −3] → x² − 2x − 3 = 0.",
+      orderIndependent: true, expectedSet: [-1, 3],
+      fields: [{ key: "z1", label: "Other zero #1" }, { key: "z2", label: "Other zero #2" }],
+      sol: `1. Divide by <span class="math">1</span> &rarr; <span class="math">[1, 0, &minus;7, &minus;6 | 0]</span>.<br />2. Chain by <span class="math">&minus;2</span> &rarr; <span class="math">[1, &minus;2, &minus;3 | 0]</span> &rArr; <span class="math">(x &minus; 3)(x + 1) = 0</span> &rArr; <strong>3</strong> and <strong>&minus;1</strong>.`
     },
-    {
-      type: "mcq",
-      sec: "Conjugate Roots",
-      q: "Find the polynomial of least degree in STANDARD FORM (real coefficients, leading coefficient 1) with zeros −2 and 3i.",
-      hint: "Include conjugate −3i, build (x − 3i)(x + 3i) = x² + 9, then multiply by (x + 2).",
-      options: [
-        { text: "x³ + 2x² − 9x − 18", correct: false, fb: "Sign error on (x − 3i)(x + 3i): −9i² = −9(−1) = +9, so the quadratic factor is x² + 9, not x² − 9!" },
-        { text: "x³ − 2x² + 9x − 18", correct: false, fb: "Zero −2 corresponds to factor (x + 2), not (x − 2)." },
-        { text: "x³ + 2x² + 9x + 18", correct: true, fb: "Exact! (x + 2)(x² + 9) = x³ + 2x² + 9x + 18." },
-        { text: "x² + 2x + 9", correct: false, fb: "With 3 zeros (−2, 3i, −3i), the degree must be 3, not 2." }
-      ]
+    { type: "drill", tier: "L2", id: "u3-q11", sec: "Chained Division", q: "Solve on paper: Given P(x) = x⁴ − 4x³ + 14x² − 36x + 45 and zero x = 3i, chain divide by 3i then −3i to obtain real quadratic x² + Bx + C.", hint1: "Divide by 3i first, then chain by conjugate −3i to eliminate all i terms.", hint2: "Row after 3i is [1, −4+3i, 5−12i, −15i | 0]; chaining −3i cancels every i term cleanly.",
+      fields: [{ key: "B", label: "Coeff B", expected: -4 }, { key: "C", label: "Constant C", expected: 5 }],
+      sol: `After <span class="math">3i</span> and <span class="math">&minus;3i</span>, reduced quadratic is <span class="math">x<sup>2</sup> &minus; 4x + 5</span> &rArr; <strong>B = &minus;4, C = 5</strong> (remaining zeros <span class="math">2 &plusmn; i</span>).`
     },
-    {
-      type: "mcq",
-      sec: "Conjugate Roots",
-      q: "Expand the complex conjugate factor pair  (x − (1 + 2i))(x − (1 − 2i))  into standard quadratic form.",
-      hint: "Use the shortcut ((x − 1) − 2i)((x − 1) + 2i) = (x − 1)² − (2i)² and substitute i² = −1.",
-      options: [
-        { text: "x² − 2x + 5", correct: true, fb: "Yes! (x − 1)² + 2² = x² − 2x + 1 + 4 = x² − 2x + 5." },
-        { text: "x² − 2x − 3", correct: false, fb: "Trap! −(2i)² = −4(−1) = +4, NOT −4! So 1 + 4 = +5, not 1 − 4 = −3." },
-        { text: "x² + 2x + 5", correct: false, fb: "Both roots have real part +1, so the factor is (x − 1)² + 4, giving −2x, not +2x." },
-        { text: "x² − 2x + 3", correct: false, fb: "Make sure you square 2: (2i)² = 4i² = −4, so subtracting it adds +4 to +1." }
-      ]
+    // L3: 4 Honors Challenges
+    { type: "drill", tier: "L3", id: "u3-q12", sec: "Rational Roots", q: "Honors Challenge: Solve  2x³ − 3x² − 11x + 6 = 0  completely from scratch (zero hints!) and enter all 3 rational zeros (any order, fractions ok).", hint1: "Test ±p/q values starting with ±1, ±2, ±3 in P(x) until you get 0, then synthetic divide.", hint2: "P(−2) = 0! Synthetic dividing [2, −3, −11, 6] by −2 leaves 2x² − 7x + 3 = (2x − 1)(x − 3).",
+      orderIndependent: true, expectedSet: [-2, 0.5, 3],
+      fields: [{ key: "z1", label: "Zero #1" }, { key: "z2", label: "Zero #2" }, { key: "z3", label: "Zero #3" }],
+      sol: `Test <span class="math">x = &minus;2</span>: <span class="math">2(&minus;8) &minus; 3(4) &minus; 11(&minus;2) + 6 = 0</span>. Synthetic division gives <span class="math">2x<sup>2</sup> &minus; 7x + 3 = (2x &minus; 1)(x &minus; 3)</span> &rArr; <strong>&minus;2, 1/2, 3</strong>.`
     },
-    {
-      type: "mcq",
-      sec: "Chained Division",
-      q: "After dividing a degree-4 polynomial by zero x = 2 to obtain a cubic quotient with remainder 0, how do you test the next zero x = −1?",
-      hint: "What is the whole purpose of synthetic division when moving from degree 4 down to degree 2?",
-      options: [
-        { text: "Restart synthetic division on the original degree-4 coefficients using −1.", correct: false, fb: "Restarting on the original quartic only produces a second cubic — you still wouldn't have a quadratic to solve!" },
-        { text: "Chain synthetic division directly onto the REDUCED CUBIC quotient using −1, dropping the degree to a quadratic.", correct: true, fb: "Exact! Chaining on the reduced quotient row drops degree 4 → 3 → 2 cleanly so you can solve the final quadratic." },
-        { text: "Divide the cubic quotient by +1 instead of −1.", correct: false, fb: "To test zero x = −1 (factor x + 1), the synthetic divisor is x = −1." },
-        { text: "Multiply the original constant term by 2 and −1.", correct: false, fb: "Multiplying roots doesn't reveal remaining roots when degree is 4." }
-      ]
+    { type: "drill", tier: "L3", id: "u3-q13", sec: "Chained Division", q: "Honors Challenge: P(x) = x⁴ − 2x³ + 6x² − 8x + 8 has zero x = 2i. Chain divide (2i → −2i) to get x² + Bx + C, then solve for the other complex zeros a ± bi.", hint1: "Divide by 2i and −2i to cancel imaginary parts; then apply Quadratic Formula to x² + Bx + C.", hint2: "Quotient is x² − 2x + 2 = 0 ⇒ (x − 1)² = −1 ⇒ 1 ± 1i.",
+      fields: [{ key: "B", label: "B in x²+Bx+C", expected: -2 }, { key: "C", label: "C in x²+Bx+C", expected: 2 }, { key: "a", label: "Real part a", expected: 1 }, { key: "b", label: "Imag coeff b (>0)", expected: 1 }],
+      sol: `Divide by <span class="math">2i</span> then <span class="math">&minus;2i</span> &rarr; <span class="math">x<sup>2</sup> &minus; 2x + 2 = 0</span> (<span class="math">B=&minus;2, C=2</span>) &rArr; <span class="math">(x &minus; 1)<sup>2</sup> = &minus;1 &rArr; <strong>1 &plusmn; 1i</strong></span> (<span class="math">a=1, b=1</span>).`
     },
-    {
-      type: "mcq",
-      sec: "Chained Division",
-      q: "A degree-4 polynomial with REAL coefficients has zero x = 3i. After synthetic dividing by 3i, what must you divide the reduced row by next?",
-      hint: "What twin zero is guaranteed by the Complex Conjugate Theorem, and must cancel every i in the quotient row?",
-      options: [
-        { text: "3i again", correct: false, fb: "Dividing by 3i twice doubles the imaginary error instead of canceling i!" },
-        { text: "−3", correct: false, fb: "−3 is real, not the conjugate of pure imaginary 3i." },
-        { text: "−3i", correct: true, fb: "Spot on! Dividing by conjugate −3i cancels all imaginary terms cleanly and leaves a real quadratic quotient." },
-        { text: "9", correct: false, fb: "The quadratic factor is x² + 9, which has no real zeros, so synthetic division uses ±3i (not 9)." }
-      ]
+    { type: "drill", tier: "L3", id: "u3-q14", sec: "Conjugate Roots", q: "Honors Challenge: Write the monic degree-4 polynomial with RATIONAL coefficients and zeros √3 and 2i in standard form x⁴ + bx² + c.", hint1: "Both irrational √3 and complex 2i bring their conjugate twins!", hint2: "(x − √3)(x + √3) = x² − 3, and (x − 2i)(x + 2i) = x² + 4. Multiply (x² − 3)(x² + 4)!",
+      fields: [{ key: "b", label: "Coeff b (of x²)", expected: 1 }, { key: "c", label: "Constant c", expected: -12 }],
+      sol: `Twins <span class="math">&minus;&radic;3</span> &amp; <span class="math">&minus;2i</span> give <span class="math">(x<sup>2</sup> &minus; 3)(x<sup>2</sup> + 4) = x&#8308; + 4x&sup2; &minus; 3x&sup2; &minus; 12 = <strong>x&#8308; + 1x&sup2; &minus; 12</strong></span>.`
     },
-    {
-      type: "drill",
-      id: "u3-d10",
-      sec: "Conjugate Roots",
-      q: "Active Recall: Expand  (x − 1)(x − (2 − √5))(x − (2 + √5))  into standard form  x³ + bx² + cx + d. Enter b, c, and d.",
-      hint: "First compute (x − 2)² − 5 = x² − 4x − 1, then multiply by (x − 1).",
-      fields: [
-        { key: "b", label: "Coefficient b (of x²)", expected: -5 },
-        { key: "c", label: "Coefficient c (of x)", expected: 3 },
-        { key: "d", label: "Constant term d", expected: 1 }
-      ],
-      solutionHtml: `
-        <strong>Worked Solution:</strong><br/>
-        <span class="math">(x &minus; 2)<sup>2</sup> &minus; 5 = x<sup>2</sup> &minus; 4x + 4 &minus; 5 = x<sup>2</sup> &minus; 4x &minus; 1</span>.<br/>
-        Multiply by <span class="math">(x &minus; 1)</span>: <span class="math">x<sup>3</sup> &minus; 4x<sup>2</sup> &minus; x &minus; x<sup>2</sup> + 4x + 1 = x<sup>3</sup> <strong>&minus; 5</strong>x<sup>2</sup> + <strong>3</strong>x + <strong>1</strong></span>.<br/>
-        So <strong>b = &minus;5, c = 3, d = 1</strong>.`
-    },
-    {
-      type: "drill",
-      id: "u3-d11",
-      sec: "Chained Division",
-      q: "Active Recall: Given P(x) = x⁴ − x³ − 7x² + x + 6 and known zeros x = 1 and x = −2, use CHAINED synthetic division to find the OTHER TWO real zeros (in any order).",
-      hint: "Divide [1, −1, −7, 1, 6] by 1 → [1, 0, −7, −6 | 0]. Then chain-divide [1, 0, −7, −6] by −2 → [1, −2, −3 | 0]. Factor x² − 2x − 3!",
-      orderIndependent: true,
-      fields: [
-        { key: "z1", label: "Other zero #1", expectedSet: [3, -1] },
-        { key: "z2", label: "Other zero #2", expectedSet: [3, -1] }
-      ],
-      solutionHtml: `
-        <strong>Worked Solution:</strong><br/>
-        1. Divide by <span class="math">1</span>: <span class="math">[1, &minus;1, &minus;7, 1, 6] &rarr; [1, 0, &minus;7, &minus;6 | 0]</span>.<br/>
-        2. Chain divide reduced row by <span class="math">&minus;2</span>: <span class="math">[1, 0, &minus;7, &minus;6] &rarr; [1, &minus;2, &minus;3 | 0]</span>.<br/>
-        3. Factor quadratic <span class="math">x<sup>2</sup> &minus; 2x &minus; 3 = (x &minus; 3)(x + 1) = 0</span> &rArr; remaining zeros are <strong>3</strong> and <strong>&minus;1</strong>.`
-    },
-    {
-      type: "drill",
-      id: "u3-d12",
-      sec: "Chained Division",
-      q: "Active Recall: Given P(x) = x⁴ − 4x³ + 14x² − 36x + 45 and zero x = 3i, chain divide by 3i then −3i to get the real quadratic  x² + Bx + C. Enter B and C.",
-      hint: "Check! Since x = ±3i means (x² + 9) divides P(x), the reduced quadratic satisfies (x² + 9)(x² + Bx + C) = x⁴ − 4x³ + 14x² − 36x + 45!",
-      fields: [
-        { key: "B", label: "Coefficient B", expected: -4 },
-        { key: "C", label: "Constant C", expected: 5 }
-      ],
-      solutionHtml: `
-        <strong>Worked Solution:</strong><br/>
-        Chain divide <span class="math">[1, &minus;4, 14, &minus;36, 45]</span> by <span class="math">3i</span> &rarr; <span class="math">[1, &minus;4+3i, 5&minus;12i, &minus;15i | 0]</span>.<br/>
-        Then chain divide by conjugate <span class="math">&minus;3i</span> &rarr; <span class="math">[1, &minus;4, 5 | 0]</span> &rArr; <strong><span class="math">x<sup>2</sup> &minus; 4x + 5</span></strong> (so <strong>B = &minus;4, C = 5</strong>, giving remaining complex zeros <span class="math">2 &plusmn; i</span>).`
+    { type: "drill", tier: "L3", id: "u3-q15", sec: "Graphs & Factoring", q: "Honors Challenge: Solve the polynomial inequality (x + 2)(x − 1)²(x − 4) < 0. Because x = 1 bounces at 0 without changing sign, the solution is (L, E) ∪ (E, R). Enter L, E, and R.", hint1: "Boundary zeros are −2 (m=1), 1 (m=2), 4 (m=1). Sign flips at cross roots −2 and 4, NOT at bounce root 1!", hint2: "Test x = 0: (+2)(1)²(−4) = −8 < 0, and test x = 2: (4)(1)²(−2) = −8 < 0, while x = 1 gives 0 (not strictly < 0!).",
+      fields: [{ key: "L", label: "Left bound L", expected: -2 }, { key: "E", label: "Excluded bounce E", expected: 1 }, { key: "R", label: "Right bound R", expected: 4 }],
+      sol: `Sign chart: <span class="math">+</span> on <span class="math">(&minus;&infin;, &minus;2)</span>, <span class="math">&minus;</span> on <span class="math">(&minus;2, 1)</span>, zero at <span class="math">x=1</span>, <span class="math">&minus;</span> on <span class="math">(1, 4)</span>, <span class="math">+</span> on <span class="math">(4, &infin;)</span> &rArr; <strong>(&minus;2, 1) &cup; (1, 4)</strong>.`
     }
   ];
 
-  const masteredSet = new Set();
-  let currentFilter = "all";
-
-  function updateScore() {
+  const masteredSet = new Set(); let tierFilter = "all", topicFilter = "all";
+  function renderDashboard() {
     document.getElementById("header-score").textContent = `Practice: ${masteredSet.size} / ${quizItems.length} Mastered`;
+    document.getElementById("topic-dashboard").innerHTML = topicsList.map(t => {
+      const idxs = quizItems.map((it, i) => it.sec === t ? i : -1).filter(i => i !== -1);
+      const done = idxs.filter(i => masteredSet.has(i)).length, pct = Math.round((done / idxs.length) * 100);
+      return `<div class="stat-card"><div class="stat-label">${t}</div><div class="stat-value">${done} / ${idxs.length} Mastered (${pct}%)</div><div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div></div>`;
+    }).join("");
   }
-  function parseMathVal(str) {
-    const s = String(str).trim().replace(/\s+/g, "");
-    if (!s) return NaN;
-    if (/^[+-]?\d+\/[+-]?\d+$/.test(s)) {
-      const [num, den] = s.split("/").map(Number);
-      return den === 0 ? NaN : num / den;
-    }
-    const v = Number(s);
-    return Number.isFinite(v) ? v : NaN;
+  function applyQuizFilters() {
+    document.querySelectorAll(".quiz-card").forEach(c => {
+      c.style.display = ((tierFilter === "all" || c.dataset.tier === tierFilter) && (topicFilter === "all" || c.dataset.sec === topicFilter)) ? "block" : "none";
+    });
   }
-
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
   function renderQuiz() {
     const container = document.getElementById("quiz-container");
     container.innerHTML = quizItems.map((item, qi) => {
-      const hidden = currentFilter !== "all" && item.sec !== currentFilter ? 'style="display:none;"' : "";
+      const tCls = item.tier === "L1" ? "pill-l1" : (item.tier === "L2" ? "pill-l2" : "pill-l3");
+      const tLbl = item.tier === "L1" ? "L1 Concept" : (item.tier === "L2" ? "L2 Exam Checkpoint" : "L3 Honors Challenge");
       if (item.type === "mcq") {
-        return `
-          <div class="quiz-card" id="qcard-${qi}" data-sec="${item.sec}" ${hidden}>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="pill">${item.sec} &nbsp;&bull;&nbsp; Q${qi + 1} of ${quizItems.length}</span>
-              <button class="btn" data-hint="${qi}">Need a Hint?</button>
-            </div>
-            <div class="quiz-q math">${item.q}</div>
-            <div id="qhint-${qi}" class="callout callout-warn" style="display:none; margin-bottom:10px;">
-              <strong>Hint:</strong> ${item.hint}
-            </div>
-            <div>
-              ${item.options.map((opt, oi) => `
-                <button class="quiz-opt" data-qi="${qi}" data-oi="${oi}">
-                  <strong>${String.fromCharCode(65 + oi)}.</strong> <span class="math">${opt.text}</span>
-                </button>`).join("")}
-            </div>
-            <div class="quiz-feedback" id="qfb-${qi}"></div>
-          </div>`;
-      }
-      return `
-        <div class="quiz-card" id="qcard-${qi}" data-sec="${item.sec}" ${hidden}>
+        return `<div class="quiz-card" id="qcard-${qi}" data-tier="${item.tier}" data-sec="${item.sec}">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="pill">${item.sec} &nbsp;&bull;&nbsp; Q${qi + 1} of ${quizItems.length} (Active Recall)</span>
+            <div><span class="pill ${tCls}">${tLbl}</span> <span class="pill">${escHtml(item.sec)} &bull; Q${qi + 1}</span></div>
             <button class="btn" data-hint="${qi}">Need a Hint?</button>
           </div>
-          <div class="quiz-q math">${item.q}</div>
-          <div id="qhint-${qi}" class="callout callout-warn" style="display:none; margin-bottom:10px;">
-            <strong>Hint:</strong> ${item.hint}
-          </div>
-          <div class="drill-row">
-            ${item.fields.map(f => `
-              <div class="drill-field">
-                <label for="${item.id}-${f.key}">${f.label}</label>
-                <input class="drill-input" id="${item.id}-${f.key}" type="text" inputmode="decimal" placeholder="?" />
-              </div>`).join("")}
-            <button class="btn btn-primary" data-check-drill="${qi}">Check Answer</button>
-            <button class="btn" data-sol-drill="${qi}">Show Worked Solution</button>
-          </div>
+          <div class="quiz-q math">${escHtml(item.q)}</div>
+          <div id="qhint-${qi}" class="callout callout-warn" style="display:none;"><strong>Hint:</strong> ${escHtml(item.hint)}</div>
+          <div>${item.options.map((opt, oi) => `<button class="quiz-opt" data-qi="${qi}" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> <span class="math">${escHtml(opt.text)}</span></button>`).join("")}</div>
           <div class="quiz-feedback" id="qfb-${qi}"></div>
-          <div class="callout" id="qsol-${qi}" style="display:none;">${item.solutionHtml}</div>
         </div>`;
+      }
+      return `<div class="quiz-card" id="qcard-${qi}" data-tier="${item.tier}" data-sec="${item.sec}">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div><span class="pill ${tCls}">${tLbl}</span> <span class="pill">${escHtml(item.sec)} &bull; Q${qi + 1}</span></div>
+          <div class="btn-row" style="margin-bottom:0;"><button class="btn" data-h1="${qi}">Hint 1 (Strategy)</button><button class="btn" data-h2="${qi}">Hint 2 (Algebra)</button></div>
+        </div>
+        <div class="quiz-q math">${escHtml(item.q)}</div>
+        <div id="qh1-${qi}" class="callout callout-warn" style="display:none;"><strong>Strategy Hint:</strong> ${escHtml(item.hint1)}</div>
+        <div id="qh2-${qi}" class="callout callout-warn" style="display:none;"><strong>Algebra Setup:</strong> ${escHtml(item.hint2)}</div>
+        <div class="drill-row">
+          ${item.fields.map(f => `<div class="drill-field"><label for="${item.id}-${f.key}">${escHtml(f.label)}</label><input class="drill-input" id="${item.id}-${f.key}" placeholder="?" /></div>`).join("")}
+          <button class="btn btn-primary" data-check-drill="${qi}">Check Answer</button>
+          <button class="btn" data-sol-drill="${qi}">Show Full Unskipped Solution</button>
+        </div>
+        <div class="quiz-feedback" id="qfb-${qi}"></div>
+        <div class="callout" id="qsol-${qi}" style="display:none;"><strong>Full Unskipped Solution:</strong><br />${item.sol}</div>
+      </div>`;
     }).join("");
 
-    container.querySelectorAll("[data-hint]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const el = document.getElementById("qhint-" + btn.dataset.hint);
-        el.style.display = el.style.display === "none" ? "block" : "none";
-      });
-    });
+    container.querySelectorAll("[data-hint]").forEach(b => b.addEventListener("click", () => { const el = document.getElementById("qhint-" + b.dataset.hint); el.style.display = el.style.display === "none" ? "block" : "none"; }));
+    container.querySelectorAll("[data-h1]").forEach(b => b.addEventListener("click", () => { const el = document.getElementById("qh1-" + b.dataset.h1); el.style.display = el.style.display === "none" ? "block" : "none"; }));
+    container.querySelectorAll("[data-h2]").forEach(b => b.addEventListener("click", () => { const el = document.getElementById("qh2-" + b.dataset.h2); el.style.display = el.style.display === "none" ? "block" : "none"; }));
+    container.querySelectorAll("[data-sol-drill]").forEach(b => b.addEventListener("click", () => { const el = document.getElementById("qsol-" + b.dataset.solDrill); el.style.display = el.style.display === "none" ? "block" : "none"; }));
 
-    container.querySelectorAll(".quiz-opt").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const qi = parseInt(btn.dataset.qi, 10);
-        const oi = parseInt(btn.dataset.oi, 10);
-        const opt = quizItems[qi].options[oi];
-        const card = document.getElementById("qcard-" + qi);
-        card.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("correct", "wrong"));
-        btn.classList.add(opt.correct ? "correct" : "wrong");
+    container.querySelectorAll(".quiz-opt").forEach(btn => btn.addEventListener("click", () => {
+      const qi = parseInt(btn.dataset.qi, 10), oi = parseInt(btn.dataset.oi, 10), opt = quizItems[qi].options[oi];
+      document.getElementById("qcard-" + qi).querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("correct", "wrong"));
+      btn.classList.add(opt.correct ? "correct" : "wrong");
+      const fb = document.getElementById("qfb-" + qi); fb.style.display = "block";
+      fb.className = "quiz-feedback " + (opt.correct ? "callout callout-success" : "callout callout-error");
+      fb.innerHTML = (opt.correct ? "<strong>Mastered!</strong> " : "<strong>Check again:</strong> ") + escHtml(opt.fb);
+      if (opt.correct) { masteredSet.add(qi); renderDashboard(); }
+    }));
 
-        const fb = document.getElementById("qfb-" + qi);
-        fb.style.display = "block";
-        fb.className = "quiz-feedback " + (opt.correct ? "callout callout-success" : "callout callout-error");
-        fb.innerHTML = (opt.correct ? "<strong>Correct!</strong> " : "<strong>Not quite &mdash; check why:</strong> ") + opt.fb;
-
-        if (opt.correct) {
-          masteredSet.add(qi);
-          updateScore();
+    container.querySelectorAll("[data-check-drill]").forEach(btn => btn.addEventListener("click", () => {
+      const qi = parseInt(btn.dataset.checkDrill, 10), item = quizItems[qi], fb = document.getElementById("qfb-" + qi);
+      fb.style.display = "block";
+      let ok = true; const notes = [];
+      if (item.orderIndependent) {
+        const vals = item.fields.map(f => parseMathVal(document.getElementById(`${item.id}-${f.key}`).value));
+        const exp = [...item.expectedSet].sort((a, b) => a - b);
+        if (vals.some(Number.isNaN)) { ok = false; notes.push("Please enter all values (fractions like 1/2 allowed)."); }
+        else {
+          const got = [...vals].sort((a, b) => a - b);
+          if (got.every((v, i) => Math.abs(v - exp[i]) < 0.015)) notes.push("All zeros matched ✓");
+          else { ok = false; notes.push("At least one zero is incorrect — open Hint 2 to check."); }
         }
-      });
-    });
-
-    container.querySelectorAll("[data-check-drill]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const qi = parseInt(btn.dataset.checkDrill, 10);
-        const item = quizItems[qi];
-        const fb = document.getElementById("qfb-" + qi);
-        fb.style.display = "block";
-
-        let allOk = true;
-        const notes = [];
-        if (item.orderIndependent) {
-          const vals = item.fields.map(f => parseMathVal(document.getElementById(`${item.id}-${f.key}`).value));
-          const target = [...item.fields[0].expectedSet].sort((a, b) => a - b);
-          if (vals.some(Number.isNaN)) {
-            allOk = false;
-            notes.push("Please enter both numbers.");
-          } else {
-            const sortedVals = [...vals].sort((a, b) => a - b);
-            if (Math.abs(sortedVals[0] - target[0]) < 0.015 && Math.abs(sortedVals[1] - target[1]) < 0.015) {
-              notes.push("Both remaining zeros ✓");
-            } else {
-              allOk = false;
-              notes.push("Check your chained quadratic x² − 2x − 3 = 0 roots.");
-            }
-          }
-        } else {
-          item.fields.forEach(f => {
-            const inp = document.getElementById(`${item.id}-${f.key}`);
-            const val = parseMathVal(inp.value);
-            if (Number.isNaN(val)) {
-              allOk = false;
-              notes.push(`${f.label}: please enter a number.`);
-            } else if (Math.abs(val - f.expected) < 0.015) {
-              notes.push(`${f.label} ✓`);
-            } else {
-              allOk = false;
-              notes.push(`${f.label}: not ${inp.value.trim()} — re-check your algebra or open Hint.`);
-            }
-          });
-        }
-
-        fb.className = "quiz-feedback " + (allOk ? "callout callout-success" : "callout callout-error");
-        fb.innerHTML = (allOk ? "<strong>Mastered!</strong> " : "<strong>Check again:</strong> ") + notes.join(" &nbsp;|&nbsp; ");
-        if (allOk) {
-          masteredSet.add(qi);
-          updateScore();
-        }
-      });
-    });
-
-    container.querySelectorAll("[data-sol-drill]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const el = document.getElementById("qsol-" + btn.dataset.solDrill);
-        el.style.display = el.style.display === "none" ? "block" : "none";
-      });
-    });
+      } else {
+        item.fields.forEach(f => {
+          const inp = document.getElementById(`${item.id}-${f.key}`), v = parseMathVal(inp.value);
+          if (Number.isNaN(v)) { ok = false; notes.push(`${f.label}: enter a number`); }
+          else if (Math.abs(v - f.expected) < 0.015) notes.push(`${f.label} ✓`);
+          else { ok = false; notes.push(`${f.label}: not ${inp.value.trim()}`); }
+        });
+      }
+      fb.className = "quiz-feedback " + (ok ? "callout callout-success" : "callout callout-error");
+      fb.innerHTML = (ok ? "<strong>Mastered!</strong> " : "<strong>Re-check checkpoints:</strong> ") + notes.join(" &nbsp;|&nbsp; ");
+      if (ok) { masteredSet.add(qi); renderDashboard(); }
+    }));
+    applyQuizFilters();
   }
 
-  document.querySelectorAll("#quiz-filters .btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#quiz-filters .btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentFilter = btn.dataset.filter;
-      document.querySelectorAll(".quiz-card").forEach(card => {
-        card.style.display = (currentFilter === "all" || card.dataset.sec === currentFilter) ? "block" : "none";
-      });
-    });
-  });
+  document.querySelectorAll("#tier-filters .btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#tier-filters .btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); tierFilter = b.dataset.tier; applyQuizFilters(); }));
+  document.querySelectorAll("#topic-filters .btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#topic-filters .btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); topicFilter = b.dataset.topic; applyQuizFilters(); }));
+  document.getElementById("btn-reset-quiz").addEventListener("click", () => { masteredSet.clear(); renderDashboard(); renderQuiz(); });
 
-  document.getElementById("btn-reset-quiz").addEventListener("click", () => {
-    masteredSet.clear();
-    updateScore();
-    renderQuiz();
-  });
-  renderQuiz();
-
+  renderDashboard(); renderQuiz();
   window.addEventListener("resize", () => requestAnimationFrame(draw1A));
-  if (window.matchMedia) {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    if (mq.addEventListener) mq.addEventListener("change", () => requestAnimationFrame(draw1A));
-  }
+  if (window.matchMedia) { const mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", () => requestAnimationFrame(draw1A)); }
   requestAnimationFrame(draw1A);
 })();
 </script>

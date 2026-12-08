@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Unit 4 Algebra 2 — Rational Functions &amp; Equations (Exam Prep)</title>
+<title>Unit 4 Algebra 2 — Rational Functions &amp; Equations (Tutor Edition)</title>
 <style>
   :root {
     --background: #f6f8fb;
@@ -47,524 +47,220 @@
   }
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--background);
-    color: var(--foreground);
+    margin: 0; padding: 0; background: var(--background); color: var(--foreground);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+    font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased;
   }
-
-  .app-shell {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 20px 18px 56px;
-  }
+  .app-shell { max-width: 1120px; margin: 0 auto; padding: 20px 18px 56px; }
 
   .hero {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px 24px;
-    margin-bottom: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px 24px; margin-bottom: 18px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 16px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
-  .hero-title {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    color: var(--foreground);
-  }
-  .hero-sub {
-    margin: 4px 0 0;
-    font-size: 13.5px;
-    color: var(--muted-foreground);
-  }
-  .hero-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
+  .hero-title { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.015em; }
+  .hero-sub { margin: 4px 0 0; font-size: 13.5px; color: var(--muted-foreground); }
+  .hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    background: var(--secondary);
-    color: var(--secondary-foreground);
-    border: 1px solid var(--border);
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+    border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--secondary); color: var(--secondary-foreground); border: 1px solid var(--border);
   }
-  .pill-score {
-    background: rgba(16, 185, 129, 0.14);
-    color: var(--success);
-    border-color: rgba(16, 185, 129, 0.35);
-  }
+  .pill-score { background: rgba(16, 185, 129, 0.14); color: var(--success); border-color: rgba(16, 185, 129, 0.35); }
+  .pill-l1 { background: rgba(37, 99, 235, 0.12); color: var(--primary); border-color: rgba(37, 99, 235, 0.3); }
+  .pill-l2 { background: rgba(217, 119, 6, 0.14); color: var(--warning); border-color: rgba(217, 119, 6, 0.35); }
+  .pill-l3 { background: rgba(124, 58, 237, 0.14); color: var(--purple); border-color: rgba(124, 58, 237, 0.35); }
 
-  .tab-bar {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 20px;
-    border-bottom: 1px solid var(--border);
-    scrollbar-width: thin;
-  }
-  @media (min-width: 820px) {
-    .tab-bar { flex-wrap: wrap; overflow-x: visible; }
-  }
+  .tab-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 20px; border-bottom: 1px solid var(--border); scrollbar-width: thin; }
+  @media (min-width: 820px) { .tab-bar { flex-wrap: wrap; overflow-x: visible; } }
   .tab-btn {
-    appearance: none;
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--muted-foreground);
-    font-size: 13.5px;
-    font-weight: 600;
-    padding: 9px 15px;
-    border-radius: 10px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.15s ease;
+    appearance: none; border: 1px solid transparent; background: transparent;
+    color: var(--muted-foreground); font-size: 13.5px; font-weight: 600;
+    padding: 9px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
   }
-  .tab-btn:hover {
-    background: var(--card);
-    color: var(--foreground);
-    border-color: var(--border);
-  }
-  .tab-btn.active {
-    background: var(--primary);
-    color: var(--primary-foreground);
-    border-color: var(--primary);
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
-  }
+  .tab-btn:hover { background: var(--card); color: var(--foreground); border-color: var(--border); }
+  .tab-btn.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22); }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 22px;
-    margin-bottom: 18px;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
-  }
-  .card h2 {
-    margin: 0 0 6px;
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--foreground);
-  }
-  .card h3 {
-    margin: 0 0 8px;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--foreground);
-  }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03); }
+  .card h2 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
   .muted { color: var(--muted-foreground); }
   .small { font-size: 12.5px; }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  @media (min-width: 820px) {
-    .grid-2 { grid-template-columns: 1.25fr 1fr; }
-    .grid-2-eq { grid-template-columns: 1fr 1fr; }
-  }
-  .grid-4 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 10px;
-  }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 820px) { .grid-2 { grid-template-columns: 1.25fr 1fr; } .grid-2-eq { grid-template-columns: 1fr 1fr; } }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 
-  .math {
-    font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
-    font-size: 1.07em;
-    letter-spacing: 0.01em;
-  }
-  .frac {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    vertical-align: middle;
-    margin: 0 2px;
-    font-size: 0.9em;
-    line-height: 1.1;
-  }
-  .frac > span:first-child {
-    border-bottom: 1.4px solid currentColor;
-    padding: 0 3px 1px;
-  }
-  .frac > span:last-child { padding: 1px 3px 0; }
-
+  .math { font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif; font-size: 1.07em; letter-spacing: 0.01em; }
   .control-group { margin-bottom: 10px; }
-  .control-label {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 5px;
-  }
-  .mono-val {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--foreground);
-  }
-  input[type="range"] {
-    width: 100%;
-    accent-color: var(--primary);
-    cursor: pointer;
-    height: 6px;
-  }
-  .btn-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
+  .control-label { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  .mono-val { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--foreground); }
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; height: 6px; }
+  .check-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+  .check-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .btn {
-    appearance: none;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--foreground);
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 7px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.14s ease;
+    appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--foreground); font-size: 12.5px; font-weight: 600; padding: 7px 12px;
+    border-radius: 8px; cursor: pointer; transition: all 0.14s ease;
   }
-  .btn:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-  }
-  .btn.active, .btn-primary {
-    background: var(--primary);
-    color: var(--primary-foreground);
-    border-color: var(--primary);
-  }
-  .btn-primary:hover {
-    opacity: 0.92;
-    color: var(--primary-foreground);
-  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn.active, .btn-primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .btn-primary:hover { opacity: 0.92; color: var(--primary-foreground); }
 
-  .canvas-box {
-    position: relative;
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--canvas-bg);
-  }
-  canvas {
-    display: block;
-    width: 100%;
-    height: 360px;
-  }
-  @media (max-width: 600px) {
-    canvas { height: 280px; }
-  }
+  .canvas-box { position: relative; width: 100%; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--canvas-bg); }
+  canvas { display: block; width: 100%; height: 350px; }
+  @media (max-width: 600px) { canvas { height: 270px; } }
 
-  .callout {
-    border-left: 4px solid var(--primary);
-    background: rgba(37, 99, 235, 0.07);
-    padding: 12px 14px;
-    border-radius: 0 10px 10px 0;
-    margin: 12px 0;
-    font-size: 13.5px;
-  }
-  .callout-warn {
-    border-left-color: var(--warning);
-    background: rgba(245, 158, 11, 0.1);
-  }
-  .callout-success {
-    border-left-color: var(--success);
-    background: rgba(16, 185, 129, 0.1);
-  }
-  .callout-error {
-    border-left-color: var(--error);
-    background: rgba(220, 38, 38, 0.09);
-  }
+  .callout { border-left: 4px solid var(--primary); background: rgba(37, 99, 235, 0.07); padding: 12px 14px; border-radius: 0 10px 10px 0; margin: 12px 0; font-size: 13.5px; }
+  .callout-warn { border-left-color: var(--warning); background: rgba(245, 158, 11, 0.1); }
+  .callout-success { border-left-color: var(--success); background: rgba(16, 185, 129, 0.1); }
+  .callout-error { border-left-color: var(--error); background: rgba(220, 38, 38, 0.09); }
 
-  .stat-card {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    background: var(--surface);
-  }
-  .stat-label {
-    font-size: 12px;
-    color: var(--muted-foreground);
-    margin-bottom: 2px;
-  }
-  .stat-value {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--foreground);
-  }
+  .stat-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+  .stat-label { font-size: 12px; color: var(--muted-foreground); margin-bottom: 2px; }
+  .stat-value { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 700; color: var(--foreground); }
+  .prog-track { width: 100%; height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 6px; }
+  .prog-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.25s ease; }
 
-  .step-box {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    background: var(--surface);
-  }
-  .step-badge {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-    margin-right: 6px;
-    background: var(--primary);
-    color: var(--primary-foreground);
-  }
+  .step-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: var(--surface); }
+  .step-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-right: 6px; background: var(--primary); color: var(--primary-foreground); }
+
+  .coach-step { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: var(--surface); transition: opacity 0.2s; }
+  .coach-step.locked { opacity: 0.52; pointer-events: none; }
+  .coach-step.passed { border-color: var(--success); }
+  .coach-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .coach-fb { display: none; margin-top: 10px; }
 
   .table-wrap { overflow-x: auto; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-  th, td {
-    text-align: left;
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  th {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted-foreground);
-    background: var(--surface);
-  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-foreground); background: var(--surface); }
 
-  .quiz-card {
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
-    background: var(--card);
-  }
-  .quiz-q {
-    font-size: 15px;
-    font-weight: 600;
-    margin: 8px 0 12px;
-  }
-  .quiz-opt {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 10px 14px;
-    margin-bottom: 8px;
-    border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--foreground);
-    font-size: 13.5px;
-    cursor: pointer;
-    transition: all 0.14s ease;
-  }
+  .quiz-card { border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; background: var(--card); }
+  .quiz-q { font-size: 15px; font-weight: 600; margin: 8px 0 12px; }
+  .quiz-opt { display: block; width: 100%; text-align: left; padding: 10px 14px; margin-bottom: 8px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--foreground); font-size: 13.5px; cursor: pointer; transition: all 0.14s ease; }
   .quiz-opt:hover { border-color: var(--primary); }
-  .quiz-opt.correct {
-    border-color: var(--success);
-    background: rgba(16, 185, 129, 0.14);
-    font-weight: 600;
-  }
-  .quiz-opt.wrong {
-    border-color: var(--error);
-    background: rgba(220, 38, 38, 0.11);
-  }
-  .quiz-feedback {
-    margin-top: 10px;
-    padding: 10px 13px;
-    border-radius: 10px;
-    font-size: 13px;
-    display: none;
-  }
-  .drill-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: flex-end;
-    margin: 10px 0 12px;
-  }
-  .drill-field {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .drill-field label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted-foreground);
-  }
-  .drill-input {
-    width: 130px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--foreground);
-    font-size: 16px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-  .drill-input:focus {
-    outline: 2px solid var(--primary);
-    border-color: var(--primary);
-  }
+  .quiz-opt.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.14); font-weight: 600; }
+  .quiz-opt.wrong { border-color: var(--error); background: rgba(220, 38, 38, 0.11); }
+  .quiz-feedback { margin-top: 10px; padding: 10px 13px; border-radius: 10px; font-size: 13px; display: none; }
 
-  a.ext-link {
-    color: var(--link);
-    text-decoration: none;
-    font-weight: 600;
-  }
+  .drill-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 10px 0 12px; }
+  .drill-field { display: flex; flex-direction: column; gap: 4px; }
+  .drill-field label { font-size: 12px; font-weight: 600; color: var(--muted-foreground); }
+  .drill-input { width: 125px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--foreground); font-size: 16px; font-family: ui-monospace, monospace; }
+  .drill-input:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+
+  a.ext-link { color: var(--link); text-decoration: none; font-weight: 600; }
   a.ext-link:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <div class="app-shell">
 
-  <!-- HEADER -->
   <header class="hero">
     <div>
       <div style="margin-bottom:6px;"><a class="ext-link" href="../../index.html" style="font-size:13px;">&larr; Back to Study Hub</a></div>
       <h1 class="hero-title">Unit 4 Algebra 2 — Rational Functions &amp; Equations (Exam Prep)</h1>
-      <p class="hero-sub">Aligned to <strong>2025 SC CCR Algebra 2 with Probability (A2P.PAFR.2.1&ndash;2.3, A2P.PAFR.4.1)</strong> &bull; Exam Prep Lab</p>
+      <p class="hero-sub"><strong>3-Layer Tutor Edition</strong> &bull; 2025 SC CCR Algebra 2 with Probability (<span class="math">A2P.PAFR.2.1&ndash;2.3, A2P.PAFR.4.1</span>)</p>
     </div>
     <div class="hero-badges">
       <span class="pill">SC CCR: A2P.PAFR.2 &amp; 4</span>
-      <span class="pill pill-score" id="header-score">Practice: 0 / 12 Mastered</span>
+      <span class="pill pill-score" id="header-score">Practice: 0 / 15 Mastered</span>
     </div>
   </header>
 
-  <!-- TABS -->
   <nav class="tab-bar" role="tablist" aria-label="Unit 4 Sections">
-    <button class="tab-btn active" data-tab="tab-u4-1">1. Holes, Asymptotes &amp; Graphs</button>
-    <button class="tab-btn" data-tab="tab-u4-2">2. Rational Operations (A2P.PAFR.2.2)</button>
-    <button class="tab-btn" data-tab="tab-u4-3">3. Equations &amp; Extraneous Trap (A2P.PAFR.2.3)</button>
-    <button class="tab-btn" data-tab="tab-u4-quiz">4. Exam Practice (12 Questions)</button>
+    <button class="tab-btn active" data-tab="tab-u4-why">1. Visual "Why", Sign Charts &amp; Graphs</button>
+    <button class="tab-btn" data-tab="tab-u4-ops">2. Operations, Complex Fractions &amp; Word Tables</button>
+    <button class="tab-btn" data-tab="tab-u4-coach">3. Guided Step-by-Step Coaches</button>
+    <button class="tab-btn" data-tab="tab-u4-quiz">4. Tiered Exam Practice (15 Questions)</button>
     <button class="tab-btn" data-tab="tab-u4-guide">5. Exam Checklist &amp; Sources</button>
   </nav>
 
   <!-- ===================================================================== -->
-  <!-- TAB 1: HOLES, ASYMPTOTES, TRANSFORMATIONS & GRAPHING                  -->
+  <!-- TAB 1: VISUAL WHY, NUMERICAL ZOOM, HUGE-X & SIGN CHARTS               -->
   <!-- ===================================================================== -->
-  <section id="tab-u4-1" class="tab-panel active">
+  <section id="tab-u4-why" class="tab-panel active">
 
+    <!-- Lab 1A: Zoom Into the Break -->
     <div class="card">
-      <h2>Lab 1A: Rational Function &amp; Discontinuity Explorer (<span class="math">A2P.PAFR.2.1 &amp; 4.1</span>)</h2>
+      <h2>Lab 1A: Why Does <span class="math">0/0</span> Make a Hole While <span class="math">nonzero/0</span> Makes a Vertical Asymptote?</h2>
       <p class="muted">
-        <strong>Core Intuition:</strong> Always <strong>factor top and bottom BEFORE canceling!</strong>
-        Every zero of the <em>original</em> denominator leaves a break in the domain: common canceled factors create <strong>open-circle Holes</strong>, while surviving denominator factors create <strong>Vertical Asymptotes</strong>.
+        Look at <span class="math">f(x) = (x<sup>2</sup> &minus; 4) / (x<sup>2</sup> &minus; x &minus; 6) = [(x + 2)(x &minus; 2)] / [(x + 2)(x &minus; 3)]</span>.
+        Click the zoom distance <span class="math">&delta;</span> to plug numbers right next to both breaks (<span class="math">x = &minus;2</span> vs <span class="math">x = 3</span>):
       </p>
+      <div class="btn-row" id="u4-zoom-btns">
+        <button class="btn active" data-d="1">&delta; = 1</button>
+        <button class="btn" data-d="0.1">&delta; = 0.1</button>
+        <button class="btn" data-d="0.01">&delta; = 0.01</button>
+        <button class="btn" data-d="0.001">&delta; = 0.001</button>
+      </div>
+      <div class="grid-2 grid-2-eq" id="u4-zoom-out"></div>
+    </div>
 
+    <!-- Lab 1B: Huge x End Behavior -->
+    <div class="card">
+      <h2>Lab 1B: "Plug In Huge <span class="math">x</span>" &mdash; Why Degree Rules Control Horizontal Asymptotes</h2>
+      <p class="muted">When <span class="math">x</span> grows to <span class="math">10,000</span>, lower-degree terms (<span class="math">1/x, 1/x<sup>2</sup></span>) shrink toward zero, leaving only the leading ratio!</p>
+      <div class="btn-row" id="u4-end-presets">
+        <button class="btn active" data-ep="bot">Bottom-Heavy: (x + 1) / (x&sup2; &minus; 4)</button>
+        <button class="btn" data-ep="same">Same Degree: (3x&sup2; + 5x &minus; 1) / (6x&sup2; &minus; 4)</button>
+        <button class="btn" data-ep="top">Top-Heavy Slant: (x&sup2; &minus; x &minus; 2) / (x &minus; 3)</button>
+      </div>
+      <div class="btn-row" id="u4-end-x">
+        <button class="btn active" data-x="10">Test x = 10</button>
+        <button class="btn" data-x="100">Test x = 100</button>
+        <button class="btn" data-x="1000">Test x = 1,000</button>
+        <button class="btn" data-x="10000">Test x = 10,000</button>
+      </div>
+      <div class="step-box" id="u4-end-out" style="margin-bottom:0;"></div>
+    </div>
+
+    <!-- Lab 1C: Rational Graph Explorer + Hand-Sketch Sign Chart Mode -->
+    <div class="card">
+      <h2>Lab 1C: Rational Graph Explorer &amp; Hand-Sketch Sign Chart Trainer</h2>
+      <p class="muted">
+        Explore all discontinuities visually, OR toggle <strong>Sign-Chart Hand-Sketch Mode</strong> on Presets 1 &amp; 2 to predict where the graph is above/below the x-axis before revealing the curve!
+      </p>
       <div class="btn-row" id="u4-rat-presets">
-        <button class="btn active" data-rp="0">1. Hole + VA + HA: (x&sup2;&minus;4)/(x&sup2;&minus;x&minus;6)</button>
-        <button class="btn" data-rp="1">2. Bottom-Heavy (HA y=0): (x+1)/(x&sup2;&minus;4)</button>
+        <button class="btn active" data-rp="0">1. Hole+VA+HA: (x&sup2;&minus;4)/(x&sup2;&minus;x&minus;6)</button>
+        <button class="btn" data-rp="1">2. Bottom-Heavy: (x+1)/(x&sup2;&minus;4)</button>
         <button class="btn" data-rp="2">3. Same Degree: (2x&sup2;&minus;2)/(x&sup2;&minus;9)</button>
         <button class="btn" data-rp="3">4. Hole Only: (x&sup2;&minus;9)/(x&minus;3)</button>
-        <button class="btn" data-rp="4">5. Honors Slant: (x&sup2;&minus;x&minus;2)/(x&minus;3)</button>
+        <button class="btn" data-rp="4">5. Slant: (x&sup2;&minus;x&minus;2)/(x&minus;3)</button>
         <button class="btn" data-rp="5">6. Transform: a/(x&minus;h) + k</button>
       </div>
 
+      <label class="check-row" id="u4-sign-toggle-wrap">
+        <input type="checkbox" id="chk-u4-signmode" />
+        <span>Practice Hand-Sketching: Hide curve &amp; predict Sign Chart intervals first!</span>
+      </label>
+
+      <div id="u4-sign-box" class="step-box" style="display:none;"></div>
+
       <div class="grid-2">
-        <div class="canvas-box">
-          <canvas id="canvas-u4-rat"></canvas>
-        </div>
+        <div class="canvas-box"><canvas id="canvas-u4-rat"></canvas></div>
         <div>
           <div id="u4-trans-controls" style="display:none; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface); margin-bottom:10px;">
-            <div class="control-group">
-              <div class="control-label"><span>Scale <span class="math">a</span></span><span class="mono-val" id="val-u4-a">a = 2</span></div>
-              <input type="range" id="sl-u4-a" min="-4" max="4" step="0.5" value="2" />
-            </div>
-            <div class="control-group">
-              <div class="control-label"><span>Horizontal Shift <span class="math">h</span> (VA <span class="math">x = h</span>)</span><span class="mono-val" id="val-u4-h">h = 1</span></div>
-              <input type="range" id="sl-u4-h" min="-4" max="4" step="0.5" value="1" />
-            </div>
-            <div class="control-group" style="margin-bottom:0;">
-              <div class="control-label"><span>Vertical Shift <span class="math">k</span> (HA <span class="math">y = k</span>)</span><span class="mono-val" id="val-u4-k">k = 2</span></div>
-              <input type="range" id="sl-u4-k" min="-4" max="4" step="0.5" value="2" />
-            </div>
+            <div class="control-group"><div class="control-label"><span>Scale <span class="math">a</span></span><span class="mono-val" id="val-u4-a">a = 2</span></div><input type="range" id="sl-u4-a" min="-4" max="4" step="0.5" value="2" /></div>
+            <div class="control-group"><div class="control-label"><span>Horizontal Shift <span class="math">h</span> (VA)</span><span class="mono-val" id="val-u4-h">h = 1</span></div><input type="range" id="sl-u4-h" min="-4" max="4" step="0.5" value="1" /></div>
+            <div class="control-group" style="margin-bottom:0;"><div class="control-label"><span>Vertical Shift <span class="math">k</span> (HA)</span><span class="mono-val" id="val-u4-k">k = 2</span></div><input type="range" id="sl-u4-k" min="-4" max="4" step="0.5" value="2" /></div>
           </div>
 
-          <div class="stat-card" style="margin-bottom:8px;">
-            <div class="stat-label">Factored &amp; Simplified Function</div>
-            <div class="stat-value" id="stat-u4-fn" style="font-size:13px;"></div>
-          </div>
-
+          <div class="stat-card" style="margin-bottom:8px;"><div class="stat-label">Factored &amp; Simplified Function</div><div class="stat-value" id="stat-u4-fn"></div></div>
           <div class="grid-4" style="grid-template-columns:1fr 1fr; margin-bottom:8px;">
-            <div class="stat-card">
-              <div class="stat-label">Domain Restrictions (Original!)</div>
-              <div class="stat-value" id="stat-u4-dom" style="font-size:13px;"></div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">Holes (Removable)</div>
-              <div class="stat-value" id="stat-u4-hole" style="font-size:13px;"></div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">Vertical Asymptotes</div>
-              <div class="stat-value" id="stat-u4-va" style="font-size:13px;"></div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-label">Horizontal / Slant Asymptote</div>
-              <div class="stat-value" id="stat-u4-ha" style="font-size:13px;"></div>
-            </div>
+            <div class="stat-card"><div class="stat-label">Domain Restrictions</div><div class="stat-value" id="stat-u4-dom"></div></div>
+            <div class="stat-card"><div class="stat-label">Holes (Open Circle)</div><div class="stat-value" id="stat-u4-hole"></div></div>
+            <div class="stat-card"><div class="stat-label">Vertical Asymptotes</div><div class="stat-value" id="stat-u4-va"></div></div>
+            <div class="stat-card"><div class="stat-label">HA / Slant</div><div class="stat-value" id="stat-u4-ha"></div></div>
           </div>
-
-          <div class="stat-card">
-            <div class="stat-label">Intercepts (<span class="math">x</span>-int from simplified numerator, <span class="math">y</span>-int <span class="math">= f(0)</span>)</div>
-            <div class="stat-value" id="stat-u4-int" style="font-size:13px;"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Core Rules: Holes vs. Vertical Asymptotes &amp; End Behavior Degree Test</h2>
-      <div class="grid-2 grid-2-eq">
-        <div class="step-box" style="margin-bottom:0;">
-          <h3>1. Domain &amp; Discontinuities</h3>
-          <ul style="margin:6px 0 0; padding-left:18px;">
-            <li><strong>Step 1:</strong> Factor numerator and denominator completely FIRST.</li>
-            <li><strong>Step 2 (Domain):</strong> Set the <strong>ORIGINAL denominator = 0</strong>. Exclude EVERY solution (both Holes AND Vertical Asymptotes!).</li>
-            <li><strong>Step 3 (Holes):</strong> If factor <span class="math">(x &minus; c)</span> cancels, there is a Hole at <span class="math">(c, f<sub>simplified</sub>(c))</span>.</li>
-            <li><strong>Step 4 (VA):</strong> Surviving factor <span class="math">(x &minus; a)</span> in the simplified denominator creates a Vertical Asymptote at <span class="math">x = a</span>.</li>
-          </ul>
-        </div>
-        <div class="step-box" style="margin-bottom:0;">
-          <h3>2. Horizontal Asymptote (<span class="math">deg(N) = n</span> vs <span class="math">deg(D) = m</span>)</h3>
-          <table>
-            <thead>
-              <tr><th>Degree Rule</th><th>Horizontal Asymptote</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Bottom-Heavy (<span class="math">n &lt; m</span>)</strong></td><td class="math"><strong>y = 0</strong></td></tr>
-              <tr><td><strong>Equal Degree (<span class="math">n = m</span>)</strong></td><td class="math"><strong>y = a<sub>n</sub> / b<sub>m</sub></strong> (leading coeff ratio)</td></tr>
-              <tr><td><strong>Top-Heavy (<span class="math">n &gt; m</span>)</strong></td><td>No HA (if <span class="math">n = m + 1</span>, Honors slant asymptote via division)</td></tr>
-            </tbody>
-          </table>
+          <div class="stat-card"><div class="stat-label">Intercepts</div><div class="stat-value" id="stat-u4-int"></div></div>
         </div>
       </div>
     </div>
@@ -572,83 +268,214 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- TAB 2: OPERATIONS ON RATIONAL EXPRESSIONS (A2P.PAFR.2.2)              -->
+  <!-- TAB 2: OPERATIONS, COMPLEX FRACTIONS & WORD-PROBLEM TABLE BUILDERS    -->
   <!-- ===================================================================== -->
-  <section id="tab-u4-2" class="tab-panel">
-    <div class="card">
-      <h2>Lab 2A: Rational Operations Step-by-Step Studio (<span class="math">A2P.PAFR.2.2</span>)</h2>
-      <p class="muted">
-        <strong>Core Intuition:</strong> Rational expressions obey the exact same fraction rules as numbers &mdash; factor first before canceling in multiplication/division, and build a Least Common Denominator (LCD) before adding or subtracting!
-      </p>
+  <section id="tab-u4-ops" class="tab-panel">
 
+    <div class="card">
+      <h2>Lab 2A: Unskipped Operations Reference (Simplify, Divide, Add &amp; Subtract)</h2>
+      <p class="muted">Every factoring line and minus-sign distribution written out explicitly so no algebra step is hidden.</p>
       <div class="btn-row" id="u4-op-presets">
         <button class="btn active" data-op="0">1. Simplify &amp; Domain</button>
         <button class="btn" data-op="1">2. Divide (Keep-Change-Flip)</button>
-        <button class="btn" data-op="2">3. Add (Unlike Denominators)</button>
+        <button class="btn" data-op="2">3. Add Unlike Denominators</button>
         <button class="btn" data-op="3">4. Subtract (Sign Distribution Trap!)</button>
       </div>
-      <div class="btn-row">
-        <button class="btn" id="u4-op-prev">&larr; Prev Step</button>
-        <button class="btn btn-primary" id="u4-op-next">Next Step &rarr;</button>
-        <button class="btn" id="u4-op-all">Show All Steps</button>
-      </div>
-      <div id="u4-op-steps"></div>
-
-      <div class="callout callout-error" style="margin-bottom:0;">
-        <strong>Two High-Frequency Algebraic Traps:</strong><br />
-        1. <strong>Never cancel across <span class="math">+</span> or <span class="math">&minus;</span>!</strong> In <span class="math">(x + 3)/(x + 5)</span>, you CANNOT cancel the <span class="math">x</span>'s &mdash; only <em>multiplied factors</em> cancel.<br />
-        2. <strong>Distribute the subtraction sign across EVERY term of the second numerator:</strong> <span class="math">&minus;(x + 1) = &minus;x <strong>&minus; 1</strong></span>, never <span class="math">&minus;x + 1</span>!
-      </div>
+      <div id="u4-op-out"></div>
     </div>
-  </section>
 
-  <!-- ===================================================================== -->
-  <!-- TAB 3: SOLVING RATIONAL EQUATIONS & EXTRANEOUS SOLUTIONS (2.3)        -->
-  <!-- ===================================================================== -->
-  <section id="tab-u4-3" class="tab-panel">
     <div class="card">
-      <h2>Lab 3A: Clearing Denominators &amp; The Extraneous Solution Check (<span class="math">A2P.PAFR.2.3</span>)</h2>
+      <h2>Lab 2B: Honors Spotlight &mdash; Complex Fractions (2 Valid Methods)</h2>
       <p class="muted">
-        <strong>Mandatory 4-Step Protocol:</strong> (1) List ALL excluded values BEFORE clearing denominators, (2) Multiply every term by the LCD, (3) Solve the linear or quadratic equation, and (4) <strong>Reject any root that hits an excluded value</strong> (Extraneous Solution)!
+        Simplify <span class="math"><strong>[ 1/x + 2/(x &minus; 1) ] &nbsp;&divide;&nbsp; [ 3/x &minus; 1/(x &minus; 1) ]</strong></span>. Switch between the fast Super-LCD method and Combine-and-Flip:
       </p>
-
-      <div class="btn-row" id="u4-eq-presets">
-        <button class="btn active" data-eq="0">1. One Valid, One Extraneous</button>
-        <button class="btn" data-eq="1">2. All Extraneous &rarr; No Solution</button>
-        <button class="btn" data-eq="2">3. Two Valid Solutions</button>
-        <button class="btn" data-eq="3">4. Combined Work-Rate Model</button>
+      <div class="btn-row" id="u4-cf-btns">
+        <button class="btn active" data-cf="super">Method 1 (Recommended): Multiply Top &amp; Bottom by Super-LCD = x(x &minus; 1)</button>
+        <button class="btn" data-cf="flip">Method 2: Combine Top, Combine Bottom, then Keep-Change-Flip</button>
       </div>
-      <div class="btn-row">
-        <button class="btn" id="u4-eq-prev">&larr; Prev Step</button>
-        <button class="btn btn-primary" id="u4-eq-next">Next Step &rarr;</button>
-        <button class="btn" id="u4-eq-all">Show All Steps</button>
-      </div>
-      <div id="u4-eq-steps"></div>
-
-      <div class="callout callout-warn" style="margin-bottom:0;">
-        <strong>Why Extraneous Solutions Happen:</strong> Multiplying an equation by <span class="math">(x &minus; c)</span> is only reversible when <span class="math">x &ne; c</span>. If your algebra produces <span class="math">x = c</span>, plugging it back divides by zero &mdash; so it is NOT a solution to the original equation!
-      </div>
+      <div id="u4-cf-out"></div>
     </div>
+
+    <div class="card">
+      <h2>Lab 2C: Word-Problem Equation Table Builders (From English &rarr; Table &rarr; Equation)</h2>
+      <p class="muted">Build word-problem equations cleanly using structured tables instead of guessing formulas:</p>
+      <div class="btn-row" id="u4-wp-btns">
+        <button class="btn active" data-wp="work">1. Combined Work-Rate</button>
+        <button class="btn" data-wp="dist">2. River Current (D = R &middot; T)</button>
+        <button class="btn" data-wp="mix">3. Acid Solution Mixture (%)</button>
+      </div>
+      <div id="u4-wp-out"></div>
+    </div>
+
   </section>
 
   <!-- ===================================================================== -->
-  <!-- TAB 4: EXAM PRACTICE (9 MCQs + 3 ACTIVE-RECALL DRILLS)                -->
+  <!-- TAB 3: INTERACTIVE STEP-BY-STEP GUIDED COACHES (LAYER 2)              -->
   <!-- ===================================================================== -->
-  <section id="tab-u4-quiz" class="tab-panel">
+  <section id="tab-u4-coach" class="tab-panel">
+
+    <!-- Coach 1: Graphing & Sign Chart Coach -->
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
         <div>
-          <h2 style="margin-bottom:2px;">Exam Prep Practice (12 Questions)</h2>
-          <p class="muted small" style="margin:0;">Aligned to 2025 SC CCR <span class="math">A2P.PAFR.2.1&ndash;2.3</span> &amp; <span class="math">4.1</span>. Use Hints and check full feedback on every step.</p>
+          <h2 style="margin-bottom:2px;">Coach 1: Full Graphing &amp; Sign Chart Coach (<span class="math">f(x) = (x<sup>2</sup> &minus; 1) / (x<sup>2</sup> + x &minus; 2)</span>)</h2>
+          <p class="muted small" style="margin:0;">Factor first: <span class="math">[(x &minus; 1)(x + 1)] / [(x &minus; 1)(x + 2)]</span>. Lock in every feature step-by-step.</p>
+        </div>
+        <button class="btn" id="u4-c1-unlock">Unlock All Steps</button>
+      </div>
+
+      <div class="coach-step" id="u4-c1-s1">
+        <div class="coach-head"><span><span class="step-badge">Step 1</span> State ALL excluded x-values from the ORIGINAL denominator (any order):</span><button class="btn" data-show-math="u4-c1-m1">Show Step Math</button></div>
+        <div class="drill-row">
+          <div class="drill-field"><label>Excluded #1</label><input class="drill-input" id="u4-c1-d1" placeholder="?" /></div>
+          <div class="drill-field"><label>Excluded #2</label><input class="drill-input" id="u4-c1-d2" placeholder="?" /></div>
+          <button class="btn btn-primary" id="u4-c1-chk1">Check Step 1</button>
+        </div>
+        <div class="callout coach-fb" id="u4-c1-fb1"></div>
+        <div class="callout" id="u4-c1-m1" style="display:none;"><span class="math">(x &minus; 1)(x + 2) = 0</span> &rArr; <strong><span class="math">x &ne; 1</span> and <span class="math">x &ne; &minus;2</span></strong>.</div>
+      </div>
+
+      <div class="coach-step locked" id="u4-c1-s2">
+        <div class="coach-head"><span><span class="step-badge">Step 2</span> Cancel <span class="math">(x &minus; 1)</span> to locate the Hole <span class="math">(hx, hy)</span> and surviving Vertical Asymptote <span class="math">x = va</span>:</span><button class="btn" data-show-math="u4-c1-m2">Show Step Math</button></div>
+        <div class="drill-row">
+          <div class="drill-field"><label>Hole x-coord</label><input class="drill-input" id="u4-c1-hx" placeholder="?" /></div>
+          <div class="drill-field"><label>Hole y-coord (fraction)</label><input class="drill-input" id="u4-c1-hy" placeholder="e.g. 2/3" /></div>
+          <div class="drill-field"><label>VA x =</label><input class="drill-input" id="u4-c1-va" placeholder="?" /></div>
+          <button class="btn btn-primary" id="u4-c1-chk2">Check Step 2</button>
+        </div>
+        <div class="callout coach-fb" id="u4-c1-fb2"></div>
+        <div class="callout" id="u4-c1-m2" style="display:none;">Simplified <span class="math">(x + 1)/(x + 2)</span> at <span class="math">x = 1</span> gives Hole <strong>(1, 2/3)</strong>; denominator <span class="math">x + 2 = 0</span> gives VA <strong><span class="math">x = &minus;2</span></strong>.</div>
+      </div>
+
+      <div class="coach-step locked" id="u4-c1-s3">
+        <div class="coach-head"><span><span class="step-badge">Step 3</span> Find HA <span class="math">y = ?</span> and x-int <span class="math">x = ?</span>, then pick the Sign Chart of <span class="math">(x + 1)/(x + 2)</span> on each interval:</span><button class="btn" data-show-math="u4-c1-m3">Show Step Math</button></div>
+        <div class="drill-row">
+          <div class="drill-field"><label>HA y =</label><input class="drill-input" id="u4-c1-ha" placeholder="?" /></div>
+          <div class="drill-field"><label>x-intercept x =</label><input class="drill-input" id="u4-c1-xi" placeholder="?" /></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:10px;">
+          <div><strong><span class="math">x &lt; &minus;2</span>:</strong> <button class="btn" data-c1s="0" data-v="+">+</button> <button class="btn" data-c1s="0" data-v="-">&minus;</button></div>
+          <div><strong><span class="math">&minus;2 &lt; x &lt; &minus;1</span>:</strong> <button class="btn" data-c1s="1" data-v="+">+</button> <button class="btn" data-c1s="1" data-v="-">&minus;</button></div>
+          <div><strong><span class="math">x &gt; &minus;1</span>:</strong> <button class="btn" data-c1s="2" data-v="+">+</button> <button class="btn" data-c1s="2" data-v="-">&minus;</button></div>
+          <button class="btn btn-primary" id="u4-c1-chk3">Check Step 3</button>
+        </div>
+        <div class="callout coach-fb" id="u4-c1-fb3"></div>
+        <div class="callout" id="u4-c1-m3" style="display:none;">HA: <span class="math">y = 1/1 = 1</span>; x-int: <span class="math">x = &minus;1</span>. Signs: at <span class="math">&minus;3</span> &rarr; <span class="math">(&minus;)/(&minus;) = +</span>; at <span class="math">&minus;1.5</span> &rarr; <span class="math">(&minus;)/(+) = &minus;</span>; at <span class="math">0</span> &rarr; <span class="math">(+)/(+) = +</span>!</div>
+      </div>
+    </div>
+
+    <!-- Coach 2 & Coach 3 Side by Side or Stacked -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2 style="margin-bottom:2px;">Coach 2: Subtraction Sign Trap &amp; Complex Fraction Super-LCD</h2>
+          <p class="muted small" style="margin:0;">Part A subtracts <span class="math"><strong>3/(x &minus; 4) &minus; (x + 2)/(x<sup>2</sup> &minus; 16)</strong></span>; Part B clears <span class="math"><strong>(2/x + 1/3) / (4/x &minus; 2/3)</strong></span>.</p>
+        </div>
+        <button class="btn" id="u4-c2-unlock">Unlock All Steps</button>
+      </div>
+
+      <div class="coach-step" id="u4-c2-s1">
+        <div class="coach-head"><span><span class="step-badge">Part A &bull; Step 1</span> LCD is <span class="math">(x &minus; 4)(x + 4)</span>. Multiply <span class="math">3</span> by <span class="math">(x + k)</span>, then expand <span class="math">3(x + k) &minus; (x + 2) = Ax + B</span>:</span><button class="btn" data-show-math="u4-c2-m1">Show Step Math</button></div>
+        <div class="drill-row">
+          <div class="drill-field"><label>Missing k</label><input class="drill-input" id="u4-c2-k" placeholder="?" /></div>
+          <div class="drill-field"><label>Numerator A</label><input class="drill-input" id="u4-c2-A" placeholder="?" /></div>
+          <div class="drill-field"><label>Numerator B</label><input class="drill-input" id="u4-c2-B" placeholder="?" /></div>
+          <button class="btn btn-primary" id="u4-c2-chk1">Check Part A</button>
+        </div>
+        <div class="callout coach-fb" id="u4-c2-fb1"></div>
+        <div class="callout" id="u4-c2-m1" style="display:none;"><span class="math">3(x + 4) &minus; (x + 2) = 3x + 12 &minus; x &minus; 2 = <strong>2x + 10</strong></span> over <span class="math">(x &minus; 4)(x + 4)</span>.</div>
+      </div>
+
+      <div class="coach-step locked" id="u4-c2-s2">
+        <div class="coach-head"><span><span class="step-badge">Part B &bull; Complex Fraction</span> Multiply every term of <span class="math">(2/x + 1/3) / (4/x &minus; 2/3)</span> by Super-LCD <span class="math">3x</span> &rarr; <span class="math">(P + Qx) / (R + Sx)</span>, and check value at <span class="math">x = 2</span>:</span><button class="btn" data-show-math="u4-c2-m2">Show Step Math</button></div>
+        <div class="drill-row">
+          <div class="drill-field"><label>Top P</label><input class="drill-input" id="u4-c2-P" placeholder="?" /></div>
+          <div class="drill-field"><label>Top Q</label><input class="drill-input" id="u4-c2-Q" placeholder="?" /></div>
+          <div class="drill-field"><label>Bot R</label><input class="drill-input" id="u4-c2-R" placeholder="?" /></div>
+          <div class="drill-field"><label>Bot S</label><input class="drill-input" id="u4-c2-S" placeholder="?" /></div>
+          <div class="drill-field"><label>Value at x = 2</label><input class="drill-input" id="u4-c2-v2" placeholder="?" /></div>
+          <button class="btn btn-primary" id="u4-c2-chk2">Check Part B</button>
+        </div>
+        <div class="callout coach-fb" id="u4-c2-fb2"></div>
+        <div class="callout" id="u4-c2-m2" style="display:none;"><span class="math">[3x(2/x) + 3x(1/3)] / [3x(4/x) &minus; 3x(2/3)] = (6 + x) / (12 &minus; 2x)</span>. At <span class="math">x = 2</span>: <span class="math">8/8 = <strong>1</strong></span>.</div>
+      </div>
+    </div>
+
+    <!-- Coach 3: Rational Equation & Extraneous Classifier -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2 style="margin-bottom:2px;">Coach 3: Rational Equation &amp; Extraneous Solution Classifier</h2>
+          <p class="muted small" style="margin:0;">Solve <span class="math"><strong>x / (x &minus; 3) + 2 / (x + 1) = 12 / [(x &minus; 3)(x + 1)]</strong></span> cleanly from start to finish.</p>
+        </div>
+        <button class="btn" id="u4-c3-unlock">Unlock All Steps</button>
+      </div>
+
+      <div class="coach-step" id="u4-c3-s1">
+        <div class="coach-head"><span><span class="step-badge">Step 1 (Mandatory First!)</span> List BOTH excluded x-values before multiplying by LCD:</span><button class="btn" data-show-math="u4-c3-m1">Show Step Math</button></div>
+        <div class="drill-row">
+          <div class="drill-field"><label>Excluded #1</label><input class="drill-input" id="u4-c3-e1" placeholder="?" /></div>
+          <div class="drill-field"><label>Excluded #2</label><input class="drill-input" id="u4-c3-e2" placeholder="?" /></div>
+          <button class="btn btn-primary" id="u4-c3-chk1">Check Step 1</button>
+        </div>
+        <div class="callout coach-fb" id="u4-c3-fb1"></div>
+        <div class="callout" id="u4-c3-m1" style="display:none;"><span class="math">x &minus; 3 = 0 &rArr; <strong>3</strong></span> and <span class="math">x + 1 = 0 &rArr; <strong>&minus;1</strong></span>.</div>
+      </div>
+
+      <div class="coach-step locked" id="u4-c3-s2">
+        <div class="coach-head"><span><span class="step-badge">Step 2</span> Multiply by LCD <span class="math">(x &minus; 3)(x + 1)</span>, expand into <span class="math">x<sup>2</sup> + Bx + C = 0</span>, and find BOTH algebraic roots:</span><button class="btn" data-show-math="u4-c3-m2">Show Step Math</button></div>
+        <div class="drill-row">
+          <div class="drill-field"><label>B</label><input class="drill-input" id="u4-c3-B" placeholder="?" /></div>
+          <div class="drill-field"><label>C</label><input class="drill-input" id="u4-c3-C" placeholder="?" /></div>
+          <div class="drill-field"><label>Root #1</label><input class="drill-input" id="u4-c3-r1" placeholder="?" /></div>
+          <div class="drill-field"><label>Root #2</label><input class="drill-input" id="u4-c3-r2" placeholder="?" /></div>
+          <button class="btn btn-primary" id="u4-c3-chk2">Check Step 2</button>
+        </div>
+        <div class="callout coach-fb" id="u4-c3-fb2"></div>
+        <div class="callout" id="u4-c3-m2" style="display:none;"><span class="math">x(x + 1) + 2(x &minus; 3) = 12 &rArr; x<sup>2</sup> + x + 2x &minus; 6 &minus; 12 = 0 &rArr; x<sup>2</sup> + 3x &minus; 18 = (x + 6)(x &minus; 3) = 0</span> &rArr; <span class="math">&minus;6, 3</span>.</div>
+      </div>
+
+      <div class="coach-step locked" id="u4-c3-s3">
+        <div class="coach-head"><span><span class="step-badge">Step 3 (Extraneous Check!)</span> Classify BOTH roots against Step 1 exclusions:</span><button class="btn" data-show-math="u4-c3-m3">Show Step Math</button></div>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin:8px 0;">
+          <div><strong>x = &minus;6:</strong> <button class="btn" id="u4-c3-k1">Valid</button> <button class="btn" id="u4-c3-x1">Extraneous</button></div>
+          <div><strong>x = 3:</strong> <button class="btn" id="u4-c3-k2">Valid</button> <button class="btn" id="u4-c3-x2">Extraneous</button></div>
+          <button class="btn btn-primary" id="u4-c3-chk3">Check Classification</button>
+        </div>
+        <div class="callout coach-fb" id="u4-c3-fb3"></div>
+        <div class="callout" id="u4-c3-m3" style="display:none;"><strong><span class="math">x = &minus;6</span></strong> gives <span class="math">(&minus;6)/(&minus;9) + 2/(&minus;5) = 2/3 &minus; 2/5 = 4/15 = 12/45</span> &#10003;; <strong><span class="math">x = 3</span></strong> divides by 0 (<strong>Extraneous</strong>!).</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 4: 15-QUESTION 3-TIER EXAM PRACTICE + WEAK-SPOT DASHBOARD         -->
+  <!-- ===================================================================== -->
+  <section id="tab-u4-quiz" class="tab-panel">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin-bottom:2px;">Weak-Spot Mastery Dashboard &amp; 3-Tier Exam Practice (15 Questions)</h2>
+          <p class="muted small" style="margin:0;">L1 tests Core Why, L2 mirrors paper exam checkpoints, and L3 challenges Honors synthesis (complex fractions &amp; reverse-engineering).</p>
         </div>
         <button class="btn" id="btn-reset-quiz">Reset All Progress</button>
       </div>
-      <div class="btn-row" id="quiz-filters" style="margin-bottom:0;">
-        <button class="btn active" data-filter="all">All (12)</button>
-        <button class="btn" data-filter="Graphs & Asymptotes">Graphs &amp; Asymptotes</button>
-        <button class="btn" data-filter="Operations">Operations</button>
-        <button class="btn" data-filter="Equations & Extraneous">Equations &amp; Extraneous</button>
-        <button class="btn" data-filter="Applications">Applications</button>
+      <div class="grid-4" id="topic-dashboard" style="margin-bottom:14px;"></div>
+      <div class="control-label"><span>Filter by Difficulty Tier</span></div>
+      <div class="btn-row" id="tier-filters">
+        <button class="btn active" data-tier="all">All Tiers (15)</button>
+        <button class="btn" data-tier="L1">L1: Concept &amp; Why (5)</button>
+        <button class="btn" data-tier="L2">L2: Exam Checkpoints (6)</button>
+        <button class="btn" data-tier="L3">L3: Honors Challenge (4)</button>
+      </div>
+      <div class="control-label"><span>Filter by Topic</span></div>
+      <div class="btn-row" id="topic-filters" style="margin-bottom:0;">
+        <button class="btn active" data-topic="all">All Topics</button>
+        <button class="btn" data-topic="Graphs & Asymptotes">Graphs &amp; Asymptotes (5)</button>
+        <button class="btn" data-topic="Operations & Complex Frac">Operations &amp; Complex Frac (4)</button>
+        <button class="btn" data-topic="Equations & Extraneous">Equations &amp; Extraneous (4)</button>
+        <button class="btn" data-topic="Word Problems">Word Problems (2)</button>
       </div>
     </div>
 
@@ -656,58 +483,28 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- TAB 5: EXAM-DAY CHECKLIST & AUTHORITATIVE SOURCES                     -->
+  <!-- TAB 5: EXAM CHECKLIST & AUTHORITATIVE SOURCES                         -->
   <!-- ===================================================================== -->
   <section id="tab-u4-guide" class="tab-panel">
     <div class="card">
       <h2>6-Step Unit 4 Exam-Day Anti-Mistake Checklist</h2>
-      <div class="step-box">
-        <span class="step-badge">1</span> <strong>Factor Everything First:</strong> Never cancel individual terms across <span class="math">+</span> or <span class="math">&minus;</span> &mdash; factor numerator and denominator before touching anything.
-      </div>
-      <div class="step-box">
-        <span class="step-badge">2</span> <strong>State Domain From the ORIGINAL Denominator:</strong> Even after a Hole factor cancels, that <span class="math">x</span>-value stays excluded from the Domain!
-      </div>
-      <div class="step-box">
-        <span class="step-badge">3</span> <strong>Keep Holes vs. VAs Straight:</strong> Canceled denominator factor <span class="math">(x &minus; c)</span> &rarr; Hole <span class="math">(c, f<sub>simp</sub>(c))</span>. Surviving denominator factor <span class="math">(x &minus; a)</span> &rarr; VA <span class="math">x = a</span>.
-      </div>
-      <div class="step-box">
-        <span class="step-badge">4</span> <strong>Distribute Negative Signs in Subtraction:</strong> Put parentheses around the second numerator before combining fractions over the LCD!
-      </div>
-      <div class="step-box">
-        <span class="step-badge">5</span> <strong>Check Every Equation Answer Against Excluded Values:</strong> Any candidate root making an original denominator <span class="math">0</span> MUST be crossed out as Extraneous (if all candidates fail, write <strong>No Solution</strong>).
-      </div>
-      <div class="step-box">
-        <span class="step-badge">6</span> <strong>Double-Check Work-Rate &amp; Distance Units:</strong> Work rates add reciprocals (<span class="math">1/t₁ + 1/t₂ = 1/t<sub>total</sub></span>) &mdash; never take a plain arithmetic average!
-      </div>
+      <div class="step-box"><span class="step-badge">1</span> <strong>Factor Everything First:</strong> Never cancel terms across <span class="math">+</span> or <span class="math">&minus;</span> &mdash; factor numerator and denominator before canceling.</div>
+      <div class="step-box"><span class="step-badge">2</span> <strong>State Domain From ORIGINAL Denominator:</strong> Keep BOTH Holes and VAs excluded from the domain.</div>
+      <div class="step-box"><span class="step-badge">3</span> <strong>Sketch With a Sign Chart:</strong> Mark x-ints and VAs on a number line, test intervals to determine <span class="math">+</span> (above axis) vs <span class="math">&minus;</span> (below axis), then draw open circles for Holes.</div>
+      <div class="step-box"><span class="step-badge">4</span> <strong>Guard Parentheses on Subtraction:</strong> Put <span class="math">&minus;( )</span> around the entire second numerator!</div>
+      <div class="step-box"><span class="step-badge">5</span> <strong>Complex Fractions Shortcut:</strong> Multiply every small numerator/denominator term by the Super-LCD to flatten in one step.</div>
+      <div class="step-box"><span class="step-badge">6</span> <strong>Check Every Equation Answer Against Exclusions:</strong> Any root dividing by 0 is Extraneous; if all candidates fail, write <strong>No Solution</strong>.</div>
     </div>
 
     <div class="card">
       <h2>SC CCR Standards Mapping &amp; Authoritative Sources</h2>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>SC CCR Indicator</th>
-              <th>Official Focus</th>
-              <th>Authoritative Link</th>
-            </tr>
-          </thead>
+          <thead><tr><th>SC CCR Indicator</th><th>Official Focus</th><th>Authoritative Link</th></tr></thead>
           <tbody>
-            <tr>
-              <td><strong>A2P.PAFR.2.1</strong></td>
-              <td>Graphing rational functions, domain restrictions, holes, VA, HA/end behavior</td>
-              <td><a class="ext-link" href="https://ed.sc.gov/instruction/standards/mathematics/standards/" target="_blank" rel="noopener">SCDE 2025 SC CCR Standards &#8599;</a></td>
-            </tr>
-            <tr>
-              <td><strong>A2P.PAFR.2.2</strong></td>
-              <td>Simplifying, multiplying, dividing, adding &amp; subtracting rational expressions</td>
-              <td><a class="ext-link" href="https://www.khanacademy.org/standards/SCCCR.Math/A2P.PAFR" target="_blank" rel="noopener">Khan Academy SC CCR A2P.PAFR &#8599;</a></td>
-            </tr>
-            <tr>
-              <td><strong>A2P.PAFR.2.3 &amp; 4.1</strong></td>
-              <td>Solving rational equations, extraneous roots, transformations <span class="math">a/(x&minus;h)+k</span></td>
-              <td><a class="ext-link" href="https://www.khanacademy.org/math/algebra2" target="_blank" rel="noopener">Khan Academy Algebra 2 &#8599;</a></td>
-            </tr>
+            <tr><td><strong>A2P.PAFR.2.1</strong></td><td>Graphing rational functions, domain restrictions, holes, VA, HA/end behavior</td><td><a class="ext-link" href="https://ed.sc.gov/instruction/standards/mathematics/standards/" target="_blank" rel="noopener">SCDE 2025 SC CCR Standards &#8599;</a></td></tr>
+            <tr><td><strong>A2P.PAFR.2.2</strong></td><td>Simplifying, multiplying, dividing, adding, subtracting &amp; complex fractions</td><td><a class="ext-link" href="https://www.khanacademy.org/standards/SCCCR.Math/A2P.PAFR" target="_blank" rel="noopener">Khan Academy SC CCR A2P.PAFR &#8599;</a></td></tr>
+            <tr><td><strong>A2P.PAFR.2.3 &amp; 4.1</strong></td><td>Solving rational equations, extraneous roots, transformations <span class="math">a/(x&minus;h)+k</span></td><td><a class="ext-link" href="https://www.khanacademy.org/math/algebra2" target="_blank" rel="noopener">Khan Academy Algebra 2 &#8599;</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -720,732 +517,517 @@
 (function() {
   "use strict";
 
-  function cssVar(name, fallback) {
-    const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    return val || fallback;
-  }
+  function cssVar(n, f) { const v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v || f; }
   function getPalette() {
-    return {
-      fg: cssVar("--foreground", "#0f172a"),
-      muted: cssVar("--muted-foreground", "#475569"),
-      border: cssVar("--border-strong", "#cbd5e1"),
-      bg: cssVar("--canvas-bg", "#fbfdff"),
-      primary: cssVar("--primary", "#2563eb"),
-      success: cssVar("--success", "#059669"),
-      warning: cssVar("--warning", "#d97706"),
-      error: cssVar("--error", "#dc2626"),
-      purple: cssVar("--purple", "#7c3aed")
-    };
+    return { fg: cssVar("--foreground", "#0f172a"), muted: cssVar("--muted-foreground", "#475569"), border: cssVar("--border-strong", "#cbd5e1"), bg: cssVar("--canvas-bg", "#fbfdff"), primary: cssVar("--primary", "#2563eb"), success: cssVar("--success", "#059669"), warning: cssVar("--warning", "#d97706"), error: cssVar("--error", "#dc2626"), purple: cssVar("--purple", "#7c3aed") };
   }
   function setupCanvas(canvas) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.getBoundingClientRect();
-    const w = Math.max(280, Math.floor(rect.width));
-    const h = Math.max(220, Math.floor(rect.height));
-    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-    }
-    const ctx = canvas.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { ctx, w, h };
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), rect = canvas.getBoundingClientRect();
+    const w = Math.max(280, Math.floor(rect.width)), h = Math.max(220, Math.floor(rect.height));
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) { canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr); }
+    const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return { ctx, w, h };
   }
   function drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad, pal) {
-    const plotW = w - pad.l - pad.r;
-    const plotH = h - pad.t - pad.b;
-    const toX = x => pad.l + ((x - xMin) / (xMax - xMin)) * plotW;
-    const toY = y => pad.t + ((yMax - y) / (yMax - yMin)) * plotH;
-
-    ctx.fillStyle = pal.bg;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.strokeStyle = pal.border;
-    ctx.lineWidth = 1;
-    ctx.globalAlpha = 0.45;
-    ctx.beginPath();
-    for (let x = Math.ceil(xMin); x <= xMax + 1e-6; x += 2) {
-      ctx.moveTo(toX(x), pad.t);
-      ctx.lineTo(toX(x), h - pad.b);
-    }
-    for (let y = Math.ceil(yMin); y <= yMax + 1e-6; y += 2) {
-      ctx.moveTo(pad.l, toY(y));
-      ctx.lineTo(w - pad.r, toY(y));
-    }
+    const plotW = w - pad.l - pad.r, plotH = h - pad.t - pad.b;
+    const toX = x => pad.l + ((x - xMin) / (xMax - xMin)) * plotW, toY = y => pad.t + ((yMax - y) / (yMax - yMin)) * plotH;
+    ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = pal.border; ctx.lineWidth = 1; ctx.globalAlpha = 0.45; ctx.beginPath();
+    for (let x = Math.ceil(xMin); x <= xMax + 1e-6; x += 2) { ctx.moveTo(toX(x), pad.t); ctx.lineTo(toX(x), h - pad.b); }
+    for (let y = Math.ceil(yMin); y <= yMax + 1e-6; y += 2) { ctx.moveTo(pad.l, toY(y)); ctx.lineTo(w - pad.r, toY(y)); }
+    ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = pal.muted; ctx.lineWidth = 1.6; ctx.beginPath();
+    if (yMin <= 0 && yMax >= 0) { ctx.moveTo(pad.l, toY(0)); ctx.lineTo(w - pad.r, toY(0)); }
+    if (xMin <= 0 && xMax >= 0) { ctx.moveTo(toX(0), pad.t); ctx.lineTo(toX(0), h - pad.b); }
     ctx.stroke();
-    ctx.globalAlpha = 1;
-
-    ctx.strokeStyle = pal.muted;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    if (yMin <= 0 && yMax >= 0) {
-      ctx.moveTo(pad.l, toY(0));
-      ctx.lineTo(w - pad.r, toY(0));
-    }
-    if (xMin <= 0 && xMax >= 0) {
-      ctx.moveTo(toX(0), pad.t);
-      ctx.lineTo(toX(0), h - pad.b);
-    }
-    ctx.stroke();
-
-    ctx.fillStyle = pal.muted;
-    ctx.font = "12px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "top";
-    const xAxisY = (yMin <= 0 && yMax >= 0) ? Math.min(h - pad.b + 4, toY(0) + 5) : h - pad.b + 5;
-    for (let x = Math.ceil(xMin); x <= xMax + 1e-6; x += 2) {
-      if (x === 0) continue;
-      ctx.fillText(String(x), toX(x), xAxisY);
-    }
-    ctx.textAlign = "right";
-    ctx.textBaseline = "middle";
-    const yAxisX = (xMin <= 0 && xMax >= 0) ? Math.max(pad.l - 6, toX(0) - 6) : pad.l - 6;
-    for (let y = Math.ceil(yMin); y <= yMax + 1e-6; y += 2) {
-      if (y === 0) continue;
-      ctx.fillText(String(y), yAxisX, toY(y));
-    }
+    ctx.fillStyle = pal.muted; ctx.font = "12px -apple-system, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    const xY = (yMin <= 0 && yMax >= 0) ? Math.min(h - pad.b + 4, toY(0) + 5) : h - pad.b + 5;
+    for (let x = Math.ceil(xMin); x <= xMax + 1e-6; x += 2) if (x !== 0) ctx.fillText(String(x), toX(x), xY);
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    const yX = (xMin <= 0 && xMax >= 0) ? Math.max(pad.l - 6, toX(0) - 6) : pad.l - 6;
+    for (let y = Math.ceil(yMin); y <= yMax + 1e-6; y += 2) if (y !== 0) ctx.fillText(String(y), yX, toY(y));
     return { toX, toY };
   }
+  function parseMathVal(str) {
+    const s = String(str).trim().replace(/\u2212/g, "-").replace(/\s+/g, "");
+    if (!s) return NaN;
+    if (/^[+-]?\d+\/[+-]?\d+$/.test(s)) { const [n, d] = s.split("/").map(Number); return d === 0 ? NaN : n / d; }
+    const v = Number(s); return Number.isFinite(v) ? v : NaN;
+  }
 
-  // Tab switching
-  const tabBtns = document.querySelectorAll(".tab-btn");
-  const tabPanels = document.querySelectorAll(".tab-panel");
-  tabBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      tabBtns.forEach(b => b.classList.remove("active"));
-      tabPanels.forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(btn.dataset.tab).classList.add("active");
-      requestAnimationFrame(draw1A);
-    });
-  });
+  document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active"); document.getElementById(btn.dataset.tab).classList.add("active");
+    requestAnimationFrame(draw1C);
+  }));
 
   // =========================================================================
-  // LAB 1A: RATIONAL FUNCTION & DISCONTINUITY EXPLORER
+  // LAB 1A: ZOOM INTO THE BREAK
+  // =========================================================================
+  function updateZoom(d) {
+    const f = x => (x * x - 4) / (x * x - x - 6);
+    const hlL = f(-2 - d), hlR = f(-2 + d);
+    const vaL = f(3 - d), vaR = f(3 + d);
+    document.getElementById("u4-zoom-out").innerHTML = `
+      <div class="step-box" style="margin-bottom:0; border-left:4px solid var(--warning);">
+        <strong>Approaching Hole <span class="math">x &rarr; &minus;2</span> (<span class="math">0/0</span> canceled!):</strong><br />
+        &bull; <span class="math">f(&minus;2 &minus; ${d}) = f(${(-2 - d).toFixed(3)}) = <strong>${hlL.toFixed(4)}</strong></span><br />
+        &bull; <span class="math">f(&minus;2 + ${d}) = f(${(-2 + d).toFixed(3)}) = <strong>${hlR.toFixed(4)}</strong></span><br />
+        <span class="small muted">Notice how BOTH sides smoothly settle onto <strong>0.8000 (4/5)</strong>! Only the exact dot at <span class="math">x = &minus;2</span> is missing.</span>
+      </div>
+      <div class="step-box" style="margin-bottom:0; border-left:4px solid var(--error);">
+        <strong>Approaching VA <span class="math">x &rarr; 3</span> (<span class="math">nonzero/0</span> survives!):</strong><br />
+        &bull; <span class="math">f(3 &minus; ${d}) = f(${(3 - d).toFixed(3)}) = <strong>${vaL.toFixed(1)}</strong></span><br />
+        &bull; <span class="math">f(3 + ${d}) = f(${(3 + d).toFixed(3)}) = <strong>${vaR.toFixed(1)}</strong></span><br />
+        <span class="small muted">Notice how dividing ~1 by a tiny ${d} explodes toward <strong>&minus;&infin; / +&infin;</strong>! That wall is a Vertical Asymptote.</span>
+      </div>`;
+  }
+  document.querySelectorAll("#u4-zoom-btns .btn").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#u4-zoom-btns .btn").forEach(x => x.classList.remove("active")); b.classList.add("active");
+    updateZoom(parseFloat(b.dataset.d));
+  }));
+  updateZoom(1);
+
+  // =========================================================================
+  // LAB 1B: HUGE-X END BEHAVIOR
+  // =========================================================================
+  const endState = { ep: "bot", x: 10 };
+  const endModels = {
+    bot: { alg: "Divide top & bottom by x²: (1/x + 1/x²) / (1 − 4/x²) → 0 / 1 = <strong>0</strong>", fn: x => (x + 1) / (x * x - 4), target: "y = 0" },
+    same: { alg: "Divide by x²: (3 + 5/x − 1/x²) / (6 − 4/x²) → 3 / 6 = <strong>0.5 (1/2)</strong>", fn: x => (3 * x * x + 5 * x - 1) / (6 * x * x - 4), target: "y = 0.5" },
+    top: { alg: "Long division: (x² − x − 2)/(x − 3) = (x + 2) + 4/(x − 3) → follows slant line <strong>y = x + 2</strong>", fn: x => (x * x - x - 2) / (x - 3), target: "Slant y = x + 2" }
+  };
+  function updateEnd() {
+    const m = endModels[endState.ep], x = endState.x, val = m.fn(x);
+    const extra = endState.ep === "top" ? ` (compare slant line y = ${x + 2} — difference is ${(val - (x + 2)).toFixed(5)}!)` : "";
+    document.getElementById("u4-end-out").innerHTML = `
+      <strong>Algebra Why:</strong> ${m.alg}<br />
+      <strong>Numeric Check at <span class="math">x = ${x.toLocaleString()}</span>:</strong> <span class="math">f(${x.toLocaleString()}) = <strong>${val.toFixed(5)}</strong></span>${extra} &rarr; heading toward <strong>${m.target}</strong>!`;
+  }
+  document.querySelectorAll("#u4-end-presets .btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#u4-end-presets .btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); endState.ep = b.dataset.ep; updateEnd(); }));
+  document.querySelectorAll("#u4-end-x .btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#u4-end-x .btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); endState.x = parseInt(b.dataset.x, 10); updateEnd(); }));
+  updateEnd();
+
+  // =========================================================================
+  // LAB 1C: RATIONAL GRAPH EXPLORER + HAND-SKETCH SIGN CHART
   // =========================================================================
   const ratPresets = [
-    {
-      name: "(x−2)/(x−3), x≠−2",
-      fnText: "(x+2)(x−2) / [(x+2)(x−3)] → (x−2)/(x−3)",
-      dom: "x ≠ −2, 3",
-      holes: [{ x: -2, y: 0.8, label: "(−2, 4/5)" }],
-      vas: [3],
-      ha: 1,
-      slant: null,
-      intText: "x-int: (2, 0) | y-int: (0, 2/3)",
-      fn: x => (x - 2) / (x - 3)
-    },
-    {
-      name: "Bottom-heavy",
-      fnText: "(x+1) / [(x−2)(x+2)]  (n=1 < m=2)",
-      dom: "x ≠ −2, 2",
-      holes: [],
-      vas: [-2, 2],
-      ha: 0,
-      slant: null,
-      intText: "x-int: (−1, 0) | y-int: (0, −1/4)",
-      fn: x => (x + 1) / (x * x - 4)
-    },
-    {
-      name: "Same degree",
-      fnText: "2(x−1)(x+1) / [(x−3)(x+3)]  (n=m=2)",
-      dom: "x ≠ −3, 3",
-      holes: [],
-      vas: [-3, 3],
-      ha: 2,
-      slant: null,
-      intText: "x-int: (−1, 0), (1, 0) | y-int: (0, 2/9)",
-      fn: x => (2 * x * x - 2) / (x * x - 9)
-    },
-    {
-      name: "Hole only",
-      fnText: "(x−3)(x+3)/(x−3) → y = x + 3",
-      dom: "x ≠ 3",
-      holes: [{ x: 3, y: 6, label: "(3, 6)" }],
-      vas: [],
-      ha: null,
-      slant: null,
-      intText: "x-int: (−3, 0) | y-int: (0, 3)",
-      fn: x => x + 3
-    },
-    {
-      name: "Slant asymptote",
-      fnText: "(x²−x−2)/(x−3) = (x+2) + 4/(x−3)",
-      dom: "x ≠ 3",
-      holes: [],
-      vas: [3],
-      ha: null,
-      slant: { m: 1, b: 2, label: "Slant y = x + 2" },
-      intText: "x-int: (−1, 0), (2, 0) | y-int: (0, 2/3)",
-      fn: x => (x * x - x - 2) / (x - 3)
-    }
+    { fnText: "(x+2)(x−2)/[(x+2)(x−3)] → (x−2)/(x−3)", dom: "x ≠ −2, 3", holes: [{ x: -2, y: 0.8, label: "(−2, 4/5)" }], vas: [3], ha: 1, slant: null, intText: "x-int: (2, 0) | y-int: (0, 2/3)", fn: x => (x - 2) / (x - 3),
+      scIntervals: [{ lbl: "x < 2", exp: "+" }, { lbl: "2 < x < 3", exp: "−" }, { lbl: "x > 3", exp: "+" }] },
+    { fnText: "(x+1) / [(x−2)(x+2)]", dom: "x ≠ −2, 2", holes: [], vas: [-2, 2], ha: 0, slant: null, intText: "x-int: (−1, 0) | y-int: (0, −1/4)", fn: x => (x + 1) / (x * x - 4),
+      scIntervals: [{ lbl: "x < −2", exp: "−" }, { lbl: "−2 < x < −1", exp: "+" }, { lbl: "−1 < x < 2", exp: "−" }, { lbl: "x > 2", exp: "+" }] },
+    { fnText: "2(x−1)(x+1) / [(x−3)(x+3)]", dom: "x ≠ −3, 3", holes: [], vas: [-3, 3], ha: 2, slant: null, intText: "x-int: (±1, 0) | y-int: (0, 2/9)", fn: x => (2 * x * x - 2) / (x * x - 9) },
+    { fnText: "(x−3)(x+3)/(x−3) → y = x + 3", dom: "x ≠ 3", holes: [{ x: 3, y: 6, label: "(3, 6)" }], vas: [], ha: null, slant: null, intText: "x-int: (−3, 0) | y-int: (0, 3)", fn: x => x + 3 },
+    { fnText: "(x²−x−2)/(x−3) = (x+2) + 4/(x−3)", dom: "x ≠ 3", holes: [], vas: [3], ha: null, slant: { m: 1, b: 2, label: "Slant y = x + 2" }, intText: "x-int: (−1, 0), (2, 0)", fn: x => (x * x - x - 2) / (x - 3) }
   ];
-
-  let activeRP = 0;
+  let activeRP = 0, signMode = false, userSigns = [], curveRevealed = false;
   const trans = { a: 2, h: 1, k: 2 };
-  const slA = document.getElementById("sl-u4-a");
-  const slH = document.getElementById("sl-u4-h");
-  const slK = document.getElementById("sl-u4-k");
-  const transBox = document.getElementById("u4-trans-controls");
+  const slA = document.getElementById("sl-u4-a"), slH = document.getElementById("sl-u4-h"), slK = document.getElementById("sl-u4-k");
+  const chkSign = document.getElementById("chk-u4-signmode"), signBox = document.getElementById("u4-sign-box"), signWrap = document.getElementById("u4-sign-toggle-wrap");
 
-  function draw1A() {
+  function renderSignBox() {
+    const m = ratPresets[activeRP];
+    if (!signMode || !m.scIntervals) { signBox.style.display = "none"; return; }
+    signBox.style.display = "block";
+    signBox.innerHTML = `
+      <strong>Predict Sign Chart Before Curve Reveal:</strong> For each interval, pick <strong>+</strong> (above x-axis) or <strong>&minus;</strong> (below x-axis):
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:10px 0;">
+        ${m.scIntervals.map((iv, i) => `<div><strong>${iv.lbl}:</strong> <button class="btn ${userSigns[i] === "+" ? "active" : ""}" data-sc="${i}" data-sv="+">+</button> <button class="btn ${userSigns[i] === "−" ? "active" : ""}" data-sc="${i}" data-sv="−">&minus;</button></div>`).join("")}
+        <button class="btn btn-primary" id="btn-check-sc">Verify Sign Chart &amp; Reveal Curve</button>
+      </div>
+      <div id="sc-fb" style="display:none;"></div>`;
+    signBox.querySelectorAll("[data-sc]").forEach(b => b.addEventListener("click", () => { userSigns[parseInt(b.dataset.sc, 10)] = b.dataset.sv; renderSignBox(); }));
+    document.getElementById("btn-check-sc").addEventListener("click", () => {
+      const ok = m.scIntervals.every((iv, i) => userSigns[i] === iv.exp);
+      curveRevealed = true; draw1C();
+      const fb = document.getElementById("sc-fb"); fb.style.display = "block";
+      fb.className = "callout " + (ok ? "callout-success" : "callout-warn");
+      fb.innerHTML = ok ? "<strong>Perfect Sign Chart!</strong> Curve revealed — notice every branch sits on the exact side of the x-axis you predicted."
+        : `<strong>Expected signs:</strong> ${m.scIntervals.map(iv => `${iv.lbl}: <strong>${iv.exp}</strong>`).join(" | ")}. Curve revealed below so you can compare!`;
+    });
+  }
+
+  function draw1C() {
     const canvas = document.getElementById("canvas-u4-rat");
     if (!canvas || canvas.offsetParent === null) return;
-    const { ctx, w, h } = setupCanvas(canvas);
-    const pal = getPalette();
-    const pad = { l: 42, r: 18, t: 18, b: 30 };
-    const xMin = -8, xMax = 8, yMin = -8, yMax = 10;
+    const { ctx, w, h } = setupCanvas(canvas); const pal = getPalette();
+    const pad = { l: 42, r: 18, t: 18, b: 30 }; const xMin = -8, xMax = 8, yMin = -8, yMax = 10;
     const { toX, toY } = drawAxes(ctx, w, h, xMin, xMax, yMin, yMax, pad, pal);
-
     let model;
-    if (activeRP < 5) {
-      model = ratPresets[activeRP];
-    } else {
+    if (activeRP < 5) model = ratPresets[activeRP];
+    else {
       const a = trans.a, vx = trans.h, vy = trans.k;
-      const xInt = vy !== 0 ? (vx - a / vy) : null;
-      const yInt = vx !== 0 ? (a / (0 - vx) + vy) : null;
-      model = {
-        fnText: `f(x) = ${a}/(x ${vx >= 0 ? "− " + vx : "+ " + Math.abs(vx)}) ${vy >= 0 ? "+ " + vy : "− " + Math.abs(vy)}`,
-        dom: `x ≠ ${vx}  |  Range: y ≠ ${vy}`,
-        holes: [],
-        vas: [vx],
-        ha: vy,
-        slant: null,
-        intText: `${xInt !== null ? "x-int: (" + Number(xInt.toFixed(2)) + ", 0)" : "No x-int"} | ${yInt !== null ? "y-int: (0, " + Number(yInt.toFixed(2)) + ")" : "No y-int"}`,
-        fn: x => a / (x - vx) + vy
-      };
+      const xI = vy !== 0 ? vx - a / vy : null, yI = vx !== 0 ? a / -vx + vy : null;
+      model = { fnText: `${a}/(x ${vx >= 0 ? "− " + vx : "+ " + Math.abs(vx)}) ${vy >= 0 ? "+ " + vy : "− " + Math.abs(vy)}`, dom: `x ≠ ${vx} | R: y ≠ ${vy}`, holes: [], vas: [vx], ha: vy, slant: null, intText: `${xI !== null ? "x-int: (" + Number(xI.toFixed(2)) + ",0)" : "No x-int"} | ${yI !== null ? "y-int: (0," + Number(yI.toFixed(2)) + ")" : "No y-int"}`, fn: x => a / (x - vx) + vy };
     }
 
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(pad.l, pad.t, w - pad.l - pad.r, h - pad.t - pad.b);
-    ctx.clip();
+    ctx.save(); ctx.beginPath(); ctx.rect(pad.l, pad.t, w - pad.l - pad.r, h - pad.t - pad.b); ctx.clip();
+    model.vas.forEach(va => { ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = pal.error; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(toX(va), pad.t); ctx.lineTo(toX(va), h - pad.b); ctx.stroke(); ctx.restore(); });
+    if (model.ha !== null) { ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = pal.purple; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad.l, toY(model.ha)); ctx.lineTo(w - pad.r, toY(model.ha)); ctx.stroke(); ctx.restore(); }
+    if (model.slant) { ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = pal.warning; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(toX(xMin), toY(model.slant.m * xMin + model.slant.b)); ctx.lineTo(toX(xMax), toY(model.slant.m * xMax + model.slant.b)); ctx.stroke(); ctx.restore(); }
 
-    // Vertical asymptotes (dashed red)
-    model.vas.forEach(va => {
-      ctx.save();
-      ctx.setLineDash([6, 5]);
-      ctx.strokeStyle = pal.error;
-      ctx.lineWidth = 2;
+    const hideCurve = signMode && model.scIntervals && !curveRevealed;
+    if (!hideCurve) {
+      ctx.strokeStyle = pal.primary; ctx.lineWidth = 2.6;
+      const steps = 640; let penDown = false, prevX = xMin, prevY = null;
       ctx.beginPath();
-      ctx.moveTo(toX(va), pad.t);
-      ctx.lineTo(toX(va), h - pad.b);
-      ctx.stroke();
-      ctx.restore();
-    });
-
-    // Horizontal asymptote (dashed purple)
-    if (model.ha !== null) {
-      ctx.save();
-      ctx.setLineDash([6, 5]);
-      ctx.strokeStyle = pal.purple;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(pad.l, toY(model.ha));
-      ctx.lineTo(w - pad.r, toY(model.ha));
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Slant asymptote (dashed amber)
-    if (model.slant) {
-      ctx.save();
-      ctx.setLineDash([6, 5]);
-      ctx.strokeStyle = pal.warning;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(toX(xMin), toY(model.slant.m * xMin + model.slant.b));
-      ctx.lineTo(toX(xMax), toY(model.slant.m * xMax + model.slant.b));
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Function curve with strict VA / jump discontinuity guard
-    ctx.strokeStyle = pal.primary;
-    ctx.lineWidth = 2.6;
-    const steps = 640;
-    let penDown = false;
-    let prevX = xMin, prevY = null;
-    ctx.beginPath();
-    for (let i = 0; i <= steps; i++) {
-      const x = xMin + (i / steps) * (xMax - xMin);
-      const nearVA = model.vas.some(va => Math.abs(x - va) < 0.045);
-      const crossedVA = model.vas.some(va => (prevX < va && x > va));
-      const y = nearVA ? NaN : model.fn(x);
-      if (!Number.isFinite(y) || Math.abs(y) > yMax + 25 || crossedVA || (prevY !== null && Math.abs(y - prevY) > (yMax - yMin) * 0.75)) {
-        penDown = false;
-      } else {
-        if (!penDown) {
-          ctx.moveTo(toX(x), toY(y));
-          penDown = true;
-        } else {
-          ctx.lineTo(toX(x), toY(y));
-        }
+      for (let i = 0; i <= steps; i++) {
+        const x = xMin + (i / steps) * (xMax - xMin);
+        const nearVA = model.vas.some(va => Math.abs(x - va) < 0.045);
+        const crossed = model.vas.some(va => prevX < va && x > va);
+        const y = nearVA ? NaN : model.fn(x);
+        if (!Number.isFinite(y) || Math.abs(y) > yMax + 25 || crossed || (prevY !== null && Math.abs(y - prevY) > (yMax - yMin) * 0.75)) penDown = false;
+        else { if (!penDown) { ctx.moveTo(toX(x), toY(y)); penDown = true; } else ctx.lineTo(toX(x), toY(y)); }
+        prevX = x; prevY = Number.isFinite(y) ? y : null;
       }
-      prevX = x;
-      prevY = Number.isFinite(y) ? y : null;
-    }
-    ctx.stroke();
-
-    // Open circle Holes
-    model.holes.forEach(hl => {
-      ctx.fillStyle = pal.bg;
-      ctx.beginPath();
-      ctx.arc(toX(hl.x), toY(hl.y), 6.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = pal.warning;
-      ctx.lineWidth = 2.6;
       ctx.stroke();
+    } else {
+      ctx.fillStyle = pal.muted; ctx.font = "bold 14px -apple-system, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("Curve hidden — predict Sign Chart intervals above!", w / 2, h / 2 - 14);
+    }
 
-      ctx.fillStyle = pal.warning;
-      ctx.font = "bold 12px -apple-system, sans-serif";
-      ctx.textAlign = hl.x > 0 ? "right" : "left";
-      ctx.textBaseline = "bottom";
-      ctx.fillText(`Hole ${hl.label}`, toX(hl.x) + (hl.x > 0 ? -9 : 9), toY(hl.y) - 7);
-    });
+    if (!hideCurve) {
+      model.holes.forEach(hl => {
+        ctx.fillStyle = pal.bg; ctx.beginPath(); ctx.arc(toX(hl.x), toY(hl.y), 6.2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = pal.warning; ctx.lineWidth = 2.6; ctx.stroke();
+        ctx.fillStyle = pal.warning; ctx.font = "bold 12px -apple-system, sans-serif"; ctx.textAlign = hl.x > 0 ? "right" : "left"; ctx.textBaseline = "bottom";
+        ctx.fillText(`Hole ${hl.label}`, toX(hl.x) + (hl.x > 0 ? -9 : 9), toY(hl.y) - 7);
+      });
+    }
     ctx.restore();
 
-    // Update stat cards
     document.getElementById("stat-u4-fn").textContent = model.fnText;
     document.getElementById("stat-u4-dom").textContent = model.dom;
     document.getElementById("stat-u4-hole").textContent = model.holes.length ? model.holes.map(h => h.label).join(", ") : "None";
     document.getElementById("stat-u4-va").textContent = model.vas.length ? model.vas.map(v => `x = ${v}`).join(", ") : "None";
     document.getElementById("stat-u4-ha").textContent = model.ha !== null ? `HA: y = ${model.ha}` : (model.slant ? model.slant.label : "None");
     document.getElementById("stat-u4-int").textContent = model.intText;
-
-    document.getElementById("val-u4-a").textContent = `a = ${trans.a}`;
-    document.getElementById("val-u4-h").textContent = `h = ${trans.h}`;
-    document.getElementById("val-u4-k").textContent = `k = ${trans.k}`;
+    document.getElementById("val-u4-a").textContent = `a = ${trans.a}`; document.getElementById("val-u4-h").textContent = `h = ${trans.h}`; document.getElementById("val-u4-k").textContent = `k = ${trans.k}`;
   }
 
-  document.querySelectorAll("#u4-rat-presets .btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#u4-rat-presets .btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeRP = parseInt(btn.dataset.rp, 10);
-      transBox.style.display = activeRP === 5 ? "block" : "none";
-      draw1A();
-    });
-  });
-  slA.addEventListener("input", () => {
-    let v = parseFloat(slA.value);
-    if (v === 0) { v = trans.a >= 0 ? -0.5 : 0.5; slA.value = v; }
-    trans.a = v; draw1A();
-  });
-  slH.addEventListener("input", () => { trans.h = parseFloat(slH.value); draw1A(); });
-  slK.addEventListener("input", () => { trans.k = parseFloat(slK.value); draw1A(); });
+  document.querySelectorAll("#u4-rat-presets .btn").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#u4-rat-presets .btn").forEach(x => x.classList.remove("active")); b.classList.add("active");
+    activeRP = parseInt(b.dataset.rp, 10);
+    document.getElementById("u4-trans-controls").style.display = activeRP === 5 ? "block" : "none";
+    signWrap.style.display = activeRP < 2 ? "flex" : "none";
+    if (activeRP >= 2) { signMode = false; chkSign.checked = false; }
+    userSigns = []; curveRevealed = false; renderSignBox(); draw1C();
+  }));
+  chkSign.addEventListener("change", () => { signMode = chkSign.checked; userSigns = []; curveRevealed = false; renderSignBox(); draw1C(); });
+  slA.addEventListener("input", () => { let v = parseFloat(slA.value); if (v === 0) { v = trans.a >= 0 ? -0.5 : 0.5; slA.value = v; } trans.a = v; draw1C(); });
+  slH.addEventListener("input", () => { trans.h = parseFloat(slH.value); draw1C(); });
+  slK.addEventListener("input", () => { trans.k = parseFloat(slK.value); draw1C(); });
 
   // =========================================================================
-  // LAB 2A: RATIONAL OPERATIONS STEPPER
+  // TAB 2: OPERATIONS, COMPLEX FRACTIONS & WORD TABLES
   // =========================================================================
-  const opCases = [
-    [
-      `<span class="step-badge">Problem</span> Simplify <span class="math">(x<sup>2</sup> &minus; 5x + 6) / (x<sup>2</sup> &minus; 9)</span> and list domain restrictions.`,
-      `<span class="step-badge">Step 1</span> <strong>Factor top &amp; bottom completely:</strong> <span class="math">[(x &minus; 3)(x &minus; 2)] / [(x &minus; 3)(x + 3)]</span>`,
-      `<span class="step-badge">Step 2</span> <strong>State excluded values BEFORE canceling:</strong> <span class="math">x &ne; 3, &minus;3</span>`,
-      `<span class="step-badge">Step 3</span> Cancel common factor <span class="math">(x &minus; 3)</span>: <strong><span class="math">(x &minus; 2) / (x + 3)</span></strong>, <span class="math">x &ne; 3, &minus;3</span>.`
-    ],
-    [
-      `<span class="step-badge">Problem</span> Divide: <span class="math">(x<sup>2</sup> &minus; 1) / (x + 4) &nbsp;&divide;&nbsp; (x &minus; 1) / (x<sup>2</sup> + 5x + 4)</span>`,
-      `<span class="step-badge">Step 1</span> <strong>Keep-Change-Flip &amp; Factor:</strong> <span class="math">[(x &minus; 1)(x + 1) / (x + 4)] &middot; [(x + 4)(x + 1) / (x &minus; 1)]</span>`,
-      `<span class="step-badge">Step 2</span> <strong>List ALL excluded values:</strong> <span class="math">x &ne; &minus;4, &minus;1, 1</span> (divisor's <span class="math">x<sup>2</sup> + 5x + 4 = 0</span> gives <span class="math">&minus;4, &minus;1</span> AND flipped numerator <span class="math">x &minus; 1</span> gives <span class="math">1</span>!).`,
-      `<span class="step-badge">Step 3</span> Cancel <span class="math">(x &minus; 1)</span> and <span class="math">(x + 4)</span>: <strong><span class="math">(x + 1)<sup>2</sup></span></strong>, <span class="math">x &ne; &minus;4, &minus;1, 1</span>.`
-    ],
-    [
-      `<span class="step-badge">Problem</span> Add: <span class="math">3 / (x &minus; 2) + 5 / (x + 1)</span>`,
-      `<span class="step-badge">Step 1</span> <strong>LCD:</strong> <span class="math">(x &minus; 2)(x + 1)</span>, excluded <span class="math">x &ne; 2, &minus;1</span>.`,
-      `<span class="step-badge">Step 2</span> <strong>Build equivalent fractions:</strong> <span class="math">[3(x + 1) + 5(x &minus; 2)] / [(x &minus; 2)(x + 1)]</span>`,
-      `<span class="step-badge">Step 3</span> Expand numerator: <span class="math">3x + 3 + 5x &minus; 10</span> = <strong><span class="math">(8x &minus; 7) / [(x &minus; 2)(x + 1)]</span></strong>, <span class="math">x &ne; 2, &minus;1</span>.`
-    ],
-    [
-      `<span class="step-badge">Problem</span> Subtract: <span class="math">4 / (x + 3) &minus; (x + 1) / (x<sup>2</sup> &minus; 9)</span>`,
-      `<span class="step-badge">Step 1</span> <strong>Factor denominator first:</strong> <span class="math">x<sup>2</sup> &minus; 9 = (x &minus; 3)(x + 3)</span> &rArr; LCD <span class="math">= (x &minus; 3)(x + 3)</span>, <span class="math">x &ne; &plusmn;3</span>.`,
-      `<span class="step-badge">Step 2</span> <strong>Scale first fraction &amp; guard minus sign:</strong> <span class="math">[4(x &minus; 3) <strong>&minus; (x + 1)</strong>] / [(x &minus; 3)(x + 3)]</span>`,
-      `<span class="step-badge">Step 3</span> Distribute negative carefully (<span style="color:var(--error); font-weight:700;">&minus;x &minus; 1</span>): <span class="math">4x &minus; 12 &minus; x &minus; 1</span> = <strong><span class="math">(3x &minus; 13) / [(x &minus; 3)(x + 3)]</span></strong>, <span class="math">x &ne; &plusmn;3</span>.`
-    ]
+  const opHtmls = [
+    `<div class="step-box"><span class="step-badge">Simplify</span> <span class="math">(x<sup>2</sup> &minus; 5x + 6) / (x<sup>2</sup> &minus; 9)</span></div>
+     <div class="step-box">1. Factor top &amp; bottom: <span class="math">[(x &minus; 3)(x &minus; 2)] / [(x &minus; 3)(x + 3)]</span> &rarr; Restrictions BEFORE canceling: <span class="math"><strong>x &ne; 3, &minus;3</strong></span>.<br />2. Cancel <span class="math">(x &minus; 3)</span>: <strong><span class="math">(x &minus; 2) / (x + 3)</span></strong>, <span class="math">x &ne; 3, &minus;3</span>.</div>`,
+    `<div class="step-box"><span class="step-badge">Divide</span> <span class="math">(x<sup>2</sup> &minus; 1)/(x + 4) &divide; (x &minus; 1)/(x<sup>2</sup> + 5x + 4)</span></div>
+     <div class="step-box">1. Keep-Change-Flip &amp; Factor: <span class="math">[(x &minus; 1)(x + 1)/(x + 4)] &middot; [(x + 4)(x + 1)/(x &minus; 1)]</span>.<br />2. Exclude ALL denominator zeros (original AND flipped!): <span class="math">x &ne; &minus;4, &minus;1, 1</span>.<br />3. Cancel <span class="math">(x &minus; 1)</span> and <span class="math">(x + 4)</span>: <strong><span class="math">(x + 1)<sup>2</sup></span></strong>, <span class="math">x &ne; &minus;4, &minus;1, 1</span>.</div>`,
+    `<div class="step-box"><span class="step-badge">Add LCD</span> <span class="math">3/(x &minus; 2) + 5/(x + 1)</span></div>
+     <div class="step-box">1. LCD = <span class="math">(x &minus; 2)(x + 1)</span> (<span class="math">x &ne; 2, &minus;1</span>).<br />2. Expand numerator: <span class="math">3(x + 1) + 5(x &minus; 2) = 3x + 3 + 5x &minus; 10 = <strong>(8x &minus; 7) / [(x &minus; 2)(x + 1)]</strong></span>.</div>`,
+    `<div class="step-box"><span class="step-badge">Subtract Trap</span> <span class="math">4/(x + 3) &minus; (x + 1)/(x<sup>2</sup> &minus; 9)</span></div>
+     <div class="step-box">1. Factor <span class="math">x<sup>2</sup> &minus; 9 = (x &minus; 3)(x + 3)</span> &rArr; LCD = <span class="math">(x &minus; 3)(x + 3)</span> (<span class="math">x &ne; &plusmn;3</span>).<br />2. Wrap second numerator in parentheses: <span class="math">[4(x &minus; 3) &minus; (x + 1)] = 4x &minus; 12 <strong>&minus; x &minus; 1</strong> = <strong>(3x &minus; 13) / [(x &minus; 3)(x + 3)]</strong></span>.</div>`
   ];
-  let opIdx = 0, opShown = 4;
-  function renderOpSteps() {
-    document.getElementById("u4-op-steps").innerHTML = opCases[opIdx].slice(0, opShown).map(s => `<div class="step-box">${s}</div>`).join("");
-  }
-  document.querySelectorAll("#u4-op-presets .btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#u4-op-presets .btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      opIdx = parseInt(btn.dataset.op, 10);
-      opShown = 1;
-      renderOpSteps();
-    });
-  });
-  document.getElementById("u4-op-prev").addEventListener("click", () => { opShown = Math.max(1, opShown - 1); renderOpSteps(); });
-  document.getElementById("u4-op-next").addEventListener("click", () => { opShown = Math.min(4, opShown + 1); renderOpSteps(); });
-  document.getElementById("u4-op-all").addEventListener("click", () => { opShown = 4; renderOpSteps(); });
-  renderOpSteps();
+  document.querySelectorAll("#u4-op-presets .btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#u4-op-presets .btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); document.getElementById("u4-op-out").innerHTML = opHtmls[parseInt(b.dataset.op, 10)]; }));
+  document.getElementById("u4-op-out").innerHTML = opHtmls[0];
+
+  const cfData = {
+    super: `<div class="step-box"><span class="step-badge">1</span> Small denominators are <span class="math">x</span> and <span class="math">(x &minus; 1)</span> &rArr; Super-LCD = <strong><span class="math">x(x &minus; 1)</span></strong> (<span class="math">x &ne; 0, 1</span>).</div>
+      <div class="step-box"><span class="step-badge">2</span> Multiply EVERY term in top &amp; bottom by <span class="math">x(x &minus; 1)</span>:<br />&bull; Top: <span class="math">(1/x)&middot;x(x &minus; 1) + [2/(x &minus; 1)]&middot;x(x &minus; 1) = (x &minus; 1) + 2x = <strong>3x &minus; 1</strong></span><br />&bull; Bottom: <span class="math">(3/x)&middot;x(x &minus; 1) &minus; [1/(x &minus; 1)]&middot;x(x &minus; 1) = 3(x &minus; 1) &minus; x = 3x &minus; 3 &minus; x = <strong>2x &minus; 3</strong></span></div>
+      <div class="callout callout-success" style="margin-bottom:0;"><strong>Result:</strong> <span class="math">(3x &minus; 1) / (2x &minus; 3)</span>, with excluded values <span class="math">x &ne; 0, 1, 3/2</span>!</div>`,
+    flip: `<div class="step-box"><span class="step-badge">1</span> Combine top over <span class="math">x(x &minus; 1)</span>: <span class="math">[(x &minus; 1) + 2x] / [x(x &minus; 1)] = (3x &minus; 1) / [x(x &minus; 1)]</span>.</div>
+      <div class="step-box"><span class="step-badge">2</span> Combine bottom over <span class="math">x(x &minus; 1)</span>: <span class="math">[3(x &minus; 1) &minus; x] / [x(x &minus; 1)] = (2x &minus; 3) / [x(x &minus; 1)]</span>.</div>
+      <div class="callout callout-success" style="margin-bottom:0;"><span class="step-badge">3</span> Flip &amp; cancel <span class="math">x(x &minus; 1)</span>: <strong><span class="math">(3x &minus; 1) / (2x &minus; 3)</span></strong>, <span class="math">x &ne; 0, 1, 3/2</span>.</div>`
+  };
+  document.querySelectorAll("#u4-cf-btns .btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#u4-cf-btns .btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); document.getElementById("u4-cf-out").innerHTML = cfData[b.dataset.cf]; }));
+  document.getElementById("u4-cf-out").innerHTML = cfData.super;
+
+  const wpData = {
+    work: `<div class="table-wrap"><table><thead><tr><th>Worker</th><th>Solo Time</th><th>Hourly Rate (Job/Hr)</th><th>Worked Together (2 hrs)</th></tr></thead><tbody>
+      <tr><td>Pipe A</td><td>6 hrs</td><td class="math">1/6</td><td class="math">2/6 = 1/3 of tank</td></tr>
+      <tr><td>Pipe B</td><td>x hrs</td><td class="math">1/x</td><td class="math">2/x of tank</td></tr>
+      <tr><td><strong>Together</strong></td><td><strong>2 hrs</strong></td><td class="math"><strong>1/6 + 1/x = 1/2</strong></td><td><strong>1 whole tank</strong></td></tr>
+      </tbody></table></div><p class="small" style="margin:8px 0 0;">Multiply by <span class="math">6x</span>: <span class="math">x + 6 = 3x &rArr; <strong>x = 3 hours</strong></span>.</p>`,
+    dist: `<div class="table-wrap"><table><thead><tr><th>Leg (Current = 2 mph)</th><th>Distance (mi)</th><th>Rate (mph)</th><th>Time = D / R (hrs)</th></tr></thead><tbody>
+      <tr><td>Downstream (with current)</td><td>16</td><td class="math">r + 2</td><td class="math">16 / (r + 2)</td></tr>
+      <tr><td>Upstream (against current)</td><td>16</td><td class="math">r &minus; 2</td><td class="math">16 / (r &minus; 2)</td></tr>
+      </tbody></table></div><p class="small" style="margin:8px 0 0;">Total time = 6 hrs &rArr; <span class="math">16/(r + 2) + 16/(r &minus; 2) = 6 &rArr; 32r = 6(r<sup>2</sup> &minus; 4) &rArr; (3r + 2)(r &minus; 6) = 0 &rArr; <strong>r = 6 mph</strong></span>.</p>`,
+    mix: `<div class="table-wrap"><table><thead><tr><th>Stage</th><th>Pure Acid (L)</th><th>Total Solution (L)</th><th>Concentration (Acid / Total)</th></tr></thead><tbody>
+      <tr><td>Start (10 L of 20% acid)</td><td class="math">0.20(10) = 2</td><td>10</td><td class="math">2/10 = 20%</td></tr>
+      <tr><td>Add <span class="math">x</span> L pure 100% acid</td><td class="math">+x</td><td class="math">+x</td><td>100% pure</td></tr>
+      <tr><td><strong>Final Mix (Target 50%)</strong></td><td class="math"><strong>2 + x</strong></td><td class="math"><strong>10 + x</strong></td><td class="math"><strong>(2 + x)/(10 + x) = 0.50</strong></td></tr>
+      </tbody></table></div><p class="small" style="margin:8px 0 0;"><span class="math">2 + x = 0.5(10 + x) = 5 + 0.5x &rArr; 0.5x = 3 &rArr; <strong>x = 6 L</strong></span>.</p>`
+  };
+  document.querySelectorAll("#u4-wp-btns .btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#u4-wp-btns .btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); document.getElementById("u4-wp-out").innerHTML = wpData[b.dataset.wp]; }));
+  document.getElementById("u4-wp-out").innerHTML = wpData.work;
 
   // =========================================================================
-  // LAB 3A: RATIONAL EQUATIONS & EXTRANEOUS CHECK STEPPER
+  // TAB 3: INTERACTIVE GUIDED COACHES (LAYER 2)
   // =========================================================================
-  const eqCases = [
-    [
-      `<span class="step-badge">Equation</span> <span class="math">x / (x &minus; 3) + 2 / (x + 1) = 12 / [(x &minus; 3)(x + 1)]</span>`,
-      `<span class="step-badge">Step 1 (Restrictions)</span> Denominators vanish at <strong><span class="math">x = 3</span></strong> and <strong><span class="math">x = &minus;1</span></strong> (excluded!).`,
-      `<span class="step-badge">Step 2 (Clear LCD)</span> Multiply by <span class="math">(x &minus; 3)(x + 1)</span>: <span class="math">x(x + 1) + 2(x &minus; 3) = 12 &rArr; x<sup>2</sup> + 3x &minus; 18 = 0</span>`,
-      `<span class="step-badge">Step 3 (Solve &amp; Check!)</span> <span class="math">(x + 6)(x &minus; 3) = 0 &rArr; x = &minus;6</span> (<strong>VALID</strong>) and <span class="math">x = 3</span> (<strong style="color:var(--error);">EXTRANEOUS &mdash; REJECT!</strong>). Final answer: <strong><span class="math">x = &minus;6</span></strong>.`
-    ],
-    [
-      `<span class="step-badge">Equation</span> <span class="math">4 / (x &minus; 2) = 2x / (x &minus; 2) &minus; 1</span>`,
-      `<span class="step-badge">Step 1 (Restrictions)</span> Excluded value: <strong><span class="math">x &ne; 2</span></strong>.`,
-      `<span class="step-badge">Step 2 (Clear LCD)</span> Multiply every term (including <span class="math">&minus;1</span>!) by <span class="math">(x &minus; 2)</span>: <span class="math">4 = 2x &minus; (x &minus; 2) &rArr; 4 = x + 2 &rArr; x = 2</span>`,
-      `<span class="step-badge">Step 3 (Check!)</span> <span class="math">x = 2</span> hits the excluded restriction (<span class="math">4/0</span> undefined)! Since ALL candidates fail, answer is <strong style="color:var(--error);">No Solution</strong>.`
-    ],
-    [
-      `<span class="step-badge">Equation</span> <span class="math">(x + 2) / 3 = 4 / (x + 1)</span>`,
-      `<span class="step-badge">Step 1 (Restrictions)</span> Excluded value: <strong><span class="math">x &ne; &minus;1</span></strong>.`,
-      `<span class="step-badge">Step 2 (Clear / Cross-Multiply)</span> <span class="math">(x + 2)(x + 1) = 12 &rArr; x<sup>2</sup> + 3x + 2 = 12 &rArr; x<sup>2</sup> + 3x &minus; 10 = 0</span>`,
-      `<span class="step-badge">Step 3 (Solve &amp; Check!)</span> <span class="math">(x + 5)(x &minus; 2) = 0 &rArr; x = &minus;5, 2</span>. Neither hits <span class="math">&minus;1</span> &rArr; <strong>Both Valid (<span class="math">x = &minus;5, 2</span>)</strong>!`
-    ],
-    [
-      `<span class="step-badge">Problem</span> Pipe A fills a tank in <span class="math">6</span> hrs. Together with Pipe B, they fill it in <span class="math">2</span> hrs. How long does Pipe B take alone?`,
-      `<span class="step-badge">Step 1 (Rate Setup)</span> Rates add: <span class="math">1/6 + 1/x = 1/2</span> (domain <span class="math">x &gt; 0</span>).`,
-      `<span class="step-badge">Step 2 (Clear LCD = 6x)</span> Multiply every term by <span class="math">6x</span>: <span class="math">x + 6 = 3x &rArr; 6 = 2x</span>`,
-      `<span class="step-badge">Step 3 (Check!)</span> <strong><span class="math">x = 3</span> hours</strong> (Valid: <span class="math">1/6 + 1/3 = 3/6 = 1/2</span> &#10003;).`
-    ]
-  ];
-  let eqIdx = 0, eqShown = 4;
-  function renderEqSteps() {
-    document.getElementById("u4-eq-steps").innerHTML = eqCases[eqIdx].slice(0, eqShown).map(s => `<div class="step-box">${s}</div>`).join("");
+  document.querySelectorAll("[data-show-math]").forEach(btn => btn.addEventListener("click", () => { const el = document.getElementById(btn.dataset.showMath); el.style.display = el.style.display === "none" ? "block" : "none"; }));
+  function setCoachFb(id, ok, msg, stepId, unlockId) {
+    const fb = document.getElementById(id); fb.style.display = "block";
+    fb.className = "callout coach-fb " + (ok ? "callout-success" : "callout-error");
+    fb.innerHTML = (ok ? "<strong>Step Mastered!</strong> " : "<strong>Check This Step:</strong> ") + msg;
+    if (ok) { document.getElementById(stepId).classList.add("passed"); if (unlockId) document.getElementById(unlockId).classList.remove("locked"); }
   }
-  document.querySelectorAll("#u4-eq-presets .btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#u4-eq-presets .btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      eqIdx = parseInt(btn.dataset.eq, 10);
-      eqShown = 1;
-      renderEqSteps();
-    });
+
+  // Coach 1
+  const c1SignPicked = ["", "", ""];
+  document.querySelectorAll("[data-c1s]").forEach(b => b.addEventListener("click", () => {
+    const idx = parseInt(b.dataset.c1s, 10); c1SignPicked[idx] = b.dataset.v;
+    document.querySelectorAll(`[data-c1s="${idx}"]`).forEach(x => x.classList.toggle("active", x === b));
+  }));
+  document.getElementById("u4-c1-unlock").addEventListener("click", () => ["u4-c1-s2", "u4-c1-s3"].forEach(id => document.getElementById(id).classList.remove("locked")));
+  document.getElementById("u4-c1-chk1").addEventListener("click", () => {
+    const g = [parseMathVal(document.getElementById("u4-c1-d1").value), parseMathVal(document.getElementById("u4-c1-d2").value)].sort((a, b) => a - b);
+    if (g.some(Number.isNaN) || Math.abs(g[0] + 2) > 0.02 || Math.abs(g[1] - 1) > 0.02) return setCoachFb("u4-c1-fb1", false, "Factor (x − 1)(x + 2) = 0 to exclude BOTH 1 and −2!", "u4-c1-s1");
+    setCoachFb("u4-c1-fb1", true, "Original denominator exclusions {−2, 1} locked in! Step 2 unlocked.", "u4-c1-s1", "u4-c1-s2");
   });
-  document.getElementById("u4-eq-prev").addEventListener("click", () => { eqShown = Math.max(1, eqShown - 1); renderEqSteps(); });
-  document.getElementById("u4-eq-next").addEventListener("click", () => { eqShown = Math.min(4, eqShown + 1); renderEqSteps(); });
-  document.getElementById("u4-eq-all").addEventListener("click", () => { eqShown = 4; renderEqSteps(); });
-  renderEqSteps();
+  document.getElementById("u4-c1-chk2").addEventListener("click", () => {
+    const hx = parseMathVal(document.getElementById("u4-c1-hx").value), hy = parseMathVal(document.getElementById("u4-c1-hy").value), va = parseMathVal(document.getElementById("u4-c1-va").value);
+    if (Math.abs(hx - 1) > 0.02 || Math.abs(hy - 2 / 3) > 0.02) return setCoachFb("u4-c1-fb2", false, "Canceled (x − 1) gives Hole at x = 1, y = (1 + 1)/(1 + 2) = 2/3.", "u4-c1-s2");
+    if (Math.abs(va + 2) > 0.02) return setCoachFb("u4-c1-fb2", false, "Surviving denominator (x + 2) = 0 gives VA x = −2.", "u4-c1-s2");
+    setCoachFb("u4-c1-fb2", true, "Hole (1, 2/3) & VA x = −2 mastered! Step 3 unlocked.", "u4-c1-s2", "u4-c1-s3");
+  });
+  document.getElementById("u4-c1-chk3").addEventListener("click", () => {
+    const ha = parseMathVal(document.getElementById("u4-c1-ha").value), xi = parseMathVal(document.getElementById("u4-c1-xi").value);
+    if (Math.abs(ha - 1) > 0.02 || Math.abs(xi + 1) > 0.02) return setCoachFb("u4-c1-fb3", false, "Same degree gives HA y = 1; simplified numerator x + 1 = 0 gives x-int x = −1.", "u4-c1-s3");
+    if (c1SignPicked[0] !== "+" || c1SignPicked[1] !== "-" || c1SignPicked[2] !== "+")
+      return setCoachFb("u4-c1-fb3", false, "Test points on (x + 1)/(x + 2): x=−3 gives (−)/(−)=+; x=−1.5 gives (−)/(+)=−; x=0 gives (+)/(+)=+.", "u4-c1-s3");
+    setCoachFb("u4-c1-fb3", true, "Complete graphing analysis & Sign Chart verified!", "u4-c1-s3");
+  });
+
+  // Coach 2
+  document.getElementById("u4-c2-unlock").addEventListener("click", () => document.getElementById("u4-c2-s2").classList.remove("locked"));
+  document.getElementById("u4-c2-chk1").addEventListener("click", () => {
+    const k = parseMathVal(document.getElementById("u4-c2-k").value), A = parseMathVal(document.getElementById("u4-c2-A").value), B = parseMathVal(document.getElementById("u4-c2-B").value);
+    if (Math.abs(B - 14) < 0.02) return setCoachFb("u4-c2-fb1", false, "Negative distribution trap! 3(4) − (+2) = 12 − 2 = +10, NOT 12 + 2 = 14!", "u4-c2-s1");
+    if (Math.abs(k - 4) > 0.02 || Math.abs(A - 2) > 0.02 || Math.abs(B - 10) > 0.02) return setCoachFb("u4-c2-fb1", false, "Check 3(x + 4) − (x + 2) = 2x + 10 → k=4, A=2, B=10.", "u4-c2-s1");
+    setCoachFb("u4-c2-fb1", true, "Subtraction & negative sign distribution clean! Part B unlocked.", "u4-c2-s1", "u4-c2-s2");
+  });
+  document.getElementById("u4-c2-chk2").addEventListener("click", () => {
+    const P = parseMathVal(document.getElementById("u4-c2-P").value), Q = parseMathVal(document.getElementById("u4-c2-Q").value);
+    const R = parseMathVal(document.getElementById("u4-c2-R").value), S = parseMathVal(document.getElementById("u4-c2-S").value), v2 = parseMathVal(document.getElementById("u4-c2-v2").value);
+    if (Math.abs(P - 6) > 0.02 || Math.abs(Q - 1) > 0.02 || Math.abs(R - 12) > 0.02 || Math.abs(S + 2) > 0.02 || Math.abs(v2 - 1) > 0.02)
+      return setCoachFb("u4-c2-fb2", false, "Multiply each term by 3x: Top 6 + 1x, Bottom 12 − 2x, and at x = 2 value is 8/8 = 1.", "u4-c2-s2");
+    setCoachFb("u4-c2-fb2", true, "Super-LCD flattening mastered!", "u4-c2-s2");
+  });
+
+  // Coach 3: Rational Equation & Extraneous Classifier
+  let c3Cls1 = "", c3Cls2 = "";
+  document.getElementById("u4-c3-k1").addEventListener("click", e => { c3Cls1 = "valid"; e.target.classList.add("active"); document.getElementById("u4-c3-x1").classList.remove("active"); });
+  document.getElementById("u4-c3-x1").addEventListener("click", e => { c3Cls1 = "ext"; e.target.classList.add("active"); document.getElementById("u4-c3-k1").classList.remove("active"); });
+  document.getElementById("u4-c3-k2").addEventListener("click", e => { c3Cls2 = "valid"; e.target.classList.add("active"); document.getElementById("u4-c3-x2").classList.remove("active"); });
+  document.getElementById("u4-c3-x2").addEventListener("click", e => { c3Cls2 = "ext"; e.target.classList.add("active"); document.getElementById("u4-c3-k2").classList.remove("active"); });
+  document.getElementById("u4-c3-unlock").addEventListener("click", () => ["u4-c3-s2", "u4-c3-s3"].forEach(id => document.getElementById(id).classList.remove("locked")));
+  document.getElementById("u4-c3-chk1").addEventListener("click", () => {
+    const g = [parseMathVal(document.getElementById("u4-c3-e1").value), parseMathVal(document.getElementById("u4-c3-e2").value)].sort((a, b) => a - b);
+    if (g.some(Number.isNaN) || Math.abs(g[0] + 1) > 0.02 || Math.abs(g[1] - 3) > 0.02) return setCoachFb("u4-c3-fb1", false, "Set each denominator = 0: x = 3 and x = −1.", "u4-c3-s1");
+    setCoachFb("u4-c3-fb1", true, "Excluded list {−1, 3} recorded! Step 2 unlocked.", "u4-c3-s1", "u4-c3-s2");
+  });
+  document.getElementById("u4-c3-chk2").addEventListener("click", () => {
+    const B = parseMathVal(document.getElementById("u4-c3-B").value), C = parseMathVal(document.getElementById("u4-c3-C").value);
+    const rs = [parseMathVal(document.getElementById("u4-c3-r1").value), parseMathVal(document.getElementById("u4-c3-r2").value)].sort((a, b) => a - b);
+    if (Math.abs(B - 3) > 0.02 || Math.abs(C + 18) > 0.02) return setCoachFb("u4-c3-fb2", false, "x(x+1) + 2(x−3) = 12 expands to x² + 3x − 6 − 12 = x² + 3x − 18 = 0.", "u4-c3-s2");
+    if (rs.some(Number.isNaN) || Math.abs(rs[0] + 6) > 0.02 || Math.abs(rs[1] - 3) > 0.02) return setCoachFb("u4-c3-fb2", false, "(x + 6)(x − 3) = 0 gives candidate roots −6 and 3.", "u4-c3-s2");
+    setCoachFb("u4-c3-fb2", true, "Candidates −6 and 3 found! Now check for Extraneous roots in Step 3.", "u4-c3-s2", "u4-c3-s3");
+  });
+  document.getElementById("u4-c3-chk3").addEventListener("click", () => {
+    if (c3Cls1 !== "valid" || c3Cls2 !== "ext") return setCoachFb("u4-c3-fb3", false, "Compare against Step 1: −6 is safe (VALID), while 3 hits excluded value x = 3 (EXTRANEOUS)!", "u4-c3-s3");
+    setCoachFb("u4-c3-fb3", true, "Only x = −6 survives — Extraneous root x = 3 safely caught!", "u4-c3-s3");
+  });
 
   // =========================================================================
-  // TAB 4: EXAM PRACTICE (9 MCQs + 3 ACTIVE-RECALL DRILLS)
+  // TAB 4: 15-QUESTION 3-TIER PRACTICE + WEAK-SPOT DASHBOARD
   // =========================================================================
+  const topicsList = ["Graphs & Asymptotes", "Operations & Complex Frac", "Equations & Extraneous", "Word Problems"];
   const quizItems = [
-    {
-      type: "mcq",
-      sec: "Graphs & Asymptotes",
-      q: "Find all holes and vertical asymptotes of  f(x) = (x² − 9) / (x² − 2x − 3).",
-      hint: "Factor top as (x − 3)(x + 3) and bottom as (x − 3)(x + 1). Cancel (x − 3) carefully and plug x = 3 into the simplified function!",
-      options: [
-        { text: "Vertical asymptotes at x = 3 and x = −1; no holes", correct: false, fb: "Factor (x − 3) cancels with the numerator! A canceled factor creates a Hole, not a Vertical Asymptote." },
-        { text: "Hole at (3, 3/2) and vertical asymptote at x = −1", correct: true, fb: "Spot on! Canceling (x − 3) leaves (x + 3)/(x + 1): plugging x = 3 gives y = 6/4 = 3/2 for the Hole, and surviving (x + 1) gives VA x = −1." },
-        { text: "Hole at (3, 0) and vertical asymptote at x = −1", correct: false, fb: "Never assume a hole's y-coordinate is 0! Evaluate the simplified expression (x + 3)/(x + 1) at x = 3 → 6/4 = 3/2." },
-        { text: "Hole at (−3, 0) and vertical asymptote at x = 3", correct: false, fb: "(x + 3) is only in the numerator (it gives the x-intercept (−3, 0)), while (x − 3) cancels to make the hole at x = 3." }
-      ]
+    // L1: 5 MCQs
+    { type: "mcq", tier: "L1", sec: "Graphs & Asymptotes", q: "Find all holes and vertical asymptotes of  f(x) = (x² − 9) / (x² − 2x − 3).", hint: "Factor top (x − 3)(x + 3) and bottom (x − 3)(x + 1); cancel (x − 3) and plug x = 3 into simplified fraction.", options: [
+      { text: "Vertical asymptotes at x = 3 and x = −1; no holes", correct: false, fb: "Common factor (x − 3) cancels cleanly — canceled factors create Holes, not VAs!" },
+      { text: "Hole at (3, 3/2) and vertical asymptote at x = −1", correct: true, fb: "Spot on! Canceling (x − 3) leaves (x + 3)/(x + 1) → Hole (3, 6/4 = 3/2) and VA x = −1." },
+      { text: "Hole at (3, 0) and vertical asymptote at x = −1", correct: false, fb: "Plug x = 3 into simplified (x + 3)/(x + 1): y = 6/4 = 3/2, never 0!" },
+      { text: "Hole at (−3, 0) and vertical asymptote at x = 3", correct: false, fb: "(x + 3) is only in the numerator (x-int), while (x − 3) cancels." }
+    ]},
+    { type: "mcq", tier: "L1", sec: "Graphs & Asymptotes", q: "What is the domain of  g(x) = (x + 4) / (x² + 2x − 8) ?", hint: "Domain ALWAYS comes from the ORIGINAL denominator before canceling!", options: [
+      { text: "All real numbers except x = 2", correct: false, fb: "Trap! Even though (x + 4) cancels to form a hole, g(−4) = 0/0 is STILL undefined!" },
+      { text: "All real numbers except x = −4", correct: false, fb: "(x + 4)(x − 2) also vanishes at x = 2." },
+      { text: "All real numbers except x = −4 and x = 2", correct: true, fb: "Exact! Exclude BOTH Hole (−4) and Vertical Asymptote (2)." },
+      { text: "All real numbers except x = 4 and x = −2", correct: false, fb: "Check factoring: x² + 2x − 8 = (x + 4)(x − 2)." }
+    ]},
+    { type: "mcq", tier: "L1", sec: "Graphs & Asymptotes", q: "For transformed reciprocal  f(x) = −2 / (x + 3) + 5  (A2P.PAFR.4.1), identify VA, HA, and Range.", hint: "Match a/(x − h) + k: x + 3 = x − (−3) gives h = −3, k = 5.", options: [
+      { text: "VA: x = 3;  HA: y = 5;  Range: y ≠ 5", correct: false, fb: "x + 3 = 0 gives x = −3, not +3." },
+      { text: "VA: x = −3;  HA: y = −2;  Range: y ≠ −2", correct: false, fb: "−2 is stretch/reflection a; horizontal asymptote is vertical shift k = 5." },
+      { text: "VA: x = −3;  HA: y = 5;  Range: y ≠ 5", correct: true, fb: "Clean! Left 3 → VA x = −3; Up 5 → HA y = 5 and Range y ≠ 5." },
+      { text: "VA: x = −3;  HA: y = 5;  Range: (−∞, ∞)", correct: false, fb: "Because −2/(x + 3) never equals 0, f(x) can never reach 5." }
+    ]},
+    { type: "mcq", tier: "L1", sec: "Operations & Complex Frac", q: "Subtract and simplify:  5 / (x − 2) − (x + 4) / (x² − 4).", hint: "Distribute the minus sign across BOTH x and +4 after putting over LCD (x − 2)(x + 2)!", options: [
+      { text: "(4x + 14) / [(x − 2)(x + 2)]", correct: false, fb: "Sign trap! 5(x + 2) − (x + 4) = 5x + 10 − x − 4 = 4x + 6, NOT 4x + 14!" },
+      { text: "(4x + 6) / [(x − 2)(x + 2)]", correct: true, fb: "Spot on! Negative distributed cleanly across (x + 4)." },
+      { text: "(5 − x − 4) / (x² − 4)", correct: false, fb: "Multiply 5 by missing LCD factor (x + 2) first!" },
+      { text: "(4x − 6) / [(x − 2)(x + 2)]", correct: false, fb: "Check 5(2) − 4 = +6." }
+    ]},
+    { type: "mcq", tier: "L1", sec: "Equations & Extraneous", q: "Solve:  2 / (x − 4) + x / (x + 2) = 12 / [(x − 4)(x + 2)].", hint: "Clear LCD, solve x² − 2x − 8 = 0, and check BOTH roots against excluded values {4, −2}!", options: [
+      { text: "x = 4 and x = −2", correct: false, fb: "Both roots make an original denominator equal to 0!" },
+      { text: "No Solution (both candidates are extraneous)", correct: true, fb: "Exact! (x − 4)(x + 2) = 0 gives ONLY excluded values 4 and −2, leaving No Solution!" },
+      { text: "x = 4 only", correct: false, fb: "x = 4 divides by 0 in 2/(x − 4)." },
+      { text: "x = −2 only", correct: false, fb: "x = −2 divides by 0 in x/(x + 2)." }
+    ]},
+    // L2: 6 Paper-Exam Checkpoints
+    { type: "drill", tier: "L2", id: "u4-q6", sec: "Graphs & Asymptotes", q: "Solve on paper: For f(x) = (x² − x − 6) / (x² − 9), find Hole coordinates (hx, hy), Vertical Asymptote va, and Horizontal Asymptote ha.", hint1: "Factor top (x − 3)(x + 2) and bottom (x − 3)(x + 3); cancel (x − 3).", hint2: "Evaluate (x + 2)/(x + 3) at x = 3 → 5/6; VA from x + 3 = 0; equal degrees give HA = 1/1.",
+      fields: [{ key: "hx", label: "Hole x", expected: 3 }, { key: "hy", label: "Hole y (e.g. 5/6)", expected: 5 / 6 }, { key: "va", label: "VA x =", expected: -3 }, { key: "ha", label: "HA y =", expected: 1 }],
+      sol: `<span class="math">[(x &minus; 3)(x + 2)] / [(x &minus; 3)(x + 3)]</span> &rArr; Hole <strong>(3, 5/6)</strong>, VA <strong><span class="math">x = &minus;3</span></strong>, HA <strong><span class="math">y = 1</span></strong>.`
     },
-    {
-      type: "mcq",
-      sec: "Graphs & Asymptotes",
-      q: "What is the domain of  g(x) = (x + 4) / (x² + 2x − 8) ?",
-      hint: "Domain ALWAYS comes from the ORIGINAL denominator before canceling any common factor!",
-      options: [
-        { text: "All real numbers except x = 2", correct: false, fb: "Trap! Even though (x + 4) cancels to form a hole at x = −4, g(−4) is still 0/0 (undefined), so x = −4 MUST stay excluded!" },
-        { text: "All real numbers except x = −4", correct: false, fb: "The denominator (x + 4)(x − 2) also equals 0 at x = 2." },
-        { text: "All real numbers except x = −4 and x = 2", correct: true, fb: "Exact! Setting the original denominator (x + 4)(x − 2) = 0 excludes BOTH x = −4 (hole) and x = 2 (VA)." },
-        { text: "All real numbers except x = 4 and x = −2", correct: false, fb: "Check the factoring signs: (x + 4)(x − 2) = x² + 2x − 8, so its zeros are −4 and +2." }
-      ]
+    { type: "drill", tier: "L2", id: "u4-q7", sec: "Operations & Complex Frac", q: "Solve on paper: Simplify (x² − 16) / (x² + 6x + 8), enter BOTH excluded values (any order), and evaluate the simplified expression at x = 6.", hint1: "Factor (x − 4)(x + 4) / [(x + 4)(x + 2)] and record denominator zeros BEFORE canceling.", hint2: "Excluded x ≠ −4, −2; simplified (x − 4)/(x + 2) at x = 6 equals 2/8 = 1/4.",
+      fields: [{ key: "e1", label: "Excluded #1", setKey: "excl", expectedSet: [-4, -2] }, { key: "e2", label: "Excluded #2", setKey: "excl", expectedSet: [-4, -2] }, { key: "v6", label: "Simplified at x=6 (frac)", expected: 0.25 }],
+      sol: `<span class="math">[(x &minus; 4)(x + 4)] / [(x + 4)(x + 2)] = <strong>(x &minus; 4)/(x + 2)</strong></span>, excluded <strong>&minus;4, &minus;2</strong>. At <span class="math">x = 6</span>: <span class="math">(6 &minus; 4)/(6 + 2) = 2/8 = <strong>1/4 (0.25)</strong></span>.`
     },
-    {
-      type: "mcq",
-      sec: "Graphs & Asymptotes",
-      q: "Identify the horizontal asymptote of  h(x) = (3x² + 5x − 1) / (6x² − 4).",
-      hint: "Compare numerator degree (2) and denominator degree (2). Equal degree → ratio of leading coefficients!",
-      options: [
-        { text: "y = 0", correct: false, fb: "y = 0 only occurs when the denominator degree is STRICTLY greater than the numerator degree (bottom-heavy)." },
-        { text: "y = 3/6 = 1/2", correct: true, fb: "Yes! Both numerator and denominator have degree 2, so the HA is y = 3/6 = 1/2." },
-        { text: "y = 2", correct: false, fb: "Divide numerator leading coefficient by denominator leading coefficient (3/6), not 6/3!" },
-        { text: "y = 1/4", correct: false, fb: "Leading terms (3x² / 6x²) control the horizontal asymptote, not the constant terms (−1 / −4)." }
-      ]
+    { type: "drill", tier: "L2", id: "u4-q8", sec: "Operations & Complex Frac", q: "Solve on paper: Divide (x² − 4) / (x + 5) ÷ (x − 2) / (x² + 5x). Enter ALL THREE excluded values (any order) and simplified value at x = 3.", hint1: "Keep-Change-Flip, factor x² − 4 and x(x + 5), and include x = 2 from flipped numerator (x − 2)!", hint2: "Excluded {−5, 0, 2}; simplified x(x + 2) at x = 3 equals 3(5) = 15.",
+      fields: [{ key: "e1", label: "Excl #1", setKey: "ex3", expectedSet: [-5, 0, 2] }, { key: "e2", label: "Excl #2", setKey: "ex3", expectedSet: [-5, 0, 2] }, { key: "e3", label: "Excl #3", setKey: "ex3", expectedSet: [-5, 0, 2] }, { key: "v3", label: "Simplified at x=3", expected: 15 }],
+      sol: `Flip &amp; cancel <span class="math">(x &minus; 2)</span> &amp; <span class="math">(x + 5)</span> &rarr; <strong><span class="math">x(x + 2)</span></strong>, excluded <strong>&minus;5, 0, 2</strong>. At <span class="math">x = 3</span>: <span class="math">3(5) = <strong>15</strong></span>.`
     },
-    {
-      type: "mcq",
-      sec: "Graphs & Asymptotes",
-      q: "For the transformed reciprocal function  f(x) = −2 / (x + 3) + 5  (A2P.PAFR.4.1), identify its VA, HA, and Range.",
-      hint: "Match to a/(x − h) + k: x + 3 = x − (−3) gives h = −3, and +5 gives k = 5.",
-      options: [
-        { text: "VA: x = 3;  HA: y = 5;  Range: y ≠ 5", correct: false, fb: "Watch the sign inside (x + 3): setting x + 3 = 0 gives VA x = −3, not +3." },
-        { text: "VA: x = −3;  HA: y = −2;  Range: y ≠ −2", correct: false, fb: "−2 is the vertical stretch/reflection a, whereas the horizontal shift/HA comes from k = +5." },
-        { text: "VA: x = −3;  HA: y = 5;  Range: y ≠ 5", correct: true, fb: "Clean! Shift left 3 gives VA x = −3, and shift up 5 gives HA y = 5 and Range (−∞, 5) ∪ (5, ∞)." },
-        { text: "VA: x = −3;  HA: y = 5;  Range: (−∞, ∞)", correct: false, fb: "Since a/(x − h) can never equal 0, a/(x − h) + 5 never reaches y = 5!" }
-      ]
+    { type: "drill", tier: "L2", id: "u4-q9", sec: "Equations & Extraneous", q: "Solve on paper: x / (x − 2) + 1 / (x + 3) = 10 / [(x − 2)(x + 3)]. Enter valid solution AND extraneous root.", hint1: "Clear LCD (x − 2)(x + 3), combine terms into a quadratic, and check against {2, −3}.", hint2: "x(x + 3) + (x − 2) = 10 ⇒ x² + 4x − 12 = (x + 6)(x − 2) = 0.",
+      fields: [{ key: "val", label: "Valid Solution", expected: -6 }, { key: "ext", label: "Extraneous Root", expected: 2 }],
+      sol: `<span class="math">(x + 6)(x &minus; 2) = 0</span> &rarr; <strong>Valid: <span class="math">x = &minus;6</span></strong>; <strong>Extraneous: <span class="math">x = 2</span></strong>.`
     },
-    {
-      type: "mcq",
-      sec: "Operations",
-      q: "Simplify completely and state excluded values:  (x² − 16) / (x² + 6x + 8).",
-      hint: "Factor numerator as (x − 4)(x + 4) and denominator as (x + 4)(x + 2).",
-      options: [
-        { text: "(x − 4) / (x + 2),   x ≠ −4, −2", correct: true, fb: "Exact! (x + 4) cancels, leaving (x − 4)/(x + 2), while keeping both −4 and −2 excluded from the domain." },
-        { text: "−2 / (6x),   x ≠ 0", correct: false, fb: "Careful! Never cancel terms across + or − (never cancel x² / x²!). Factor first." },
-        { text: "(x − 4) / (x + 2),   x ≠ −2 only", correct: false, fb: "Don't forget to include the canceled factor's restriction x ≠ −4!" },
-        { text: "(x + 4) / (x + 2),   x ≠ −4, −2", correct: false, fb: "(x + 4) canceled out, leaving (x − 4) on top." }
-      ]
+    { type: "drill", tier: "L2", id: "u4-q10", sec: "Equations & Extraneous", q: "Solve on paper: (x + 2) / 3 = 4 / (x + 1). Enter excluded value and BOTH valid solutions (any order).", hint1: "Cross-multiply (or multiply by 3(x + 1)) after excluding x = −1.", hint2: "x² + 3x + 2 = 12 ⇒ x² + 3x − 10 = (x + 5)(x − 2) = 0.",
+      fields: [{ key: "ex", label: "Excluded x =", expected: -1 }, { key: "r1", label: "Valid #1", setKey: "rset", expectedSet: [-5, 2] }, { key: "r2", label: "Valid #2", setKey: "rset", expectedSet: [-5, 2] }],
+      sol: `Excluded <span class="math">x &ne; &minus;1</span>. <span class="math">(x + 2)(x + 1) = 12 &rArr; x<sup>2</sup> + 3x &minus; 10 = (x + 5)(x &minus; 2) = 0</span> &rArr; <strong><span class="math">&minus;5, 2</span></strong> (both valid).`
     },
-    {
-      type: "mcq",
-      sec: "Operations",
-      q: "Subtract and simplify:  5 / (x − 2) − (x + 4) / (x² − 4).",
-      hint: "LCD is (x − 2)(x + 2). Watch the subtraction sign: distribute − across BOTH x and +4!",
-      options: [
-        { text: "(4x + 14) / [(x − 2)(x + 2)]", correct: false, fb: "Classic negative distribution trap! You computed 5(x + 2) − x + 4 = 4x + 14 instead of subtracting the +4 too!" },
-        { text: "(4x + 6) / [(x − 2)(x + 2)]", correct: true, fb: "Spot on! 5(x + 2) − (x + 4) = 5x + 10 − x − 4 = 4x + 6." },
-        { text: "(5 − x − 4) / (x² − 4)", correct: false, fb: "To share the LCD (x − 2)(x + 2), multiply 5 by (x + 2) first!" },
-        { text: "(4x − 6) / [(x − 2)(x + 2)]", correct: false, fb: "Check 5(2) − 4 = +6, not −6." }
-      ]
+    { type: "drill", tier: "L2", id: "u4-q11", sec: "Word Problems", q: "Solve on paper: Painter A paints a room in 4 hrs; Painter B takes 6 hrs. Enter the combined hourly rate numerator R in R/12, and total hours together (fraction/decimal).", hint1: "Add hourly rates 1/4 + 1/6 = 1/t over common denominator 12 (never average!).", hint2: "3/12 + 2/12 = 5/12 of the room per hour ⇒ take reciprocal t = 12/5 = 2.4 hrs.",
+      fields: [{ key: "R", label: "Rate numerator R/12", expected: 5 }, { key: "t", label: "Total hours (e.g. 2.4)", expected: 2.4 }],
+      sol: `<span class="math">1/4 + 1/6 = 3/12 + 2/12 = <strong>5</strong>/12</span> room/hr &rArr; <span class="math">t = 12/5 = <strong>2.4 hours</strong></span>.`
     },
-    {
-      type: "mcq",
-      sec: "Operations",
-      q: "Divide and state ALL excluded values:  (x² − 4) / (x + 5)  ÷  (x − 2) / (x² + 5x).",
-      hint: "Keep-Change-Flip, factor x² − 4 and x² + 5x = x(x + 5), and exclude any zero of BOTH original denominators AND the flipped denominator!",
-      options: [
-        { text: "x(x + 2),   x ≠ −5", correct: false, fb: "Missing restrictions! In division A/B ÷ C/D, B ≠ 0 (x ≠ −5), D ≠ 0 (x ≠ −5, 0), AND C ≠ 0 (x ≠ 2)!" },
-        { text: "x(x − 2),   x ≠ −5, 0, 2", correct: false, fb: "(x − 2) canceled with the divisor's flipped factor, leaving (x + 2)!" },
-        { text: "(x + 2) / x,   x ≠ −5, 0, 2", correct: false, fb: "x(x + 5) is in the NUMERATOR after flipping, so x stays in the numerator, not the denominator." },
-        { text: "x(x + 2),   x ≠ −5, 0, 2", correct: true, fb: "Awesome! [(x − 2)(x + 2)/(x + 5)] · [x(x + 5)/(x − 2)] = x(x + 2), with x ≠ −5, 0, 2." }
-      ]
+    // L3: 4 Honors Challenges
+    { type: "drill", tier: "L3", id: "u4-q12", sec: "Operations & Complex Frac", q: "Honors Challenge: Flatten complex fraction  [1/x + 2/(x − 1)] / [3/x − 1/(x − 1)]  into  (Ax + B) / (Cx + D).", hint1: "Multiply every small term in numerator and denominator by Super-LCD = x(x − 1).", hint2: "Top: (x − 1) + 2x = 3x − 1; Bottom: 3(x − 1) − x = 3x − 3 − x = 2x − 3.",
+      fields: [{ key: "A", label: "Top A", expected: 3 }, { key: "B", label: "Top B", expected: -1 }, { key: "C", label: "Bot C", expected: 2 }, { key: "D", label: "Bot D", expected: -3 }],
+      sol: `Multiply by <span class="math">x(x &minus; 1)</span>: Top <span class="math">(x &minus; 1) + 2x = 3x &minus; 1</span>; Bottom <span class="math">3(x &minus; 1) &minus; x = 2x &minus; 3</span> &rarr; <strong><span class="math">(3x &minus; 1)/(2x &minus; 3)</span></strong>.`
     },
-    {
-      type: "mcq",
-      sec: "Equations & Extraneous",
-      q: "Solve:  2 / (x − 4) + x / (x + 2) = 12 / [(x − 4)(x + 2)].",
-      hint: "List excluded values (x ≠ 4, −2), clear the LCD, factor the resulting quadratic, and check EVERY root against the excluded list!",
-      options: [
-        { text: "x = 4 and x = −2", correct: false, fb: "Check the denominators! Both x = 4 and x = −2 cause division by zero in the original equation!" },
-        { text: "No Solution (both candidates are extraneous)", correct: true, fb: "Exact! Clearing LCD gives 2(x + 2) + x(x − 4) = 12 ⇒ x² − 2x − 8 = (x − 4)(x + 2) = 0, and BOTH x = 4 and x = −2 are excluded!" },
-        { text: "x = 4 only", correct: false, fb: "x = 4 makes (x − 4) = 0, so it is extraneous." },
-        { text: "x = −2 only", correct: false, fb: "x = −2 makes (x + 2) = 0, so it is also extraneous." }
-      ]
+    { type: "drill", tier: "L3", id: "u4-q13", sec: "Equations & Extraneous", q: "Honors Challenge: Solve  x / (x − 4) − 3 / (x + 1) = 20 / [(x − 4)(x + 1)]. Clear LCD to x² + Bx + C = 0, then enter Valid & Extraneous roots.", hint1: "Multiply by (x − 4)(x + 1) and DISTRIBUTE −3 across (x − 4) carefully!", hint2: "x(x + 1) − 3(x − 4) = 20 ⇒ x² + x − 3x + 12 − 20 = x² − 2x − 8 = (x − 4)(x + 2) = 0.",
+      fields: [{ key: "B", label: "B in x²+Bx+C", expected: -2 }, { key: "C", label: "C in x²+Bx+C", expected: -8 }, { key: "val", label: "Valid Root", expected: -2 }, { key: "ext", label: "Extraneous Root", expected: 4 }],
+      sol: `<span class="math">x(x + 1) &minus; 3(x &minus; 4) = 20 &rArr; x<sup>2</sup> &minus; 2x &minus; 8 = (x &minus; 4)(x + 2) = 0</span>.<br /><strong>Valid: <span class="math">&minus;2</span></strong>, <strong>Extraneous: <span class="math">4</span></strong> (divides by 0!).`
     },
-    {
-      type: "mcq",
-      sec: "Applications",
-      q: "Painter A paints a room in 4 hours and Painter B paints the same room in 6 hours. Working together, how long will it take?",
-      hint: "Add rates per hour: 1/4 + 1/6 = 1/t. Never take the plain average (4 + 6)/2!",
-      options: [
-        { text: "5 hours", correct: false, fb: "Two people working together must finish FASTER than the faster painter (< 4 hrs)! Never average 4 and 6." },
-        { text: "2 hours", correct: false, fb: "1/4 + 1/6 = 5/12, whose reciprocal is 12/5 = 2.4 hours (1/4 + 1/4 would be 2 hours)." },
-        { text: "2.4 hours (12/5 hours)", correct: true, fb: "Spot on! 1/4 + 1/6 = 3/12 + 2/12 = 5/12 of the room per hour ⇒ t = 12/5 = 2.4 hours." },
-        { text: "10 hours", correct: false, fb: "Working together shouldn't take longer than working alone! Add hourly rates 1/4 + 1/6." }
-      ]
+    { type: "drill", tier: "L3", id: "u4-q14", sec: "Graphs & Asymptotes", q: "Honors Challenge: Reverse-engineer rational function f(x) = [k(x − a)(x − c)] / [(x − b)(x − c)] with Hole at x = 2, VA x = −3, x-int (5, 0), and HA y = 4. Find k, a, b, c, and Hole's y-coordinate.", hint1: "HA y = 4 sets k = 4; x-int gives (x − a); VA gives (x − b); Hole factor (x − c) appears in BOTH top & bottom!", hint2: "f(x) = [4(x − 5)(x − 2)] / [(x + 3)(x − 2)]; plug x = 2 into simplified 4(x − 5)/(x + 3) for Hole y.",
+      fields: [{ key: "k", label: "k (HA)", expected: 4 }, { key: "a", label: "a (x-int)", expected: 5 }, { key: "b", label: "b (VA)", expected: -3 }, { key: "c", label: "c (Hole x)", expected: 2 }, { key: "hy", label: "Hole y (frac)", expected: -2.4 }],
+      sol: `<span class="math">k=4, a=5, b=&minus;3, c=2</span>. Simplified <span class="math">4(x &minus; 5)/(x + 3)</span> at <span class="math">x = 2</span> gives Hole <span class="math">y = 4(&minus;3)/5 = <strong>&minus;12/5 (&minus;2.4)</strong></span>.`
     },
-    {
-      type: "drill",
-      id: "u4-d10",
-      sec: "Graphs & Asymptotes",
-      q: "Active Recall: For f(x) = (x² − x − 6) / (x² − 9), find the Hole coordinates (x, y) and Vertical Asymptote x = a. (Enter fraction or 3-decimal y).",
-      hint: "Factor top as (x − 3)(x + 2) and bottom as (x − 3)(x + 3). Cancel (x − 3), plug x = 3 into simplified (x + 2)/(x + 3), and read surviving VA.",
-      fields: [
-        { key: "hx", label: "Hole x-coord", expected: 3 },
-        { key: "hy", label: "Hole y-coord (e.g. 5/6)", expected: 5 / 6 },
-        { key: "va", label: "Vertical Asymptote x =", expected: -3 }
-      ],
-      solutionHtml: `
-        <strong>Worked Solution:</strong><br/>
-        Factor: <span class="math">[(x &minus; 3)(x + 2)] / [(x &minus; 3)(x + 3)]</span>.<br/>
-        Cancel <span class="math">(x &minus; 3)</span> &rarr; Hole at <strong><span class="math">x = 3</span></strong>, with <span class="math">y = (3 + 2)/(3 + 3) = <strong>5/6</strong></span> (&approx; 0.833).<br/>
-        Surviving denominator <span class="math">(x + 3) = 0</span> &rarr; Vertical Asymptote at <strong><span class="math">x = &minus;3</span></strong>.`
-    },
-    {
-      type: "drill",
-      id: "u4-d11",
-      sec: "Equations & Extraneous",
-      q: "Active Recall: Solve  x / (x − 2) + 1 / (x + 3) = 10 / [(x − 2)(x + 3)]. Enter BOTH the valid solution AND the extraneous root.",
-      hint: "Clear LCD (x − 2)(x + 3) to get x(x + 3) + (x − 2) = 10 ⇒ x² + 4x − 12 = 0, factor, and check x ≠ 2, −3.",
-      fields: [
-        { key: "val", label: "Valid Solution x =", expected: -6 },
-        { key: "ext", label: "Extraneous Root x =", expected: 2 }
-      ],
-      solutionHtml: `
-        <strong>Worked Solution:</strong><br/>
-        Excluded values: <span class="math">x &ne; 2, &minus;3</span>.<br/>
-        Multiply by LCD: <span class="math">x(x + 3) + (x &minus; 2) = 10 &rArr; x<sup>2</sup> + 4x &minus; 12 = 0 &rArr; (x + 6)(x &minus; 2) = 0</span>.<br/>
-        Valid solution: <strong><span class="math">x = &minus;6</span></strong>. Extraneous root (makes <span class="math">x &minus; 2 = 0</span>): <strong><span class="math">x = 2</span></strong>.`
-    },
-    {
-      type: "drill",
-      id: "u4-d12",
-      sec: "Applications",
-      q: "Active Recall: A boat travels 16 miles downstream (speed r + 2) and 16 miles upstream (speed r − 2) in 6 hours total:  16/(r + 2) + 16/(r − 2) = 6. Enter still-water speed r (mph).",
-      hint: "Multiply by (r + 2)(r − 2) = r² − 4 to get 16(r − 2) + 16(r + 2) = 6(r² − 4) ⇒ 32r = 6r² − 24, divide by 2, and reject any r ≤ 0!",
-      fields: [
-        { key: "r", label: "Boat speed r (mph)", expected: 6 }
-      ],
-      solutionHtml: `
-        <strong>Worked Solution:</strong><br/>
-        <span class="math">32r = 6r<sup>2</sup> &minus; 24 &rArr; 3r<sup>2</sup> &minus; 16r &minus; 12 = 0 &rArr; (3r + 2)(r &minus; 6) = 0</span>.<br/>
-        Reject <span class="math">r = &minus;2/3</span> (negative speed). Keep <strong><span class="math">r = 6 mph</span></strong> (<span class="math">16/8 + 16/4 = 2 + 4 = 6</span> hrs &#10003;).`
+    { type: "drill", tier: "L3", id: "u4-q15", sec: "Word Problems", q: "Honors Challenge: A chemist starts with 10 L of 20% acid solution. How many liters x of pure 100% acid must be added to raise concentration to 50%: (I + x) / (10 + x) = 0.50? Enter initial acid I and added x.", hint1: "Initial pure acid I = 20% of 10 L = 2 L; then solve (2 + x)/(10 + x) = 1/2.", hint2: "2(2 + x) = 10 + x ⇒ 4 + 2x = 10 + x ⇒ x = 6.",
+      fields: [{ key: "I", label: "Initial pure acid I (L)", expected: 2 }, { key: "x", label: "Added pure acid x (L)", expected: 6 }],
+      sol: `<span class="math">I = 0.20(10) = <strong>2 L</strong></span>; <span class="math">(2 + x)/(10 + x) = 0.5 &rArr; 2 + x = 5 + 0.5x &rArr; <strong>x = 6 L</strong></span> (<span class="math">8/16 = 50%</span> &#10003;).`
     }
   ];
 
-  const masteredSet = new Set();
-  let currentFilter = "all";
-
-  function updateScore() {
+  const masteredSet = new Set(); let tierFilter = "all", topicFilter = "all";
+  function renderDashboard() {
     document.getElementById("header-score").textContent = `Practice: ${masteredSet.size} / ${quizItems.length} Mastered`;
+    document.getElementById("topic-dashboard").innerHTML = topicsList.map(t => {
+      const idxs = quizItems.map((it, i) => it.sec === t ? i : -1).filter(i => i !== -1);
+      const done = idxs.filter(i => masteredSet.has(i)).length, pct = Math.round((done / idxs.length) * 100);
+      return `<div class="stat-card"><div class="stat-label">${t}</div><div class="stat-value">${done} / ${idxs.length} Mastered (${pct}%)</div><div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div></div>`;
+    }).join("");
   }
-  function parseMathVal(str) {
-    const s = String(str).trim().replace(/\s+/g, "");
-    if (!s) return NaN;
-    if (/^[+-]?\d+\/[+-]?\d+$/.test(s)) {
-      const [num, den] = s.split("/").map(Number);
-      return den === 0 ? NaN : num / den;
-    }
-    const v = Number(s);
-    return Number.isFinite(v) ? v : NaN;
+  function applyQuizFilters() {
+    document.querySelectorAll(".quiz-card").forEach(c => {
+      c.style.display = ((tierFilter === "all" || c.dataset.tier === tierFilter) && (topicFilter === "all" || c.dataset.sec === topicFilter)) ? "block" : "none";
+    });
   }
-
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
   function renderQuiz() {
     const container = document.getElementById("quiz-container");
     container.innerHTML = quizItems.map((item, qi) => {
-      const hidden = currentFilter !== "all" && item.sec !== currentFilter ? 'style="display:none;"' : "";
+      const tCls = item.tier === "L1" ? "pill-l1" : (item.tier === "L2" ? "pill-l2" : "pill-l3");
+      const tLbl = item.tier === "L1" ? "L1 Concept" : (item.tier === "L2" ? "L2 Exam Checkpoint" : "L3 Honors Challenge");
       if (item.type === "mcq") {
-        return `
-          <div class="quiz-card" id="qcard-${qi}" data-sec="${item.sec}" ${hidden}>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="pill">${item.sec} &nbsp;&bull;&nbsp; Q${qi + 1} of ${quizItems.length}</span>
-              <button class="btn" data-hint="${qi}">Need a Hint?</button>
-            </div>
-            <div class="quiz-q math">${item.q}</div>
-            <div id="qhint-${qi}" class="callout callout-warn" style="display:none; margin-bottom:10px;">
-              <strong>Hint:</strong> ${item.hint}
-            </div>
-            <div>
-              ${item.options.map((opt, oi) => `
-                <button class="quiz-opt" data-qi="${qi}" data-oi="${oi}">
-                  <strong>${String.fromCharCode(65 + oi)}.</strong> <span class="math">${opt.text}</span>
-                </button>`).join("")}
-            </div>
-            <div class="quiz-feedback" id="qfb-${qi}"></div>
-          </div>`;
-      }
-      return `
-        <div class="quiz-card" id="qcard-${qi}" data-sec="${item.sec}" ${hidden}>
+        return `<div class="quiz-card" id="qcard-${qi}" data-tier="${item.tier}" data-sec="${item.sec}">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="pill">${item.sec} &nbsp;&bull;&nbsp; Q${qi + 1} of ${quizItems.length} (Active Recall)</span>
+            <div><span class="pill ${tCls}">${tLbl}</span> <span class="pill">${escHtml(item.sec)} &bull; Q${qi + 1}</span></div>
             <button class="btn" data-hint="${qi}">Need a Hint?</button>
           </div>
-          <div class="quiz-q math">${item.q}</div>
-          <div id="qhint-${qi}" class="callout callout-warn" style="display:none; margin-bottom:10px;">
-            <strong>Hint:</strong> ${item.hint}
-          </div>
-          <div class="drill-row">
-            ${item.fields.map(f => `
-              <div class="drill-field">
-                <label for="${item.id}-${f.key}">${f.label}</label>
-                <input class="drill-input" id="${item.id}-${f.key}" type="text" placeholder="?" />
-              </div>`).join("")}
-            <button class="btn btn-primary" data-check-drill="${qi}">Check Answer</button>
-            <button class="btn" data-sol-drill="${qi}">Show Worked Solution</button>
-          </div>
+          <div class="quiz-q math">${escHtml(item.q)}</div>
+          <div id="qhint-${qi}" class="callout callout-warn" style="display:none;"><strong>Hint:</strong> ${escHtml(item.hint)}</div>
+          <div>${item.options.map((opt, oi) => `<button class="quiz-opt" data-qi="${qi}" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> <span class="math">${escHtml(opt.text)}</span></button>`).join("")}</div>
           <div class="quiz-feedback" id="qfb-${qi}"></div>
-          <div class="callout" id="qsol-${qi}" style="display:none;">${item.solutionHtml}</div>
         </div>`;
+      }
+      return `<div class="quiz-card" id="qcard-${qi}" data-tier="${item.tier}" data-sec="${item.sec}">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div><span class="pill ${tCls}">${tLbl}</span> <span class="pill">${escHtml(item.sec)} &bull; Q${qi + 1}</span></div>
+          <div class="btn-row" style="margin-bottom:0;"><button class="btn" data-h1="${qi}">Hint 1 (Strategy)</button><button class="btn" data-h2="${qi}">Hint 2 (Algebra)</button></div>
+        </div>
+        <div class="quiz-q math">${escHtml(item.q)}</div>
+        <div id="qh1-${qi}" class="callout callout-warn" style="display:none;"><strong>Strategy Hint:</strong> ${escHtml(item.hint1)}</div>
+        <div id="qh2-${qi}" class="callout callout-warn" style="display:none;"><strong>Algebra Setup:</strong> ${escHtml(item.hint2)}</div>
+        <div class="drill-row">
+          ${item.fields.map(f => `<div class="drill-field"><label for="${item.id}-${f.key}">${escHtml(f.label)}</label><input class="drill-input" id="${item.id}-${f.key}" placeholder="?" /></div>`).join("")}
+          <button class="btn btn-primary" data-check-drill="${qi}">Check Answer</button>
+          <button class="btn" data-sol-drill="${qi}">Show Full Unskipped Solution</button>
+        </div>
+        <div class="quiz-feedback" id="qfb-${qi}"></div>
+        <div class="callout" id="qsol-${qi}" style="display:none;"><strong>Full Unskipped Solution:</strong><br />${item.sol}</div>
+      </div>`;
     }).join("");
 
-    container.querySelectorAll("[data-hint]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const el = document.getElementById("qhint-" + btn.dataset.hint);
-        el.style.display = el.style.display === "none" ? "block" : "none";
-      });
-    });
+    container.querySelectorAll("[data-hint]").forEach(b => b.addEventListener("click", () => { const el = document.getElementById("qhint-" + b.dataset.hint); el.style.display = el.style.display === "none" ? "block" : "none"; }));
+    container.querySelectorAll("[data-h1]").forEach(b => b.addEventListener("click", () => { const el = document.getElementById("qh1-" + b.dataset.h1); el.style.display = el.style.display === "none" ? "block" : "none"; }));
+    container.querySelectorAll("[data-h2]").forEach(b => b.addEventListener("click", () => { const el = document.getElementById("qh2-" + b.dataset.h2); el.style.display = el.style.display === "none" ? "block" : "none"; }));
+    container.querySelectorAll("[data-sol-drill]").forEach(b => b.addEventListener("click", () => { const el = document.getElementById("qsol-" + b.dataset.solDrill); el.style.display = el.style.display === "none" ? "block" : "none"; }));
 
-    container.querySelectorAll(".quiz-opt").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const qi = parseInt(btn.dataset.qi, 10);
-        const oi = parseInt(btn.dataset.oi, 10);
-        const opt = quizItems[qi].options[oi];
-        const card = document.getElementById("qcard-" + qi);
-        card.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("correct", "wrong"));
-        btn.classList.add(opt.correct ? "correct" : "wrong");
+    container.querySelectorAll(".quiz-opt").forEach(btn => btn.addEventListener("click", () => {
+      const qi = parseInt(btn.dataset.qi, 10), oi = parseInt(btn.dataset.oi, 10), opt = quizItems[qi].options[oi];
+      document.getElementById("qcard-" + qi).querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("correct", "wrong"));
+      btn.classList.add(opt.correct ? "correct" : "wrong");
+      const fb = document.getElementById("qfb-" + qi); fb.style.display = "block";
+      fb.className = "quiz-feedback " + (opt.correct ? "callout callout-success" : "callout callout-error");
+      fb.innerHTML = (opt.correct ? "<strong>Mastered!</strong> " : "<strong>Check again:</strong> ") + escHtml(opt.fb);
+      if (opt.correct) { masteredSet.add(qi); renderDashboard(); }
+    }));
 
-        const fb = document.getElementById("qfb-" + qi);
-        fb.style.display = "block";
-        fb.className = "quiz-feedback " + (opt.correct ? "callout callout-success" : "callout callout-error");
-        fb.innerHTML = (opt.correct ? "<strong>Correct!</strong> " : "<strong>Not quite &mdash; check why:</strong> ") + opt.fb;
-
-        if (opt.correct) {
-          masteredSet.add(qi);
-          updateScore();
-        }
-      });
-    });
-
-    container.querySelectorAll("[data-check-drill]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const qi = parseInt(btn.dataset.checkDrill, 10);
-        const item = quizItems[qi];
-        const fb = document.getElementById("qfb-" + qi);
-        fb.style.display = "block";
-
-        let allOk = true;
-        const notes = [];
-        item.fields.forEach(f => {
-          const inp = document.getElementById(`${item.id}-${f.key}`);
-          const val = parseMathVal(inp.value);
-          if (Number.isNaN(val)) {
-            allOk = false;
-            notes.push(`${f.label}: please enter a number or fraction (like 5/6).`);
-          } else if (Math.abs(val - f.expected) < 0.015) {
-            notes.push(`${f.label} ✓`);
-          } else {
-            allOk = false;
-            notes.push(`${f.label}: not ${inp.value.trim()} — re-check your algebra or open Hint.`);
+    container.querySelectorAll("[data-check-drill]").forEach(btn => btn.addEventListener("click", () => {
+      const qi = parseInt(btn.dataset.checkDrill, 10), item = quizItems[qi], fb = document.getElementById("qfb-" + qi);
+      fb.style.display = "block";
+      let ok = true; const notes = [];
+      const setsSeen = new Set();
+      item.fields.forEach(f => {
+        if (f.setKey) {
+          if (setsSeen.has(f.setKey)) return;
+          setsSeen.add(f.setKey);
+          const group = item.fields.filter(x => x.setKey === f.setKey);
+          const vals = group.map(x => parseMathVal(document.getElementById(`${item.id}-${x.key}`).value));
+          const exp = [...f.expectedSet].sort((a, b) => a - b);
+          if (vals.some(Number.isNaN)) { ok = false; notes.push(`Fill all ${group.length} set boxes`); }
+          else {
+            const got = [...vals].sort((a, b) => a - b);
+            if (got.every((v, i) => Math.abs(v - exp[i]) < 0.015)) notes.push(`Set (${exp.length}) ✓`);
+            else { ok = false; notes.push(`Re-check set values`); }
           }
-        });
-
-        fb.className = "quiz-feedback " + (allOk ? "callout callout-success" : "callout callout-error");
-        fb.innerHTML = (allOk ? "<strong>Mastered!</strong> " : "<strong>Check again:</strong> ") + notes.join(" &nbsp;|&nbsp; ");
-        if (allOk) {
-          masteredSet.add(qi);
-          updateScore();
+        } else {
+          const inp = document.getElementById(`${item.id}-${f.key}`), v = parseMathVal(inp.value);
+          if (Number.isNaN(v)) { ok = false; notes.push(`${f.label}: enter a number/fraction`); }
+          else if (Math.abs(v - f.expected) < 0.015) notes.push(`${f.label} ✓`);
+          else { ok = false; notes.push(`${f.label}: not ${inp.value.trim()}`); }
         }
       });
-    });
-
-    container.querySelectorAll("[data-sol-drill]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const el = document.getElementById("qsol-" + btn.dataset.solDrill);
-        el.style.display = el.style.display === "none" ? "block" : "none";
-      });
-    });
+      fb.className = "quiz-feedback " + (ok ? "callout callout-success" : "callout callout-error");
+      fb.innerHTML = (ok ? "<strong>Mastered!</strong> " : "<strong>Re-check checkpoints:</strong> ") + notes.join(" &nbsp;|&nbsp; ");
+      if (ok) { masteredSet.add(qi); renderDashboard(); }
+    }));
+    applyQuizFilters();
   }
 
-  document.querySelectorAll("#quiz-filters .btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#quiz-filters .btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentFilter = btn.dataset.filter;
-      document.querySelectorAll(".quiz-card").forEach(card => {
-        card.style.display = (currentFilter === "all" || card.dataset.sec === currentFilter) ? "block" : "none";
-      });
-    });
-  });
+  document.querySelectorAll("#tier-filters .btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#tier-filters .btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); tierFilter = b.dataset.tier; applyQuizFilters(); }));
+  document.querySelectorAll("#topic-filters .btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#topic-filters .btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); topicFilter = b.dataset.topic; applyQuizFilters(); }));
+  document.getElementById("btn-reset-quiz").addEventListener("click", () => { masteredSet.clear(); renderDashboard(); renderQuiz(); });
 
-  document.getElementById("btn-reset-quiz").addEventListener("click", () => {
-    masteredSet.clear();
-    updateScore();
-    renderQuiz();
-  });
-  renderQuiz();
-
-  window.addEventListener("resize", () => requestAnimationFrame(draw1A));
-  if (window.matchMedia) {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    if (mq.addEventListener) mq.addEventListener("change", () => requestAnimationFrame(draw1A));
-  }
-  requestAnimationFrame(draw1A);
+  renderDashboard(); renderQuiz();
+  window.addEventListener("resize", () => requestAnimationFrame(draw1C));
+  if (window.matchMedia) { const mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", () => requestAnimationFrame(draw1C)); }
+  requestAnimationFrame(draw1C);
 })();
 </script>
 </body>
